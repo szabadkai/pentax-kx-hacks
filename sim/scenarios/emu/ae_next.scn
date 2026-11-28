@@ -1,0 +1,10 @@
+# One-shot 43 override for the next release (raw D bytes or units), then back to the legacy values.
+lens kit18-55
+ae-next tv=1/60 av=5.6 iso=800 xv=-0.5
+shoot
+expect-exif last exposure=1/60 fnumber=5.6 iso=800 bias=-0.5
+ae-next 7C 74 28 40               # raw TVD AVD SVD XVD: 1/125 s, f/8, ISO 200, 0 EV
+shoot
+expect-exif last exposure=1/125 fnumber=8 iso=200 bias=0
+shoot                             # override used up: legacy 43 38 28 30 00 again (EXIF 3 s, ISO 400, +8 EV)
+expect-exif last exposure=3 iso=400 bias=8

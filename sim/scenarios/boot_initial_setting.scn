@@ -1,0 +1,10 @@
+# Boot to Initial Setting: realistic power-on (default cpu-msgs.txt + kx-stubs.txt), then a MENU press.
+# The first-boot Initial Setting screen appears (Language / home city / text size / Settings complete).
+# region EDB5E435 is the same value -DdumpRegion=CF378C00:640:480:640:pal prints for this screen.
+at 200M press MENU
+at 230M release MENU
+wait 40M
+shot initial_setting
+expect-nonblank lcd
+expect-crc region EDB5E435
+expect-crc lcd 30714CFA

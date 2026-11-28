@@ -1,0 +1,5 @@
+gen/
+rom/
+*.nes
+*.NES
+__pycache__/

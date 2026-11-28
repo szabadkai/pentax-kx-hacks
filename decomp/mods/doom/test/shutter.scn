@@ -1,0 +1,23 @@
+# Emulated body CPU with its default flash state (popped up, charging): the body would run a release from its charge
+# loop on SW-R.  Doom holds charging off (kx_shutter.c): no exposure, no picture, Doom stays on screen; after MENU held
+# the status goes back (01 status byte 5 bit 0 clear again).
+at 450M shot before lcd
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 1200M
+shot doom1 lcd
+press SHUTTER
+wait 250M
+shot during lcd
+release SHUTTER
+wait 400M
+shot after1 lcd
+press MENU
+wait 125M
+release MENU
+wait 200M
+shot back lcd
+end

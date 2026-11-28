@@ -1,0 +1,25 @@
+at 400M key MENU
+wait 40M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+wait 10M
+key DOWN
+wait 30M
+key RIGHT
+wait 50M
+shot aftest
+end

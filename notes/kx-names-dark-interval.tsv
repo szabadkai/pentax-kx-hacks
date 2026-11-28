@@ -1,0 +1,40 @@
+addr	chip	name	conf	evidence
+0x10390472	dsp	SysParam_ParseFile (C:\SYSPARAM.TXT keywords -> struct offsets)	C	strcmp chain on 0x105DE958.. strings
+0x1038FF50	dsp	SysParam_GetFlag(sp, id) (switch 0x105DEF38, 0x6A ids)	C	getter table decoded
+0x1038FEC2	dsp	SysParam_Instance (singleton 0xC0055BF4)	C	lazy init calls 0x10392566
+0xC0055BF4	dsp	g_SysParam	C	instance pointer
+0x103DE91A	dsp	Req_DecideLongExpNR (vt+0xB0; sets req+0x3C/0x59/0x5B/0x58)	C	read + sim (watch 805DA438)
+0x104DF978	dsp	NR_AutoTable(out, Svd, Tvd, tempC, bulbFlag)	C	read + sim tv1B/tv24
+0x104DFB62	dsp	NR_StrengthLookup(out, Svd, Tvd, tempC) (tables 0x1061648C..0x10616798)	L	sibling of NR_AutoTable
+0x103DEAEE	dsp	Req_DecideDPC (vt+0xB8; DISABLEDPC/FORCE_LEXP_DPC)	L	sysparam ids 0x10/0x4C/+0xD5
+0x103DED8A	dsp	Req_NRFilterParam (uses req+0x3C||0x59, Sv)	L	read
+0x103DA5CE	dsp	Req_FillMainCaptureBlock (cp=req+0xB04; cp+0xC4..0xCA)	C	read
+0x103DA7E4	dsp	Req_FillDarkCaptureBlock (cp=req+0xBD0; +0x54 = 0.7*main+0x6C)	C	read + watch
+0x1040235E	dsp	CaptureProcess_Shoot (main expose, dark branch at 0x10402924)	C	sim probes
+0x1040312E	dsp	CaptureProcess_WaitBeforeDark	L	sim probe
+0x103F721A	dsp	Capture_Expose(this, cp, flag)	C	called twice with NR
+0x103F8E42	dsp	Capture_WaitInt3 (flag +0xF3C, 5000 ms)	C	sim: blocks until INT3
+0x103F8E2A	dsp	Capture_OnInt3 (sets +0xF3C)	C	probe on pulse 3
+0x103FAA00	dsp	Capture_ElapsedMs (stopwatch +0xA44)	L	cp+0x6C
+0x103FB294	dsp	Capture_BulbSegmented (CBS BULB, interval readout + dark segments)	C	strings + read
+0x103FB22C	dsp	Capture_BulbOutlastsInterval	L	read
+0x103FC9C0	dsp	Capture_BulbIntervalFromIsoTemp	L	float math, sets +0xAB4
+0x103FC8C4	dsp	Capture_DarkShiftCalc (-> +0xF20)	G	called after main expose when cp+0xC6
+0x103FB186	dsp	Capture_ApplyExposureShift	G	read
+0x103DAF66	dsp	Req_DarkStatsAndRatio	L	calls 0x103DB748 twice after dark readout
+0x103DB748	dsp	Raw12_ChannelMeans(win)	C	read (packed 12-bit sums < 0x400)
+0x103DE5F8	dsp	Req_DebugDumpFiles (Dark%04d/PreDark/Bayer2/PreBayer)	C	strings + buffers
+0x103EA40A	dsp	RawEngine_Program (0x40061000)	C	sim watch
+0x1052C916	dsp	RawEngine_Start (bit 14)	C	sim watch
+0x40061000	dsp	RawEngine registers (dark preprocess + light-dark subtraction)	C	RAWPROC log
+0x103D204A	dsp	DspStatus_SetField(obj, field, value, force)	C	field 0x16 bit 2 = dark in progress
+0x104009EA	dsp	CaptureProcess_GetNRTemperature (+0x3BE)	C	patch test
+0x10401558	dsp	CaptureProcess_SetTemperature (+0x3BE, levels +0x3C0..)	C	read
+0x1041EC90	dsp	TempSensorTask (obj+0x54 C, +0x56 x10)	L	read
+0x10378806	dsp	SettingsStore_GetByte(store,id) id 0x130 = Slow Shutter NR	C	sim watch + menu
+0x1036A30E	dsp	Tvd_ToExposureRational (table 0x105D6220, Tvd 0x1B=30s)	C	read + EXIF
+0x104C2386	dsp	Autorun_ExecStatement (switch 0x10601EEC)	C	read
+0x104C3520	dsp	Autorun_ParseKeyword (table 0x10601F80 char[9])	C	read
+0x104C2672	dsp	Autorun_INTERVAL (script pacing ms, cap 5000)	C	read
+0x104C2686	dsp	Autorun_CYCLE	C	read
+0x104D2514	dsp	DevMenu_ReleaseAgingScreen	L	strings

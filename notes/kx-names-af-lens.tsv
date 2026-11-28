@@ -1,0 +1,72 @@
+addr	chip	name	conf	evidence
+0x10387582	dsp	CpuCom_SendA6_AfPintShift(sender,u16)	C	index 0x26 into cmd table 0x105DD71C; sim: rp=104A45A2 before A6 02 00 00
+0x1038755E	dsp	CpuCom_SendA5_AfPintMode(sender,u8)	C	index 0x25 into 0x105DD71C
+0x10387D14	dsp	CpuCom_SendCmd80(sender,idx,...)	C	generic sender for 0x80-0xD9; waits only if rx ptr or wait byte set
+0x105DD71C	dsp	g_CpuCmd80Table{cmd,txsize}	C	A5 01 / A6 02 entries at 0x105DD766
+0x105DD7C2	dsp	g_CpuCmd80RxSize{cmd,rxsize}	C	used by 0x10387D14
+0x105DD2F4	dsp	g_CpuMsgDispatchJump[28]	C	order = 0x105DB9E0; entry 9 (0x105DD318) = case 0x48
+0x105DB9E0	dsp	g_CpuMsgTable{cmd,size}	C	README; also request table 0x105DB9A8
+0x1037FF14	dsp	CpuInfo_RequestMessage(obj,buf,idx)	C	-> 0x10380DCE; idx 2 = 0x57, 7 = 0x56 (table 0x105DB9A8)
+0x10380570	dsp	SetLensInformationData(this,data,full)	C	assert string 0x105DCFEC; cases 0x46 (full=0) and 0x48 (full=1); sim probe
+0x10381696	dsp	LensInfo_ApplyPartial46(obj,data)	C	17 bytes -> lens offsets table 0x105DC368
+0x105DC368	dsp	g_Lens46ByteMap[17]	C	{0,1,2,3,4,7,13,14,16,17,18,19,22,29,35,41,46}
+0x10380B58	dsp	SetAfPintShiftInformationData	C	assert string 0x105DD1E0; dispatch case 0x57
+0x1038265C	dsp	AfPintShiftInfo_ctor	C	vtable 0x105DC888, 5 data bytes
+0x103826DA	dsp	AfPintShiftInfo_GetField(obj,f)	C	f0 s16 bytes0-1, f1 u8 byte2, f2 s16 bytes3-4
+0x1038252C	dsp	ICcdOffsetInfo_ctor	L	used with getter 0x1037FBFA in AF PINT DISP
+0x103825A6	dsp	ICcdOffsetInfo_GetField(obj,f)	C	f0 s16 bytes0-1 (ICCD PINT um), f1 s16 bytes2-3 (OBJ 2M mm)
+0x1037FBFA	dsp	CpuInfo_GetICcdOffset(cpuinfo,out)	L	getter 18 (0x1037FBA6+0x54)
+0x1037FC56	dsp	CpuInfo_GetAfPintShift(cpuinfo,out)	C	getter 19; used by 0x103CC91C/0x104D29A4 with AfPintShift object
+0x1037F756	dsp	CpuInfo_GetLens(cpuinfo,out)	C	getter 5; used by 0x104A4782/0x1048EC42 with lens info object; used by PoC stub2 in sim
+0x103815CC	dsp	LensInfo_GetField(obj,f)	C	table 0x105DC090; f10 special-cased as u16 bytes 2-3
+0x10381614	dsp	LensInfo_FieldNonZero(obj,f)	L	same table, returns bool
+0x1038153E	dsp	LensInfo_ctor	C	0x48 bytes, vtable 0x105DCA38
+0x10381598	dsp	LensInfo_dtor	L	called with 2 after stack objects
+0x10369944	dsp	LensDb_GetFocalLength100(db,lensinfo)	C	0x105D58F8[LC8-0x40] (+0x105D5D98[b41] for kind 7); PEF LC8 A8 -> 2625 = MN FocalLength
+0x1036968E	dsp	LensDb_Instance	L	singleton 0xC001B4F4
+0x10369702	dsp	LensDb_ValueFromLC2(db,lensinfo)	G	field 14/16 (byte 7) aperture-like table
+0x1036976C	dsp	LensDb_ValueFromByte7Hi(db,lensinfo)	G	field 16 *5-50
+0x1048EC42	dsp	LensDescriptor_Build(this,out)	L	reads lens fields 0,6,7,10,22,63,1 + focal length
+0x103CC966	dsp	SetAfPintShift(obj,v)	C	param[2]=v via 0x104E0028 then A6
+0x103CC99C	dsp	GetAfPintShift(obj)	C	reload 0x104DFF9A then param[2]
+0x103CC8DA	dsp	SetAfPintMode(obj,0..3)	C	A5
+0x103CC91C	dsp	GetAfPintMode(obj)	C	57 byte 2
+0x104A448E	dsp	CamCtl_BootSendSettings(this,arg)	C	sends boot A6(param[2]); sim A6 at 79.98M
+0x104A1234	dsp	CamCtl_BootWaitLens(this,..)	C	waits flag 0x10 (lens 48) up to 1000 ms via 0x104A152C
+0x104A115E	dsp	CamCtl_OnCpuInfo(listener,event)	C	0xA0009 (lens) -> flag 0x10; sim probe
+0x10380276	dsp	CpuInfo_Notify(this,msgIndex)	C	sim: idx 9 -> listener 0x104A115E, idx 8 (46) none
+0x1049F00E	dsp	Boot_SettingsRoutine	C	calls 0x104A1234 then 0x104A448E
+0x104E0028	dsp	ParamStore_Set(store,idx,val)	C	ram copy +0xC and *(store+8)
+0x104E007C	dsp	ParamStore_Get(store,idx)	C	u32 at +0xC+4+4idx
+0x104DFF9A	dsp	ParamStore_Reload(store)	C	copy 0x90 bytes from *(store+8)
+0x1037A35C	dsp	CamLog_Instance	L	singleton 0xC0055620; +0x20/+0x24 param stores (idx 0 TOTAL COUNT,1 WIRELESS CH,2 PINT OFFSET)
+0x1037E1DC	dsp	CpuCom_Instance	C	singleton 0xC0055680; +0x1C cpuinfo (sim watch), +0x28 cmd sender
+0x104D29A4	dsp	DebugScreen_AfPintDisp	C	strings AF PINT OFFSET / ICCD PINT / PINT SHIFT / COLOR CORT
+0x104D2C0A	dsp	DebugScreen_CameraLogData	C	TOTAL COUNT / WIRELESS CH / PINT OFFSET
+0x101E0510	dsp	AfShiftAdjScreen_ctor	C	vtable 0x10593AF4; fields +0x90 mode +0x94 delta +0x98 dirty
+0x101E05A8	dsp	AfShiftAdjScreen_Init	C	reads A5 mode
+0x101E0672	dsp	AfShiftAdjScreen_Exit	C	A5(mode); SetAfPintShift(param2+delta)
+0x101E10C2	dsp	AfShiftAdjScreen_StepDelta	C	+-10 per click, clamp +-120
+0x101E0E70	dsp	AfShiftAdjScreen_StepMode	C	0..3 cyclic
+0x101E0FCA	dsp	AfShiftAdjScreen_DrawValue	C	shows param[2] with sign
+0x102483CE	dsp	UiScreenFactory	L	creates 0x101E0510 among many screens
+0xC0055680	dsp	g_CpuCom	C	singleton storage
+0xA3A24	body	CpuRx_A6_AfPintShift	C	0x345EA = u16; 0x3460B |= 0x10
+0xA39F6	body	CpuRx_A5_AfPintMode	C	0x345E8 = u8; 0x346BD bit0
+0x345EA	body	g_afPintShift_um	C	s16, added in 0xC4F98
+0x345E8	body	g_afPintMode	C	read by 0xBF998 (sensor-line test mask)
+0xC4F98	body	Af_ApplyDefocusCorrections	C	ICCD 0x34E0E + shift 0x345EA + lens table 0x34E76, >>2, *256/K
+0xC5186	body	Af_UmToSensorUnits(x)	C	x*256/K(0x34CC4), sign-magnitude, sat 0x7FFF
+0xC55C8	body	Af_PhaseDetectStep	L	calls 0xC4F98, 0xC5150, 0xC575E
+0xC50BE	body	Af_LoadLensTableCorrection	C	adj record 0x0F, 5 entries keyed by lens byte -> 0x34E76
+0xC575E	body	Af_DefocusToDrive	L	|0x34B70|*K>>8 -> 0x34BE6, lens correction -> 0x34BB0
+0xBF998	body	Af_ApplyPintModeMask	L	A5 mode 2/3 -> sensor lines 0-8 / 9-19
+0x34BAC	body	g_afDefocusCorr	C	per-measurement defocus incl. corrections
+0x34E0E	body	g_iccdPintOffset_um	C	= 0xBAA5C(); also 56 bytes 0-1
+0x34E76	body	g_lensTablePint_um	C	set by 0xC50BE
+0x34CAD	body	g_afCorrDisableBits	L	bits 2/3/4 disable ICCD/shift/lens-table terms; set by debug 0xD4284 / msg 02
+0xA8E74	body	CpuTx_48_LensBuild(off)	C	0x3451C,0x3451D,0x3451E/F,0x34129,0x34100[32],0x34140[14],0x34160[16]
+0x34100	body	g_lensRom_LC0_31	C	read by 0x9CE90 transactions
+0x9CE90	body	Lens_Transfer(cmd,dst,len)	C	cmd via port pins, data via MFS ch2 (0x84A76(2))
+0x9D394	body	Lens_ReadByte	C	MFS ch2 RDR 0x85624
+0x9D164	body	Lens_SendCmd(cmd)	L	port-pin strobes 0x8A0FE/0x8A15E/0x8728C

@@ -1,0 +1,68 @@
+# Recovery-plan Stage 1, part 1 (agent debugmode, 2026-11-06).
+# Card = cards/1-debug-on (MODSET.492: [DEBUG_MODE EN] [OPEN_DEBUG_MENU]), configured camera
+# (-Dflash=copy of state/eeprom_configured.bin), scripted body CPU with KxBodyDebug. Door closed (cpu-msgs default).
+# The firmware reads MODSET.492 at ~157M and stores DEBUG_MODE in flash (sectors 3 and 10, then 2).
+# 1. Any key after the card was read opens Development Menu 1.
+at 250M shot 00_modset dev
+expect-crc dev 690E4497
+key OK
+wait 40M
+shot 01_menu1 dev
+expect-crc dev 16C809F7
+expect-file KB492.ADJ absent
+# 2. Menu 2, row 6 = DSP ADJ DAT CAMERA=>SD (row 7 below it is SD=>CAMERA: do not go one too far)
+edial 1
+wait 30M
+expect-crc dev 5B81D126
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+key DOWN
+wait 30M
+shot 02_menu2_dspadj dev
+expect-crc dev A044CEF9
+key OK
+wait 100M
+expect-crc dev A044CEF9
+expect-file KB492.ADJ size=794624
+# 3. Menu 3, row 1 = CPU ADJ DAT CAMERA=>SD (row 2 below it is SD=>CAMERA)
+edial 1
+wait 30M
+shot 03_menu3_cpuadj dev
+expect-crc dev 06ACBE55
+key OK
+wait 100M
+expect-crc dev 06ACBE55
+expect-file KB492CPU.ADJ size=16384
+# 4. row 3 = CAMERA LOG CAMERA=>SD
+key DOWN
+key DOWN
+wait 30M
+shot 04_menu3_camlog dev
+expect-crc dev F6666E36
+key OK
+wait 100M
+expect-file KB492CAM.LOG size=8192
+# 5. row 4 = CPU ROM DAT CAMERA=>SD (512 KB over CPUCOM, ~500M steps here)
+key DOWN
+wait 30M
+shot 05_menu3_cpurom dev
+expect-crc dev D4FB260D
+key OK
+wait 800M
+expect-file KB492CPU.BIN size=524288
+# 6. row 5 = DSP ROM DAT CAMERA=>SD (10 MB main flash)
+key DOWN
+wait 30M
+shot 06_menu3_dsprom dev
+expect-crc dev 809BEED5
+key OK
+wait 800M
+shot 07_done dev
+expect-crc dev 809BEED5
+expect-file KB492DSP.BIN size=10485760
+# 7. power off (body 70 00): normal power-off save
+send 70 00
+wait 60M
+end

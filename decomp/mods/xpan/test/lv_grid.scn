@@ -1,0 +1,30 @@
+# Stock grid (Menu > Rec 3 > Live View > Show Grid on) then LV: with XPan off the mod must draw the stock grid.
+# Configured idle snapshot: Menu > Rec.Mode 3 > Live View > Show Grid = on, exit, LV on: grid over the live image.
+key MENU
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key RIGHT
+wait 30M
+key DOWN
+wait 30M
+key RIGHT
+wait 30M
+shot grid_menu lcd
+key MENU
+wait 30M
+key MENU
+wait 30M
+key MENU
+wait 30M
+key LV
+wait 150M
+shot lv_grid lcd
+expect-nonblank lcd
+shot lv_ui ui

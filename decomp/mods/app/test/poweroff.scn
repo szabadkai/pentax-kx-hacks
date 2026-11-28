@@ -1,0 +1,12 @@
+# Power-off (body command 70 00) while the app runs.  SIMULATION ONLY.
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 40M
+shot app lcd
+send 70 00
+wait 120M
+shot off lcd
+end

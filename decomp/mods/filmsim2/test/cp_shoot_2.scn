@@ -1,0 +1,27 @@
+# Configured camera: set Cross Processing (0 = Off, 1-3 = Preset 1-3) in the menu, then shoot in the same session.
+# The setting is not kept across power-off (K-x "Memory" default), so no reboot in between.
+at 400M key MENU
+wait 40M
+key RIGHT
+wait 40M
+key DOWN
+wait 30M
+key RIGHT
+wait 40M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key OK
+wait 40M
+shot cp_set
+key MENU
+wait 40M
+shot status
+# workaround (shoot agent): OK opens Select AF Point, from where the release works
+key OK
+wait 40M
+shoot 200M
+expect-files 1

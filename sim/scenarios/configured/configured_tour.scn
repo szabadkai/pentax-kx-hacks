@@ -1,0 +1,41 @@
+# Configured camera (-Dflash=eeprom_configured.bin): status screen, INFO control panel, main menu, Image Tone.
+at 400M shot status_screen
+expect-crc lcd 5E1B54CF
+key INFO
+wait 40M
+shot info_control_panel
+expect-crc lcd 39280468
+key INFO
+wait 40M
+key MENU
+wait 40M
+shot main_menu
+expect-crc lcd A8E62134
+key DOWN
+wait 30M
+shot main_menu_custom_image_row
+expect-crc lcd 54BEC388
+key RIGHT
+wait 40M
+shot custom_image
+expect-crc lcd F7446B4D
+key RIGHT
+wait 30M
+shot image_tone_bright
+expect-crc lcd 02AA2F4A
+key RIGHT
+wait 30M
+shot image_tone_natural
+expect-crc lcd CF67AF05
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+shot image_tone_monochrome
+expect-crc lcd 8EA1D2B1

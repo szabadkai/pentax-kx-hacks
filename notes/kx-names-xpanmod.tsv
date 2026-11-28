@@ -1,0 +1,21 @@
+addr	chip	name	conf	source	evidence	size	covered
+0x101C060A	dsp	Scr0E80_RecMenu1::PixelsItemFocus	C	xpanmod	JPEG Recorded Pixels row/drop-down focus in/out (t,id,on): items 0x0E80004B..4E -> pending value this+0xA4 = 1/2/4/7 (12M/10M/6M/2M); highlights via part vslot 0x30; SetState(list,1,id); sub_101BF130(t,value), sub_101C1162(t,on)	768	
+0x101C05D6	dsp	Scr0E80_RecMenu1::PixelsValueToItem	C	xpanmod	value 1/2/4/7 -> item 0x0E80004B..4E (jump table 0x1059162C, value-1 < 7), else 0; used by GetDefaultFocus(0x0E800009) with this+0xA1	52	
+0x101BF130	dsp	Scr0E80_RecMenu1::ShowShotsFor	L	xpanmod	(t, size value or 0): top-right shots-remaining for the highlighted size (33 for XPan, 18 for 12M on the test card)	2596	
+0x1059133C	dsp	vtbl_Scr0E80_RecMenu1	C	xpanmod	RecMenu1 vtable: +0x110 BuildParts, +0x120 GetDefaultFocus, +0x128 OnFocusIn, +0x130 OnFocusOut (xpan mod patches these 4 slots in place)		
+0x1057F094	dsp	tbl_gui_Scr0E80_RecMenu1_PixelsItems	C	xpanmod	GuiRec 0x0E80004B..4E type 2 icons 0x1CE/0x1C8/0x1CA/0x1CC (12M/10M/6M/2M) at x 464, y 176/224/272/320; 0x0E80004F..52 highlight rects; 0x0E800056 t7 frame 164x196; 0x0E800009 t13 list container		
+0x101B0A96	dsp	Canvas::SetShiftInfo	C	xpanmod	(container, part, index, 0xC): records {id, 0xC, index}; used for drop-down items		
+0x101B0B76	dsp	Canvas::SetState	C	xpanmod	(container, on, selected id): repositions/flags the container children relative to the selected index; container+0x81 = on		
+0x101B3024	dsp	GuiComponent::SetSize	C	xpanmod	(part, Size*{w,h}): part vslot 0x168 + drawable(+0) 0x101B7410; crashes on a t13 container (no drawable at +0)	92	
+0x101B1AF0	dsp	GuiComponent::IsVisible	C	xpanmod	returns byte part+8	6	
+0x1036B534	dsp	PixelsSettingToBodyCode	C	xpanmod	setting 0x4F -> 05-frame size code: 2->0, 4->1, 7->2, anything else (1, 41) -> 3	30	
+0x1022DCA6	dsp	Scr0047_StatusScreen::RefreshPixelsIcon	C	xpanmod	setting 0x4F-1 < 7 jump table 0x1059BE88 -> icon parts 0x00470122..125; other values (41) -> no icon	164	
+0x103D24F2	dsp	GetImageSize::default	C	xpanmod	default case (ids >= 41 via the bound check with r5 = id; case 21 via the table with r5 = 84): 640x480. xpan mod jumps from here to xpan_gis_dflt		
+0x103C8272	dsp	CalcCenterCrop	C	xpanmod	(tmp, src desc, dst desc, &top, &rows): s = srcW*256/dstW; rows = (srcH*256/s) & ~1; top = (dstH-rows)/2 (made even): letterbox rows of dst. Was named CalcCenterCropRows	206	
+0x103DD972	dsp	CaptureRequest::PrepFRes.crop_call	C	xpanmod	LDI:32 #CalcCenterCrop for out2 (req+0x9B4) -> screennail (req+0xA08), result req+0x840 top / +0x842 rows; thumb +0x844/+0x846 = halves		
+0x103DDCB0	dsp	CaptureRequest::PrepJpegEncode	C	xpanmod	stage 0D: JPEG job sources = req+0x9D0 (main desc), +0xA08 screennail, +0xA24 thumbnail, +0xA40, ...; leaf, r4 = request	112	
+0x103E050C	dsp	BackEndReq_SetupJpegJobs	C	xpanmod	per image {W,H,x=0,y,innerW,innerH,bufsize,...}: main y 0 / 0x25C,0x25E; screennail y = req+0x840, h = +0x842; thumb +0x844/+0x846	370	
+0x103D6B4A	dsp	BackEndContractor::PostResize	C	xpanmod	instant review / post-shot display: resizer cmd 0x708005 from the screennail rows req+0x840..+0x842	600	
+0x10403C30	dsp	CaptureProcess::IdleStep	C	xpanmod	if this+0x360 == 0: PrepareNextFrame -> ArmRelease(1,1) (DSP ready 0x5A7.7 low) else WaitTick poll; +0x360 bits 0x4000/0x8000 block the release until an event clears them (0x10403A00)		
+0x102DB2FA	dsp	LvOverlay_LayoutGrid	C	xpanmod	(this, show): gates this+0x33C (setting 0x73 Show Grid), 0x102D31CA (magnified), this+0xAC; parts 0x015D0001-3 vertical x = cx - W/2 + W/4*k - 1, 0x015D0004-6 horizontal y = cy -/0/+ H/4 - 1 (cx +0x30A, cy +0x30C, W +0x300, H +0x302, len +0x304); SetVisible = part vslot 0x08		
+0x10680000	dsp	xpan_mod_code	C	xpanmod	xpan mod (simulation only): code 0x10680000 (0x780 B), const 0x10682000 (0x9C B); see decomp/mods/xpan/README.md		

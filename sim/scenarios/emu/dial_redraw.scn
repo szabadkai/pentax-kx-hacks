@@ -1,0 +1,10 @@
+# Mode dial reaches the DSP (emu-tools). From state/idle420_configured_card.kxs (configured camera, status screen).
+# A dial change sends 41 + 42 and, 10M later, a 43 Ae: the DSP shows the mode guide only once the 43 arrives.
+# -DinputDial43=false gives the old behaviour (the status screen stays on P).
+lens kit18-55
+dial AV
+wait 100M
+expect-crc lcd 36807DEE          # "Av Aperture Priority Automatic Exposure" guide
+dial TV
+wait 100M
+expect-crc lcd 95E7F525          # "Tv Shutter Priority ..." guide

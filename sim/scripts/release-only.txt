@@ -1,0 +1,27 @@
+# K-x release sequence, body-CPU side (release agent, 2026-11-06). Append to the boot script, or use with
+# -DloadState=<idle snapshot> -DloadMsgs=this file. Steps are absolute instruction counts; the boot settles by ~200M.
+# Needs the BodyCpu script extension (int/pulse/when/after+delay) and KxSensor. See notes/kx-capture-release.md.
+#
+# 1. Half-press SW-S (optional: the release also works without it), then full press SW-S+SW-R.
+at 300000000: 41 FE 10 FF 13 01 2E 40 E6 00 00
+at 330000000: 41 FC 10 FF 13 01 2E 40 E6 00 00
+# 2. ~0.7M steps after SW-R the DSP (CaptureProcess 0x104016B0) drives GPIO 0x5A7 bit 7 low = "ready to expose" [L].
+#    Everything below is timed from that edge. The DSP side of each step, with its timeout:
+#    +2.0M  INT0 line high (0x5A7.0 level + DSP INT0 rising edge): pin ISR 0x1051BA70 posts 0x40001 -> 0x80001 -> 0xD00002 to CaptureProcess.
+when 5A7.7=0 @320000000 +2000000: int 0 1
+#    +2.1M  43 Ae (final exposure: Tv/Av/Sv APEX x8 [G values]); the DSP waits for it 1000 ms (pin object 0x80606DE4 flag bit 1, event 0xA0001)
+#           and then programs the AFE/sensor over SIO3/SIO1 and the front end 0x4000xxxx/0x4000C2xx.
+when 5A7.7=0 @320000000 +2100000: 43 38 28 30 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+#    +6.0M  INT0 low: the DSP polls the level (0x1051BDC8, 5 s); it then enables INT3 (falling edge).
+when 5A7.7=0 @320000000 +6000000: int 0 0
+#    +7.0M  INT3 falling edge (FR 19): 0x103F6530 -> sensor readout commands, write-DMA set-up (0x4000C248 = raw buffer, 0x4000D068/6C).
+when 5A7.7=0 @320000000 +7000000: pulse 3
+#    +9.0M  INT0 high again: the DSP polls for it (0x1051BD7C, 5 s), then starts the readout DMA (0x4000C240 |= 0x4000, 0x40000002 = 0x1845).
+#           KxSensor answers with VD (FR 34) at +1M and DMA-done (FR 36) at +2M and fills the raw frame.
+when 5A7.7=0 @320000000 +9000000: int 0 1
+#    +14.0M INT0 low (polled again, 5 s).
+when 5A7.7=0 @320000000 +14000000: int 0 0
+#    +14.2M 49 Strobe: the DSP waits for 47 or 49 (event 0xA0010, pin object flag bit 2) for 1000 ms before it develops.
+when 5A7.7=0 @320000000 +14200000: 49 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+# 3. Release the button.
+at 400000000: 41 FF 10 FF 13 01 2E 40 E6 00 00

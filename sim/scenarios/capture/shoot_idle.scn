@@ -1,0 +1,5 @@
+# Stock cold boot with a card: one shot, then idle (used to save a post-shot snapshot for playback work).
+at 300M shoot
+expect-file /DCIM/100_0101/IMGP0001.JPG size>500000
+wait 100M
+shot idle_after_shot

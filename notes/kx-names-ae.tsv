@@ -1,0 +1,71 @@
+addr	chip	name	conf	evidence
+0x9B298	body	ae_dial_to_program	C	dial idx (0x34050>>1&F) -> table 0xE4514 -> 0x34620; +9 ring off A; probe: runs after every 0x996B6
+0xE4514	body	tbl_dial_to_program	C	FF FF 00x10 03 06 02 08; patching E4520=07 gives TAv (42 b0=0D) in emulator
+0x996B6	body	ae_settings_changed	C	called by every 05/06/1F rx handler; probe shows 9B298 follows
+0xA4342	body	ae_program_to_modecode	C	0x34620 -> 0x34500 (42 b0) via 0xE49E4
+0xE49E4	body	tbl_program_modecode_fn	C	jump table, program 0..0x13
+0xA448A	body	ae_select_tvd_avd	C	43 TVD/AVD from 0x34704/05 (computed) or 0x34660/63 (user) per program via 0xE4A34
+0xE4A34	body	tbl_program_tvd_avd_fn	C	jump table used by 0xA448A
+0x97AE0	body	ae_autoiso_permission	C	per-program auto ISO allow; M sets 0x346B2 bit4
+0x97CD6	body	ae_autoiso_enable	C	0x34669=FF, 0x34668=auto min, flags 0x345F8.6/0x345F9.0/0x346BB.4
+0x9AD44	body	ae_fix_iso	C	M/0x11: clears auto flags, ISO=0x3466F (watch pc 9AE30..9AE3C); Sv: ISO=0x3466D
+0x8F576	body	ae_svd_from_iso	C	0x34706 = 0x34666 (+offsets); watch pc 8F594
+0x9058C	body	ae_autoiso_initial	L	SVD=clamp(0x8A-Bv/4+8*0x3456D, 0x3466A, 0x3466B)
+0x902A4	body	ae_autoiso_threshold	L	shutter-threshold auto ISO; dispatch 0xE1DB0 by program; not reached in emulator
+0xE1DB0	body	tbl_autoiso_by_program	C	P->90412, Av/4/9-18->90428, Tv/5->9043E, Sv/TAv/M->90464
+0x90546	body	ae_autoiso_tv_threshold_p_av	L	0x8F554()-8, +-8 by 0x3456D
+0x8F554	body	ae_tv_threshold_focal	L	3*Fv/4+0x60 clamped to Tv limits
+0x8F472	body	ae_focal_length_value	G	reads lens data 0x34108/0x34126, used as Fv
+0x908A6	body	ae_tav_iso_initial	C	program 7 only (call sites 0x93B00); Sv from user Tv/Av via 0x90A3A
+0x906D8	body	ae_tav_iso	C	program 7 only (0x93B48, 0x93B7E); clamps to auto range
+0x9AF76	body	ae_apply_dsp_tv	C	Tv from 0x34662 (DSP) in Tv/Hyper-Tv; P/AUTO -> program 5
+0x9B080	body	ae_apply_dsp_av	C	Av from 0x34665 in Av/M/4/7; P/AUTO -> program 4
+0x95450	body	ae_user_tvav_from_program	L	copies computed TVD/AVD into user Tv/Av (rounded to EV step)
+0x98DFC	body	ae_av_step	L	user Av +- clicks, 1/3 or 1/2 steps
+0x9A1F0	body	ae_round_to_ev_step	L	rounds Tv/Av/ISO to 1/3 (0x9A306) or 1/2 (0x9A364) steps per 0x34687
+0x944E0	body	ae_defaults	C	Tv 7C, Av 74, Tv limits 1C/A8, Sv 28..58
+0xA8A58	body	cpucom_build_43_ae	C	b0 0x34527 b1 0x34528 b2 0x34706 b3 0x3450F b15 0x34673
+0xA24A0	body	cpucom_rx_05_settings	C	39-byte settings unpack (byte map in kx-map-ae.md)
+0xA28EA	body	cpucom_rx_06_partial	C	b0 0x34622 b1 Tv 0x34662 b2 Av 0x34665 b3 0x34676 b4 0x34672 b5 0x3466E b6 0x3462D b7 0x34634 b8 0x34638
+0xA29F8	body	cpucom_rx_1F_dispatch	C	sub = data[0], table 0xE48A8 (0x00-0x61)
+0xE48A8	body	tbl_1F_sub_handlers	C	sub k ~ settings struct index k
+0xA2C84	body	cpucom_1F_01_program	C	stores 0x34620 then 0x996B6 (which re-runs 9B298)
+0xA3C32	body	ae_set_iso_setting	C	FF = auto ISO
+0xA3B4A	body	ae_clamp_autoiso_range	C	0x3466A/B = clamp(0x3456B/C, 0x34731, 0x34721)
+0xA3C7E	body	ae_set_iso_max_by_expansion	L	0x34721 = 50/58/60/60
+0xA3CBC	body	ae_set_iso_min_by_expansion	L	0x34731 = 28 or 20
+0x34620	body	ae_program	C	0 P,1 ?,2 Av,3 Tv,4 HyperAv,5 HyperTv,6 Sv,7 TAv,8 M,9-17 ring-off-A,FF AUTO
+0x34660	body	ae_user_tvd	C	user Tv (42 b14); default 0x7C
+0x34663	body	ae_user_avd	C	user Av (42 b15); default 0x74
+0x34666	body	ae_cur_svd	C	current ISO (42 b6)
+0x34669	body	ae_iso_setting	C	FF = AUTO
+0x3466A	body	ae_autoiso_min	C	from 1F 05 / 05 b5
+0x3466B	body	ae_autoiso_max	C	from 1F 06 / 05 b6
+0x3466E	body	ae_iso_sv_mode	C	1F 02; used in Sv
+0x3466F	body	ae_iso_m_mode	C	1F 21 (DSP setting 0x45); poke changes M SVD
+0x34673	body	ae_ev_comp	L	1F 08, s8 x8
+0x34704	body	ae_calc_tvd	C	program result Tv
+0x34705	body	ae_calc_avd	C	program result Av
+0x34706	body	ae_svd	C	43 b2
+0x34718	body	ae_tv_max	C	0xA8 = 1/6000
+0x34720	body	ae_tv_min	C	0x1C = 30 s
+0x34721	body	ae_sv_max	C	expansion-dependent
+0x34731	body	ae_sv_min	C	expansion-dependent
+0x3456D	body	ae_autoiso_param	L	read as +-1 EV threshold shift, never written
+0x103A2468	dsp	cpucom_build_settings_struct	C	fills 1F-indexed struct from settings (0x10379C8E), packed into 05
+0x103A2BE2	dsp	cpucom_send_05_settings	C	calls builder, 0x10388EC0
+0x10388EC0	dsp	cpucom_send_type0_05	C	0x103890C4 type 0
+0x10388EE8	dsp	cpucom_send_1F_sub	C	0x103890C4 type 1 (sub, value)
+0x10388ED4	dsp	cpucom_send_type2_06	C	no callers: 06 never sent
+0x103890C4	dsp	cpucom_queue_frame	C	type -> cmd/size table 0x105DDDC0
+0x105DDDC0	dsp	tbl_dsp_send_types	C	05/27 1F/02 06/09 2F/FF
+0x10379C8E	dsp	settings_get	L	(obj, settingId, ?)
+0x103A2190	dsp	cpucom_send_1F_04_iso	C	r6=4
+0x103A2208	dsp	cpucom_send_1F_02_iso_sv	C	r6=2
+0x103A2280	dsp	cpucom_send_1F_21_iso_m	C	r6=0x21
+0x103A22F8	dsp	cpucom_send_1F_03	C	r6=3
+0x103A2370	dsp	cpucom_send_1F_0F	C	r6=0xF
+0x103A1874	dsp	cpucom_send_1F_05_06_autoiso_range	C	r6=5 and 6
+0x103C9740	dsp	cpucom_send_1F_3E_program_dead	C	unreferenced gap function
+0x103BAC9E	dsp	lvae_debug_dump	C	all [P-Line]/[Calc]/[Av]/LiveViewAE strings
+0x105E2534	dsp	str_pline_isnolens	C	used only by 0x103BAC9E

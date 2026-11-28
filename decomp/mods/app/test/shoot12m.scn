@@ -1,0 +1,4 @@
+# One 12M shot from the idle configured snapshot (the app not triggered).  SIMULATION ONLY.
+shoot
+expect-file last size>100000
+card-get last shot.jpg

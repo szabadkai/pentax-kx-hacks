@@ -1,0 +1,411 @@
+addr	chip	name	conf	evidence
+0x103ADF0E	dsp	JpegCodecService::JpegCodecService	C	ctor: new(0x40), bases 0x101AE27C/0x101AE16E/0x101AEA14, vtbls 0x105E0874/+8AC/+8C4; built by PipeServiceFactory 0x103A3B16
+0x105E0874	dsp	vtbl_JpegCodecService	C	slots: dtor 103ADF98, Start 103AE018, IsReady 103AE04A, nop 103AE04E, OnEvent 103AE050, Execute 103AE0B4
+0x103ADF98	dsp	JpegCodecService::~JpegCodecService	C	vtbl slot 1; resets vtbls, base dtors, delete if flag
+0x103AE018	dsp	JpegCodecService::Start	L	vtbl slot 2: Task::Spawn(this+8, pri arg, stack 0x1000, pool 3) = start the service task (same shape in every pipe service)
+0x103AE050	dsp	JpegCodecService::OnEvent	C	vtbl slot 5: ids 0xE00001..0xE00005 set this+0x24/+0x28 then signal flag this+0x38
+0x103AE0B4	dsp	JpegCodecService::Execute	C	vtbl slot 6, task msg handler; cmds 0xC00001 encode(retry 103AE51E), 0xC00004 header parse (103EDE9A, JPEG0 mode 0x88; reply 0xC00007 with w/h/size), 0xC00002 decode (103EE192, mode 0x89; reply 0xC00002), 0xC00003 multi-encode (4x 103AE910, replies C00004/6/5/3); playback cov: 4 calls (screennail+main)
+0x103AE51E	dsp	JpegCodecService::EncodeWithRetry	L	cmd 0xC00001; sim note: re-encodes at quality-2 on buffer full
+0x103AE910	dsp	JpegCodecService::EncodeOne	G	called up to 4x by the 0xC00003 path (one per output stream: main / thumbnails)
+0x103AEE64	dsp	JpegCodecService::CheckDecodeParams	C	returns 0 or 0xC: rejects w/h not multiple of 16/8 (by sampling), w or h > 0x2000, size > 0xFED260
+0x103AEEB6	dsp	JpegCodecService::ClampScale	C	maps 0..15 -> itself, else 16
+0x103EE192	dsp	JpegHw_StartDecode	L	only caller Execute(0xC00002); power+enable, reset regs, DMA setup; sent 2nd by PlaybackJpeg::Decode 0x1046762C (log JPEG0 decode mode=89)
+0x103EDE9A	dsp	JpegHw_StartHeaderParse	L	only caller Execute(0xC00004); sent first by 0x104676B0 (timeline: header #1 at step 478678385); programs F10/F14/F18, F24/F28
+0x103EE432	dsp	JpegHw_GetHeaderInfo	C	out: w=+0x3A, h=+0x38, size=+0x3C of the codec object; used on the 0xC00004 (header) path
+0x103EE2F8	dsp	JpegHw_FinishJob	L	after every encode/decode: ctl 4, DMA off, core start 0, clock off, release lock obj+0x1C (0x101AD310)
+0x103EED94	dsp	JpegHw_ClearRegs	C	zeros ctrl fields 0x400, 0x408 bits, F1C/F0C/F0E, F20 bit4
+0x1052E9D4	dsp	JpegHw_SetClock	C	0x40030400 bit14 (KxJpeg: clock/power on)
+0x1052EA04	dsp	JpegHw_IsClockReady	C	0x40030400 bits15:14 == 11
+0x1052EA1C	dsp	JpegHw_SetEnable	C	0x40030400 bit12
+0x1052EA4C	dsp	JpegHw_IsEnabled	C	0x40030400 bit12
+0x1052EA8C	dsp	JpegHw_SetCtrlField400a	C	0x40030400 &= 0xD827, |= arg
+0x1052EAC6	dsp	JpegHw_SetCtrlField400b	C	0x40030400 &= 0xD83C, |= arg
+0x1052EAEC	dsp	JpegHw_Ack404_8000	C	0x40030404 <- 0x8000
+0x1052EAFA	dsp	JpegHw_Ack404_2000	C	0x40030404 <- 0x2000
+0x1052EB08	dsp	JpegHw_Ack404_0800	C	0x40030404 <- 0x0800
+0x1052EB28	dsp	JpegHw_Set408Bit15	C	0x40030408 = arg?0x8000:0
+0x1052EB54	dsp	JpegHw_Set408Bit7	C	0x40030408 |= 0x80 if arg
+0x1052EB78	dsp	JpegHw_SoftReset	C	0x4003040A = arg?0x8000:0 (KxJpeg: soft reset pulse)
+0x1052EB8E	dsp	JpegHw_IsInReset	C	0x4003040A bit15
+0x1052EBA4	dsp	JpegHw_QuantTableBase480	C	returns 0x40030480
+0x1052EBC4	dsp	JpegDma_SetRun	C	0x40030F00 bit14 (KxJpeg: DMA run)
+0x1052EBF4	dsp	JpegDma_IsIdle	C	0x40030F00 bits15:14
+0x1052ED24	dsp	JpegDma_SetMode98	C	0x40030F00 bits9..8 (job+0x28)
+0x1052ED58	dsp	JpegDma_SetScale	C	0x40030F00 bits5..4 = 1/2^n
+0x1052ED8C	dsp	JpegDma_SetBit0	C	0x40030F00 bit0
+0x1052EDCE	dsp	JpegDma_SetYStride	C	0x40030F02 & 0x7FF0
+0x1052EDDE	dsp	JpegDma_GetYStride	C	0x40030F02
+0x1052EDF0	dsp	JpegDma_SetCStride	C	0x40030F08
+0x1052EE12	dsp	JpegDma_SetWidth	C	0x40030F04 & 0x1FF0
+0x1052EE34	dsp	JpegDma_SetHeight	C	0x40030F06 & 0x1FF8
+0x1052EE56	dsp	JpegDma_SetF1C	C	0x40030F1C & 0x1FF0
+0x1052EE78	dsp	JpegDma_SetF0C	C	0x40030F0C & 0x1FF0 (crop x?)
+0x1052EE88	dsp	JpegDma_SetF0E	C	0x40030F0E & 0x1FF8 (crop y?)
+0x1052EECE	dsp	JpegDma_SetYAddr	C	0x40030F10 (physical, &0x3FFFFFF0)
+0x1052EEE0	dsp	JpegDma_SetCbAddr	C	0x40030F14
+0x1052EEF2	dsp	JpegDma_SetCrAddr	C	0x40030F18
+0x1052EF3A	dsp	JpegDma2_SetRun	C	0x40030F20 bit14 (bitstream DMA)
+0x1052F0C2	dsp	JpegDma2_SetBufPages	C	0x40030F24 & 0x7FFFF (512-byte pages)
+0x1052F0D2	dsp	JpegDma2_GetBufPages	C	0x40030F24
+0x1052F0E2	dsp	JpegDma2_GetF2C	C	0x40030F2C (transferred count?)
+0x1052F0F2	dsp	JpegDma2_SetAddr	C	0x40030F28 bitstream address
+0x1052F116	dsp	JpegCore_SetSampling	C	0x40030000 bits2..0 via table 0x10648238
+0x1052F150	dsp	JpegCore_GetSampling	C	0x40030000 bits2..0
+0x1052F17E	dsp	JpegCore_SetDecodeMode	C	0x40030000 bit3 (decode family)
+0x1052F1B6	dsp	JpegCore_SetModeBit4	C	0x40030000 bit4
+0x1052F1EE	dsp	JpegCore_SetModeBit5	C	0x40030000 bit5
+0x1052F226	dsp	JpegCore_SetModeBit7	C	0x40030000 bit7
+0x1052F25E	dsp	JpegCore_Start	C	0x40030001 <- arg?1:0; sim logs JPEG0 header/decode at pc 1052F26C
+0x1052F26E	dsp	JpegCore_Ctl2	C	0x40030001 <- arg?2:0
+0x1052F280	dsp	JpegCore_Ctl4	C	0x40030001 <- arg?4:0
+0x1052F292	dsp	JpegCore_Ctl80	C	0x40030001 <- arg?0x80:0
+0x1052F2A4	dsp	JpegCore_IsBusy	C	0x40030002 bit0
+0x1052F2B8	dsp	JpegCore_SetTableSel	C	0x40030003 = 4x2-bit table selectors
+0x1052F3FA	dsp	JpegCore_SetRestartInterval	C	0x40030005/06
+0x1052F40E	dsp	JpegCore_GetRestartInterval	C	0x40030005/06
+0x1052F424	dsp	JpegCore_SetHeight	C	0x40030007/08
+0x1052F438	dsp	JpegCore_GetHeight	C	0x40030007/08
+0x1052F44E	dsp	JpegCore_SetWidth	C	0x40030009/0A
+0x1052F462	dsp	JpegCore_GetWidth	C	0x40030009/0A
+0x1052F478	dsp	JpegCore_GetByteCount	C	0x4003000B..0D (24-bit)
+0x1052F494	dsp	JpegCore_GetErrorCode	C	0x40030010 low nibble
+0x1052F4B6	dsp	JpegCore_SetOutFormat	C	0x40030012 <- arg (KxJpeg: decode output chroma format)
+0x1052F4C0	dsp	JpegCore_GetOutFormat	C	0x40030012 & 3
+0x1052F4D8	dsp	JpegCore_TableAddr	C	idx 0..11 -> 0x40030100/140/180/1C0 quant, 0x200..0x330 Huffman (table 0x10648258)
+0x1052F328	dsp	JpegCore_SetIrqEnableA	L	0x40030004 bits 0,2,4,6
+0x1052F364	dsp	JpegCore_SetIrqEnableB	L	0x40030004 bits 1,3,5,7
+0x1052F3A4	dsp	JpegCore_GetReg4Bits	L	0x40030004 byte unpacked
+0x103A3ADE	dsp	PipeServiceFactory::Instance	C	static object 0xC00566CC, guard 0xC0056738, ctor 0x103A4CB2, registers dtor; 50 callers
+0xC00566CC	dsp	g_PipeServiceFactory	C	service registry: +0x04..+0x68 service pointers (see kx-map-play.md table)
+0x103A3B16	dsp	PipeServiceFactory::CreateServices	C	new+ctor of 26 pipe services, stores at factory+0x04..0x68, then vslot2 Start(prio 13/14/18/19)
+0x103A4CB2	dsp	PipeServiceFactory::PipeServiceFactory	L	called from Instance on first use
+0x103B0E4C	dsp	ResizerService::ResizerService	C	factory+0x38, vtbl 0x105E0AC4; cmds 0x708001..9, replies 0x3020001..9; playback chain to RESIZE-B start 0x10533CA8 (cov edges)
+0x105E0AC4	dsp	vtbl_ResizerService	C	dtor 103B0EC6, Start 103B0F38, IsReady 103B0F6A, nop 103B0F6E, OnEvent 103B0F70, Execute 103B0FC6
+0x103B0EC6	dsp	ResizerService::~ResizerService	L	vtbl slot 1
+0x103B0F38	dsp	ResizerService::Start	C	Task::Spawn, slot 2
+0x103B0F70	dsp	ResizerService::OnEvent	L	slot 5; ids 0x2040001/0x20A0001/0x20A0002/0x300001/0x300002
+0x103B0FC6	dsp	ResizerService::Execute	C	slot 6; switch msg+8: 708001->103B2088, 708002->103B20F0, 708003->103B2158, 708004->103B21C0, 708005->103B12D8, 708006->103B25E2, 708007->103B2228, 708008->103B23B8, 708009->103B196C; reply 0x302000N to msg listener
+0x103B2088	dsp	ResizerService::Cmd1	L	handler of 0x708001
+0x103B20F0	dsp	ResizerService::Cmd2	C	handler of 0x708002; ran in playback
+0x103B2158	dsp	ResizerService::Cmd3	L	handler of 0x708003
+0x103B21C0	dsp	ResizerService::Cmd4	L	handler of 0x708004
+0x103B12D8	dsp	ResizerService::Cmd5	L	handler of 0x708005
+0x103B25E2	dsp	ResizerService::Cmd6	C	handler of 0x708006; ran in playback (PlaybackImageClient::Resize6 0x104678CC)
+0x103B2228	dsp	ResizerService::Cmd7	L	handler of 0x708007
+0x103B23B8	dsp	ResizerService::Cmd8	L	handler of 0x708008
+0x103B196C	dsp	ResizerService::Cmd9	L	handler of 0x708009
+0x103F24B0	dsp	Resizer_RunJob	L	1550 B; called by ResizerService Cmd6/Cmd1 and 0x103AC382; -> 0x103F2B1C
+0x103F2B1C	dsp	Resizer_RunStripes	L	loops 0x103F2F56 per band (31 RESIZE-B jobs in playback)
+0x103F2F56	dsp	Resizer_StartBand	L	-> 0x10533CA8
+0x10533CA8	dsp	ResizerHw_Start	C	sim logs RESIZE-B 0x400F0000 job started at pc 0x10533CD4 inside it
+0x103B2ABC	dsp	ShootingInfo::ShootingInfo	L	factory+0x3C, vtbl 0x105E0B64 (module tag ShootingInfo 0x103B2D00 in the same class block; map-os agrees); Execute 103B2BFA handles 0x708001 only, reply 0x3030001; PlaybackImageClient+0x18
+0x103B2BFA	dsp	ShootingInfo::Execute	L	slot 6, cmd 0x708001, reply 0x3030001
+0x103B6D54	dsp	ImgProcService::ImgProcService	L	factory+0x44, vtbl 0x105E0EC4; cmds 0x10E8001..5 -> replies 0x3050001..5; touches 0x40060000 block via 0x105352F4 (map-filter calls the requester ReqImgProc_10E8002)
+0x103B6E96	dsp	ImgProcService::Execute	C	slot 6: 10E8001->103B7010, 10E8002->103B70DA, ...; ran 64x at boot and in playback (cmd 10E8005)
+0x103B7010	dsp	ImgProcService::Cmd1	L	handler 0x10E8001
+0x103B70DA	dsp	ImgProcService::Cmd2	L	handler 0x10E8002
+0x103AFECA	dsp	GfxHuffService::GfxHuffService	L	factory+0x34, Execute 0x103B0006 -> 0x103B04D8 -> 0x103F1BCA -> 0x1053375C (0x40090000 graphics Huffman decoder, sim "JPEG decode #n"); fonts/menu graphics, not photo JPEG
+0x103B0006	dsp	GfxHuffService::Execute	C	70 calls in playback; chain to 0x1053375C (sim log JPEG decode # pc 0x10533782)
+0x1053375C	dsp	GfxHuffHw_Start	C	starts 0x40090000 decoder (pc 0x10533782 logged by sim)
+0x1045615E	dsp	IndexProcessPipeService::IndexProcessPipeService	C	factory+0x60 (prio 18), vtbl 0x105F08B8; tag fn 0x10456A76 reached only from its Execute
+0x105F08B8	dsp	vtbl_IndexProcessPipeService	C	dtor 104561E0, Start 10456252, IsReady 10456282, nop 10456286, OnEvent 10456288, Execute 1045633C
+0x104561E0	dsp	IndexProcessPipeService::~IndexProcessPipeService	L	slot 1
+0x10456252	dsp	IndexProcessPipeService::Start	C	Task::Spawn, slot 2
+0x10456288	dsp	IndexProcessPipeService::OnEvent	L	slot 5, ids 0x1100001..0x110000D (DigitalFilterService replies)
+0x1045633C	dsp	IndexProcessPipeService::Execute	C	slot 6; 0x2020001 -> 0x10456450 then reply 0x2020001; 0x2020002 -> reply only; sent by PlaybackService cmd 39 handler 0x10480270
+0x10456450	dsp	IndexProcessPipeService::Process	L	1574 B; only caller Execute(0x2020001); calls AllocBuffers 0x10456A76
+0x10456A76	dsp	IndexProcessPipeService::AllocBuffers	C	CaptureMem_Alloc with tag "(IndexProcessPipeService)" x2
+0x104E983A	dsp	TrackObjectPipeService::TrackObjectPipeService	C	new(0x5C), factory+0x64 (prio 19), vtbl 0x1063F578
+0x1063F578	dsp	vtbl_TrackObjectPipeService	C	dtor 104E98DA, Start 104E994C, AllocBuffers 104E997E, 104E9ACC, OnEvent 104E9C04, Execute 104E9C26
+0x104E98DA	dsp	TrackObjectPipeService::~TrackObjectPipeService	L	slot 1
+0x104E994C	dsp	TrackObjectPipeService::Start	C	Task::Spawn, slot 2
+0x104E997E	dsp	TrackObjectPipeService::AllocBuffers	C	slot 3; 10 CaptureMem_Alloc with tag (sizes 0xC00,0xC00,0xC00,0xAE00,0x180,0x180,0x180,0x400,0x600,0x5700) into this+0x34..0x58; ran in every scenario
+0x104E9ACC	dsp	TrackObjectPipeService::FreeBuffers	G	slot 4, 312 B, pairs with AllocBuffers
+0x104E9C04	dsp	TrackObjectPipeService::OnEvent	L	slot 5, id 0x2070001
+0x104E9C26	dsp	TrackObjectPipeService::Execute	L	slot 6; uses HW block 0x40140000 via 0x1052FFB2..0x1053036E
+0x104F2890	dsp	FaceDetectPipeService::FaceDetectPipeService	C	factory+0x68 (prio 19), vtbl 0x106403C0
+0x106403C0	dsp	vtbl_FaceDetectPipeService	C	dtor 104F2A58, Start 104F2AF6, 104F2C0E, 104F2C18, Execute 104F2C5E, OnInterrupt 104F2CFE, 104F2D1C; secondaries 0x10640400 (task), 0x10640420 (interrupt chain)
+0x104F2A58	dsp	FaceDetectPipeService::~FaceDetectPipeService	L	slot 1
+0x104F2AF6	dsp	FaceDetectPipeService::Start	C	slot 2: Task::Spawn + 4 CaptureMem_Alloc tagged "(FaceDetectPipeService)"; ran in every scenario
+0x104F2C5E	dsp	FaceDetectPipeService::Execute	C	primary slot 5 = task-subobject vtbl 0x10640408 entry after ActiveObject::Run; ids 0x30F0001/0x30F0002 (agrees with map-os)
+0x104F2CFE	dsp	FaceDetectPipeService::OnInterrupt	L	primary slot 6 = +0x20 subobject next to CInterruptChain::Regist/Unregist; HW block 0x40170000 (face engine) via 0x10554046
+0x1046A7D8	dsp	PlaybackService::PlaybackService	L	stores vtbls 0x105F1A34/+0x40/+0x58 (MI: base, task, listener)
+0x105F1A34	dsp	vtbl_PlaybackService	C	dtor 1046AE18, 1046AFB4, 1046B010, 1046B014, OnEvent 1046B016, 1046B33A, Run 1046C3D8 (task body; not a function start in functions.txt)
+0x1046AE18	dsp	PlaybackService::~PlaybackService	L	vtbl slot 1
+0x1046B016	dsp	PlaybackService::OnEvent	C	vtbl slot 5 (+ listener vtbl 0x105F1A8C); called by ImageFileReader completion 0x1045BB34 and OwnedLock::ReleaseNotify; 0x1100005..0x110000D ids
+0x1046B33A	dsp	PlaybackService::RequestFlag200	L	vtbl slot 6: sets event flag 0x200
+0x1046C3D8	dsp	PlaybackService::Run	C	task loop: EventFlag::WaitOr(this+0x44, 0xFF..); bit0 -> DisplayImage 0x1047AB0C, bit1..9 -> 0x1047B5DA/B610/B646/B67E/B6AA/B6D0/B6F6/B72C/B794, bit10 -> switch cmd this+0x28 (11..47) via tbl 0x105F1B0C; function split error: lies inside fn 0x1046C3AC
+0x105F1B0C	dsp	tbl_PlaybackService_CmdJump	C	jump table for cmd 11..47 in Run (37 entries)
+0x1046C3AC	dsp	PlaybackService::SignalStop	G	first 0x2C bytes of the split function: sets this+0x564=1 and pokes 0x1045E696/0x10466562
+0x1046C380	dsp	PlaybackService::QueueCommand	L	called by every Request* under OwnedLock; 7 hits in playback
+0x1046B358	dsp	PlaybackService::Enter	C	called from Scr01E0_PlayMenu1::Enter and 0x1026B764 at PLAY; -> 0x1045B958
+0x1046B36A	dsp	PlaybackService::Leave	L	called from Scr01E0_PlayMenu1::Leave / 0x1026B792
+0x1045B958	dsp	PlaybackService::OpenSession	L	first run after PLAY: 0x1045D808, 0x1045DC92, PlaybackMovie::Create 0x1045B9CA, 0x10460A84, 0x1045BED0
+0x10468816	dsp	PlaybackService::AllocWorkBuffers	C	once per session (flag byte +0): 4 CaptureMem pools sized by 0x103B065A/084E/0C80/0D66 tagged "(PlaybackService)", new(0x21A8) context (display geometry 0x100/0x1A4/0x140), 3 sub-objects 0x1046A6C0/A67C/A730
+0x10468B50	dsp	PlaybackService::FreeWorkBuffers	L	mirror of AllocWorkBuffers, 4 "(PlaybackService)" tags
+0x1045B0E6	dsp	PlaybackService::AllocImageBuffer	C	pool alloc with "(PlaybackService)" tag, retries with Task::Sleep; 15 calls in playback
+0x1045B19A	dsp	PlaybackService::FreeImageBuffer	C	CaptureMem_Free tag "(PlaybackService)"; 43 calls
+0x10468100	dsp	PlaybackService::AllocPlaneBuffers	L	w/h from Size (0x1036C9E8/F2) -> AllocImageBuffer + 0x1046829C plane layout; 12 calls
+0x1046829C	dsp	PlaybackService::LayoutPlanes	L	computes Y/C plane pointers for a w x h buffer
+0x1047AB0C	dsp	PlaybackService::DisplayImage	C	Run bit0 (Request cmd1 0x1046B3A0, 2 calls in playback: screennail pass and main pass); -> 0x1047B060
+0x1047B060	dsp	PlaybackService::DecodeAndShow	C	1402 B; per pass: 0x1046D4C8 load, 0x1046D92E decode, 0x1046E578 resize/show, 0x104590F0 display geometry
+0x1046D4C8	dsp	PlaybackService::LoadImageData	L	waits for ImageFileReader read (flags), allocates file buffer via AllocImageBuffer
+0x1046D92E	dsp	PlaybackService::DecodeStep	L	-> DecodeJpeg 0x1046DA26 (2x in playback)
+0x1046DA26	dsp	PlaybackService::DecodeJpeg	C	ParseHeader 0x104666A8 -> check w/h vs expected -> AllocPlaneBuffers -> Decode 0x104665FA; sets +0x565 when buffer short
+0x1046E578	dsp	PlaybackService::ScaleForDisplay	L	592 B; -> 0x1046F318 (2958 B) and 0x1047115E (main image path, first hit 490.49M after main decode)
+0x1046F318	dsp	PlaybackService::ResizeToScreen	L	sends Resizer cmd6 (0x104678CC), ImgProc 0x10E8005 (0x104679D4) and Resizer cmd5 (0x10467848)
+0x1047115E	dsp	PlaybackService::ResizeMainImage	G	2952 B, runs once after the full-size decode
+0x1047B6D0	dsp	PlaybackService::OnCmd7_WaitMedia	G	Run bit6 (Request 0x1046B546); -> 0x1045BEEA (flag waits)
+0x1047B6F6	dsp	PlaybackService::OnCmd8_ScanFiles	L	Run bit7 (Request 0x1046B57C); -> 0x1045BFE0
+0x1045BFE0	dsp	PlaybackService::BuildFileList	L	640 B: FindFileByPattern (0x1042442C), ImageFileReader open, date conv 0x10464FB2, sets current = newest; SD dir reads at 477.2M
+0x1047B72C	dsp	PlaybackService::OnCmd9_SelectImage	L	Run bit8 (Request 0x1046B5B8); -> 0x1045C3B0
+0x1045C3B0	dsp	PlaybackService::SelectCurrent	G	7 calls; index bookkeeping
+0x1047B794	dsp	PlaybackService::OnCmd10	G	Run bit9 (Request 0x1046B606), after display; -> 0x1045C354
+0x10464FB2	dsp	pb_FatDateToDays	G	uses tbl 0x105D87C4 (base year 2009 + days-per-month)
+0x105D87C4	dsp	tbl_pb_days_per_month	C	u16 2009, then 31,28,31,30,... bytes
+0x1045BB34	dsp	PlaybackService::OnFileReaderEvent	C	listener vtbl 0x105F1444 slot 2; called by ImageFileReader Execute / completion (0x10437F24, 0x104380CE, 0x1044F8A4); forwards to OnEvent
+0x1046B3A0	dsp	PlaybackService::Request_cmd1	C	OwnedLock::Acquire, cmd 1, EventFlag::Set bit0 for Run; ran in playback
+0x1046B41A	dsp	PlaybackService::Request_cmd2	C	OwnedLock::Acquire, cmd 2, EventFlag::Set bit1 for Run
+0x1046B456	dsp	PlaybackService::Request_cmd3	C	OwnedLock::Acquire, cmd 3, EventFlag::Set bit2 for Run
+0x1046B492	dsp	PlaybackService::Request_cmd4	C	OwnedLock::Acquire, cmd 4, EventFlag::Set bit3 for Run
+0x1046B4D4	dsp	PlaybackService::Request_cmd5	C	OwnedLock::Acquire, cmd 5, EventFlag::Set bit4 for Run
+0x1046B510	dsp	PlaybackService::Request_cmd6	C	OwnedLock::Acquire, cmd 6, EventFlag::Set bit5 for Run
+0x1046B546	dsp	PlaybackService::Request_cmd7	C	OwnedLock::Acquire, cmd 7, EventFlag::Set bit6 for Run; ran in playback
+0x1046B57C	dsp	PlaybackService::Request_cmd8	C	OwnedLock::Acquire, cmd 8, EventFlag::Set bit7 for Run; ran in playback
+0x1046B5B8	dsp	PlaybackService::Request_cmd9	C	OwnedLock::Acquire, cmd 9, EventFlag::Set bit8 for Run; ran in playback
+0x1046B606	dsp	PlaybackService::Request_cmd10	C	OwnedLock::Acquire, cmd 10, EventFlag::Set bit9 for Run; ran in playback
+0x1046B63E	dsp	PlaybackService::Request_cmd11	C	stores cmd 11 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047B7BA
+0x1047B7BA	dsp	PlaybackService::OnCmd11	C	handler for cmd 11 (Run switch via 0x105F1B0C)
+0x1046B682	dsp	PlaybackService::Request_cmd12	C	stores cmd 12 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047B808
+0x1047B808	dsp	PlaybackService::OnCmd12	C	handler for cmd 12 (Run switch via 0x105F1B0C)
+0x1046B750	dsp	PlaybackService::Request_cmd13	C	stores cmd 13 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047BE0A
+0x1047BE0A	dsp	PlaybackService::OnCmd13	C	handler for cmd 13 (Run switch via 0x105F1B0C)
+0x1046B79A	dsp	PlaybackService::Request_cmd14	C	stores cmd 14 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C200
+0x1047C200	dsp	PlaybackService::OnCmd14	C	handler for cmd 14 (Run switch via 0x105F1B0C)
+0x1046B7E4	dsp	PlaybackService::Request_cmd15	C	stores cmd 15 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C200
+0x1046B828	dsp	PlaybackService::Request_cmd17	C	stores cmd 17 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C310
+0x1047C310	dsp	PlaybackService::OnCmd17	C	handler for cmd 17 (Run switch via 0x105F1B0C)
+0x1046B86C	dsp	PlaybackService::Request_cmd18	C	stores cmd 18 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C310
+0x1046B8B0	dsp	PlaybackService::Request_cmd16a	C	stores cmd 16 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C41C
+0x1047C41C	dsp	PlaybackService::OnCmd16	C	handler for cmd 16 (Run switch via 0x105F1B0C)
+0x1046B90A	dsp	PlaybackService::Request_cmd16b	C	stores cmd 16 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C41C
+0x1046B958	dsp	PlaybackService::Request_cmd35	C	stores cmd 35 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C52C
+0x1047C52C	dsp	PlaybackService::OnCmd35	C	handler for cmd 35 (Run switch via 0x105F1B0C)
+0x1046B996	dsp	PlaybackService::Request_cmd19	C	stores cmd 19 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C618
+0x1047C618	dsp	PlaybackService::OnCmd19	C	handler for cmd 19 (Run switch via 0x105F1B0C)
+0x1046B9EA	dsp	PlaybackService::Request_cmd20	C	stores cmd 20 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C618
+0x1046BA3E	dsp	PlaybackService::Request_cmd21	C	stores cmd 21 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C744
+0x1047C744	dsp	PlaybackService::OnCmd21	C	handler for cmd 21 (Run switch via 0x105F1B0C)
+0x1046BA82	dsp	PlaybackService::Request_cmd22	C	stores cmd 22 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C83E
+0x1047C83E	dsp	PlaybackService::OnCmd22	C	handler for cmd 22 (Run switch via 0x105F1B0C)
+0x1046BAC0	dsp	PlaybackService::Request_cmd23	C	stores cmd 23 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047C872
+0x1047C872	dsp	PlaybackService::OnCmd23	C	handler for cmd 23 (Run switch via 0x105F1B0C)
+0x1046BAFE	dsp	PlaybackService::Request_cmd24	C	stores cmd 24 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047AD98
+0x1047AD98	dsp	PlaybackService::OnCmd24	C	handler for cmd 24 (Run switch via 0x105F1B0C)
+0x1046BB52	dsp	PlaybackService::Request_cmd25	C	stores cmd 25 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047CA4E
+0x1047CA4E	dsp	PlaybackService::OnCmd25	L	handler for cmd 25 (Run switch via 0x105F1B0C); uses DigitalFilterService::ResetScales
+0x1046BBD8	dsp	PlaybackService::Request_cmd26	C	stores cmd 26 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047D608
+0x1047D608	dsp	PlaybackService::OnCmd26	C	handler for cmd 26 (Run switch via 0x105F1B0C)
+0x1046BC32	dsp	PlaybackService::Request_cmd27	C	stores cmd 27 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047DB3C
+0x1047DB3C	dsp	PlaybackService::OnCmd27	C	handler for cmd 27 (Run switch via 0x105F1B0C)
+0x1046BC7E	dsp	PlaybackService::Request_cmd28	C	stores cmd 28 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047DF30
+0x1047DF30	dsp	PlaybackService::OnCmd28	C	handler for cmd 28 (Run switch via 0x105F1B0C)
+0x1046BD08	dsp	PlaybackService::Request_cmd29	C	stores cmd 29 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047E51A
+0x1047E51A	dsp	PlaybackService::OnCmd29	C	handler for cmd 29 (Run switch via 0x105F1B0C)
+0x1046BD78	dsp	PlaybackService::Request_cmd30	C	stores cmd 30 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047E91C
+0x1047E91C	dsp	PlaybackService::OnCmd30	C	handler for cmd 30 (Run switch via 0x105F1B0C)
+0x1046BDDC	dsp	PlaybackService::Request_cmd31	C	stores cmd 31 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047ED7E
+0x1047ED7E	dsp	PlaybackService::OnCmd31	C	handler for cmd 31 (Run switch via 0x105F1B0C)
+0x1046BE1C	dsp	PlaybackService::Request_cmd32a	C	stores cmd 32 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047F036
+0x1047F036	dsp	PlaybackService::OnCmd32	C	handler for cmd 32 (Run switch via 0x105F1B0C)
+0x1046BE72	dsp	PlaybackService::Request_cmd32b	C	stores cmd 32 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047F036
+0x1046BEC2	dsp	PlaybackService::Request_cmd33	C	stores cmd 33 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047F484
+0x1047F484	dsp	PlaybackService::OnCmd33	C	handler for cmd 33 (Run switch via 0x105F1B0C)
+0x1046BF1E	dsp	PlaybackService::Request_cmd34	C	stores cmd 34 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047FE44
+0x1047FE44	dsp	PlaybackService::OnCmd34	C	handler for cmd 34 (Run switch via 0x105F1B0C)
+0x1046BFA4	dsp	PlaybackService::Request_cmd36	C	stores cmd 36 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1047FFEC
+0x1047FFEC	dsp	PlaybackService::OnCmd36	C	handler for cmd 36 (Run switch via 0x105F1B0C)
+0x1046BFE4	dsp	PlaybackService::Request_cmd37	C	stores cmd 37 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x10480048
+0x10480048	dsp	PlaybackService::OnCmd37	C	handler for cmd 37 (Run switch via 0x105F1B0C)
+0x1046C01E	dsp	PlaybackService::Request_cmd38	C	stores cmd 38 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1048022E
+0x1048022E	dsp	PlaybackService::OnCmd38	C	handler for cmd 38 (Run switch via 0x105F1B0C)
+0x1046C058	dsp	PlaybackService::Request_cmd39	C	stores cmd 39 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x10480270
+0x10480270	dsp	PlaybackService::OnCmd39	L	handler for cmd 39 (Run switch via 0x105F1B0C); 9336 B, posts 0x2020001/2 to IndexProcessPipeService = index (thumbnail) view
+0x1046C0D2	dsp	PlaybackService::Request_cmd40	C	stores cmd 40 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x104826E8
+0x104826E8	dsp	PlaybackService::OnCmd40	C	handler for cmd 40 (Run switch via 0x105F1B0C)
+0x1046C134	dsp	PlaybackService::Request_cmd41	C	stores cmd 41 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x10482A04
+0x10482A04	dsp	PlaybackService::OnCmd41	C	handler for cmd 41 (Run switch via 0x105F1B0C)
+0x1046C19C	dsp	PlaybackService::Request_cmd42	C	stores cmd 42 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x10484B42
+0x10484B42	dsp	PlaybackService::OnCmd42	L	handler for cmd 42 (Run switch via 0x105F1B0C); reads a setting (settings_raw_get)
+0x1046C1DE	dsp	PlaybackService::Request_cmd43	C	stores cmd 43 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x10484B86
+0x10484B86	dsp	PlaybackService::OnCmd43	C	handler for cmd 43 (Run switch via 0x105F1B0C)
+0x1046C236	dsp	PlaybackService::Request_cmd44	C	stores cmd 44 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x10484DB6
+0x10484DB6	dsp	PlaybackService::OnCmd44	L	handler for cmd 44 (Run switch via 0x105F1B0C); writes a setting (settings_set)
+0x1046C270	dsp	PlaybackService::Request_cmd45	C	stores cmd 45 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1048504C
+0x1048504C	dsp	PlaybackService::OnCmd45	L	handler for cmd 45 (Run switch via 0x105F1B0C); posts 0x1100001 to DigitalFilterService = apply digital filter in playback
+0x1046C2E2	dsp	PlaybackService::Request_cmd46	C	stores cmd 46 at this+0x28, EventFlag::Set 0x400; Run jumps to 0x1048560E
+0x1048560E	dsp	PlaybackService::OnCmd46	C	handler for cmd 46 (Run switch via 0x105F1B0C)
+0x1046C32E	dsp	PlaybackService::Request_flag800	C	EventFlag::Set 0x800; caller 0x1030BF2E
+0x10468230	dsp	PlaybackService::OnCmd47	L	table entry 47 -> 0x1046E3B6 block calls it; 26 calls in playback
+0x10467E18	dsp	PlaybackImageClient::PlaybackImageClient	C	new(0x24), vtbl 0x105F154C, EventFlag at +4; copies service ptrs from PipeServiceFactory: +0x10=factory+0x28 JpegCodec, +0x14=+0x38 Resizer, +0x18=+0x3C ShootingInfo, +0x1C=+0x44 ImgProc, +0x20=+0x5C DigitalFilterService
+0x105F154C	dsp	vtbl_PlaybackImageClient	C	dtor 10467EB2, OnEvent 1046643E
+0x10467EB2	dsp	PlaybackImageClient::~PlaybackImageClient	L	slot 1
+0x1046643E	dsp	PlaybackImageClient::OnEvent	C	reply sink: called by JpegCodecService/ResizerService/ImgProcService Execute (23x in playback); EventFlag::Set
+0x104666A8	dsp	PlaybackImageClient::ParseHeader	C	-> 0x104676B0 (0xC00004)
+0x104665FA	dsp	PlaybackImageClient::Decode	C	builds plane descriptor, -> 0x1046762C (0xC00002)
+0x1046656A	dsp	PlaybackImageClient::Encode	L	-> 0x104675A8 (0xC00001), e.g. resize/save edits
+0x104675A8	dsp	PlaybackImageClient::CallJpegCodec_C00001	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0xC00001), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x1046762C	dsp	PlaybackImageClient::CallJpegCodec_C00002	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0xC00002), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x104676B0	dsp	PlaybackImageClient::CallJpegCodec_C00004	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0xC00004), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10467734	dsp	PlaybackImageClient::CallResizer_708001	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x708001), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x104677BE	dsp	PlaybackImageClient::CallResizer_708009	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x708009), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10467848	dsp	PlaybackImageClient::CallResizer_708005	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x708005), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x104678CC	dsp	PlaybackImageClient::CallResizer_708006	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x708006), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10467950	dsp	PlaybackImageClient::CallShootingInfo_708001	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x708001), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x104679D4	dsp	PlaybackImageClient::CallImgProc_10E8005	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x10E8005), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10467A58	dsp	PlaybackImageClient::CallResizer_708008	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x708008), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10467ADC	dsp	PlaybackImageClient::CallResizer_708004	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x708004), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10467B66	dsp	PlaybackImageClient::CallImgProc_10E8002	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x10E8002), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10467BF0	dsp	PlaybackImageClient::CallImgProc_10E8001	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x10E8001), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10467C7A	dsp	PlaybackImageClient::CallResizer_708002	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x708002), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10467D04	dsp	PlaybackImageClient::CallImgProc_10E8004	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x10E8004), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10467D8E	dsp	PlaybackImageClient::CallDigitalFilter_1100001	C	sync call: Message ctor, EventFlag::Clear, ActiveObject::Post(svc+8, msg cmd 0x1100001), EventFlag::WaitOr(bit2, tmo *0x1057AADC)
+0x10466952	dsp	PlaybackImageClient::Resize5	L	-> CallResizer_708005
+0x1046697E	dsp	PlaybackImageClient::Resize6	L	-> CallResizer_708006 (ran: RESIZE-B jobs)
+0x10466BDC	dsp	PlaybackImageClient::ImgProc5	L	-> CallImgProc_10E8005
+0x10467092	dsp	PlaybackImageClient::Resize2	L	-> CallResizer_708002
+0x10466406	dsp	PlaybackImageClient::Create	L	only caller of the ctor
+0x1045B9CA	dsp	PlaybackMovie::Create	L	tag "(PlaybackMovie)" alloc; builds the movie reader chain 0x104DD7B8 -> AVI classes (ctor 0x104D8946 runs at every PLAY)
+0x1045BAAE	dsp	PlaybackMovie::Destroy	G	tag "(PlaybackMovie)"
+0x10486024	dsp	PlaybackMovie::AllocFrameBuffers	G	tag "(PlaybackMovie)", called by LoadImageData path for AVI
+0x10486204	dsp	PlaybackMovie::FreeFrameBuffers	G	tag "(PlaybackMovie)"
+0x1050A580	dsp	PlaybackMovie::AllocDecodeBuffers	G	1094 B, tag "(PlaybackMovie)"
+0x1050AFE6	dsp	PlaybackMovie::FreeDecodeBuffers	G	tag "(PlaybackMovie)"
+0x1043931C	dsp	MakerNoteReader::Tag0002_PreviewImageSize	L	Pentax MakerNote tag 0x0002 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439390	dsp	MakerNoteReader::Tag0003_PreviewImageLength	L	Pentax MakerNote tag 0x0003 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439350	dsp	MakerNoteReader::Tag0004_PreviewImageStart	L	Pentax MakerNote tag 0x0004 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x104392FE	dsp	MakerNoteReader::Tag0005_PentaxModelID	L	Pentax MakerNote tag 0x0005 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x104395CE	dsp	MakerNoteReader::Tag0008_Quality	L	Pentax MakerNote tag 0x0008 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x104397FA	dsp	MakerNoteReader::Tag000C_FlashMode	L	Pentax MakerNote tag 0x000C dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x1043987C	dsp	MakerNoteReader::Tag000D_FocusMode	L	Pentax MakerNote tag 0x000D dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x104398E0	dsp	MakerNoteReader::Tag000E_AFPointSelected	L	Pentax MakerNote tag 0x000E dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439B3E	dsp	MakerNoteReader::Tag0018_AutoBracketing	L	Pentax MakerNote tag 0x0018 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439618	dsp	MakerNoteReader::Tag0019_WhiteBalance	L	Pentax MakerNote tag 0x0019 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x104393AE	dsp	MakerNoteReader::Tag001F_Saturation	L	Pentax MakerNote tag 0x001F dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439518	dsp	MakerNoteReader::Tag0020_Contrast	L	Pentax MakerNote tag 0x0020 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439464	dsp	MakerNoteReader::Tag0021_Sharpness	L	Pentax MakerNote tag 0x0021 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439684	dsp	MakerNoteReader::Tag0033_PictureMode	L	Pentax MakerNote tag 0x0033 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439906	dsp	MakerNoteReader::Tag0034_DriveMode	L	Pentax MakerNote tag 0x0034 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439976	dsp	MakerNoteReader::Tag0037_ColorSpace	L	Pentax MakerNote tag 0x0037 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x104399AA	dsp	MakerNoteReader::Tag003E_PreviewImageBorders	L	Pentax MakerNote tag 0x003E dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439A7A	dsp	MakerNoteReader::Tag003F_LensRec	L	Pentax MakerNote tag 0x003F dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439B20	dsp	MakerNoteReader::Tag0041_DigitalFilter	L	Pentax MakerNote tag 0x0041 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439D68	dsp	MakerNoteReader::Tag004D_FlashExposureComp	L	Pentax MakerNote tag 0x004D dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439D94	dsp	MakerNoteReader::Tag004F_ImageTone	L	Pentax MakerNote tag 0x004F dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439DE0	dsp	MakerNoteReader::Tag0050_ColorTemperature	L	Pentax MakerNote tag 0x0050 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439E12	dsp	MakerNoteReader::Tag005C_ShakeReductionInfo	L	Pentax MakerNote tag 0x005C dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439EEC	dsp	MakerNoteReader::Tag005D_ShutterCount	L	Pentax MakerNote tag 0x005D dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439E92	dsp	MakerNoteReader::Tag0063_Tag0063	L	Pentax MakerNote tag 0x0063 dispatched by 0x10438DE8 (exiftool name);
+0x10439EB0	dsp	MakerNoteReader::Tag0064_Tag0064	L	Pentax MakerNote tag 0x0064 dispatched by 0x10438DE8 (exiftool name);
+0x10439ECE	dsp	MakerNoteReader::Tag0065_Tag0065	L	Pentax MakerNote tag 0x0065 dispatched by 0x10438DE8 (exiftool name);
+0x10439F0A	dsp	MakerNoteReader::Tag0067_Hue	L	Pentax MakerNote tag 0x0067 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439FC0	dsp	MakerNoteReader::Tag0069_DynamicRangeExpansion	L	Pentax MakerNote tag 0x0069 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10439FF4	dsp	MakerNoteReader::Tag006C_HighLowKeyAdj	L	Pentax MakerNote tag 0x006C dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x1043A0A4	dsp	MakerNoteReader::Tag006D_ContrastHighlight	L	Pentax MakerNote tag 0x006D dispatched by 0x10438DE8 (exiftool name);
+0x1043A04C	dsp	MakerNoteReader::Tag006E_ContrastShadow	L	Pentax MakerNote tag 0x006E dispatched by 0x10438DE8 (exiftool name);
+0x1043A0FC	dsp	MakerNoteReader::Tag006F_ContrastHighlightShadowAdj	L	Pentax MakerNote tag 0x006F dispatched by 0x10438DE8 (exiftool name);
+0x1043A130	dsp	MakerNoteReader::Tag0070_FineSharpness	L	Pentax MakerNote tag 0x0070 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x1043A164	dsp	MakerNoteReader::Tag0073_MonochromeFilterEffect	L	Pentax MakerNote tag 0x0073 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x1043A1F2	dsp	MakerNoteReader::Tag0074_MonochromeToning	L	Pentax MakerNote tag 0x0074 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x1043A280	dsp	MakerNoteReader::Tag0079_ShadowCorrection	L	Pentax MakerNote tag 0x0079 dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x1043A2D2	dsp	MakerNoteReader::Tag007B_CrossProcess	L	Pentax MakerNote tag 0x007B dispatched by 0x10438DE8 (exiftool name); ran in playback
+0x10437C56	dsp	ImageFileReader::ImageFileReader	L	active object (bases 0x101AE27C/16E/A14), vtbl 0x105EDB68; created by 0x10438164; reads image files for playback
+0x105EDB68	dsp	vtbl_ImageFileReader	C	dtor 10437CF6, Start 10437D68, 10437DE2, 10437E02, OnComplete 10437E42, Execute 10437F24
+0x10437D68	dsp	ImageFileReader::Start	C	Task::Spawn, slot 2
+0x10437F24	dsp	ImageFileReader::Execute	C	slot 6, 3 calls in playback; -> 0x10437F9E
+0x10437F9E	dsp	ImageFileReader::DoLoad	L	-> format object vslot 5 (Load) e.g. ImageFileJpeg::Load 0x10435198
+0x10437E42	dsp	ImageFileReader::OnComplete	L	slot 5 -> 0x104380CE -> PlaybackService::OnFileReaderEvent
+0x104380CE	dsp	ImageFileReader::NotifyListener	L	virtual call to listener (0x1045BB34 in playback)
+0x10438164	dsp	ImageFileReader::CreateForType	L	creates ImageFileJpeg (0x104384A2), type B (0x10438514), type C (0x10438588) and the reader service
+0x104384A2	dsp	ImageFileReader::NewJpeg	L	ctor 0x10435098 + helper 0x10434C42, copies request fields
+0x10435098	dsp	ImageFileJpeg::ImageFileJpeg	L	vtbl 0x105ED940; ran for the JPG in playback
+0x105ED940	dsp	vtbl_ImageFileJpeg	C	dtor 10435120, 1043518E, 10435192, 10435196, Load 10435198, 10435246, Close 1043529C
+0x10435198	dsp	ImageFileJpeg::Load	C	vslot 5: Open 0x104378EE, ParseHeaders 0x10435414, ReadPreview 0x1043779E, ReadMain 0x1043781A
+0x1043529C	dsp	ImageFileJpeg::Close	L	vslot 7; ran once after preview read
+0x104341C4	dsp	ImageFileTypeB::ImageFileTypeB	G	vtbl 0x105ED884, same Load shape (0x104342C4 -> 0x104345D6); PEF or AVI?
+0x104342C4	dsp	ImageFileTypeB::Load	G	vslot 5; parse 0x104345D6 then ReadPreview/ReadMain
+0x10435EF8	dsp	ImageFileTypeC::ImageFileTypeC	G	vtbl 0x105ED9F0, Load 0x10435FF8 (parse 0x104362AE); DNG?
+0x10435FF8	dsp	ImageFileTypeC::Load	G	vslot 5
+0x10435414	dsp	ImageFileJpeg::ParseHeaders	C	APP1 Exif 0x10435626, TIFF header 0x104356E6 (MMII), IFD walk 0x10435474, MakerNote 0x1043728E, preview locate 0x104354DA
+0x10435626	dsp	ImageFileJpeg::ReadApp1Exif	C	string "Exif"; FileSys::Seek/Read (cov edges)
+0x104356E6	dsp	ImageFileJpeg::ReadTiffHeader	C	FileSys::Seek/Read; -> 0x1043AEB8 "MMII" byte order
+0x1043AEB8	dsp	Tiff_CheckByteOrder	L	string MMII
+0x10435474	dsp	ImageFileJpeg::ParseIfds	L	-> 0x1043ABB8 IFD walker, 0x104373BA EXIF tag store
+0x1043ABB8	dsp	TiffIfd::Walk	L	-> 0x1043AC2A, 0x1043A880
+0x1043A880	dsp	TiffIfd::ReadEntries	L	calls 0x1043AA8C 131x
+0x1043AA8C	dsp	TiffIfd::ReadEntry	C	FileSys::Seek+Read per 12-byte IFD entry (8 Read calls in playback edges; 131 calls)
+0x1043728E	dsp	ImageFileJpeg::ParseMakerNote	L	-> 0x10438D84 / 0x10438DE8 per entry (36 calls)
+0x10438DE8	dsp	MakerNoteReader::DispatchTag	C	switch on Pentax MakerNote tag id (2,3,4,5,8,0xC..0x7B), 36 handlers; handler for tag 3/4 = PreviewImageLength/Start = screennail location
+0x104354DA	dsp	ImageFileJpeg::LocatePreview	L	-> 0x104389AE (preview offset/size from MakerNote tags 3/4)
+0x1043779E	dsp	ImageFileReader::ReadPreview	C	FileSys::Read at 478.51M, right before JPEG header #1 (640x480) at 478.68M
+0x1043781A	dsp	ImageFileReader::ReadMainImage	C	FileSys::Read x2 at 481.55M; SD multi-block reads until ~490M, then JPEG header #3 (4288x2848) at 490.42M
+0x1042442C	dsp	Dcf_FindImageFile	L	FileSys::FindFileByPattern; first file op after PLAY (477.23M), from BuildFileList
+0x1044E8A8	dsp	Dcf_ExtToType	L	strings JPG PEF DNG THM SCN AVI
+0x104DDAA4	dsp	MovieService::MovieService	L	vtbl 0x106162A0 (+0x40/+0x58 secondaries), 2 Message ctors, EventFlag; built by 0x1040ADDE (live-view/movie mode side)
+0x106162A0	dsp	vtbl_MovieService	C	dtor 104DDD06, Start 104DDA22, 104DDA7A, nop 104DDAA2, OnEvent 104DDDB6, Run 104DDE5E, 104DE1EE
+0x104DDD06	dsp	MovieService::~MovieService	L	slot 1
+0x104DDA22	dsp	MovieService::Start	C	EventFlag init, Mailbox init, Task::Spawn, caches PipeServiceFactory::Instance
+0x104DDA7A	dsp	MovieService::InitAudio	G	slot 3: AudioManager::Instance 0x104F1F92 + 0x104F2090
+0x104DDDB6	dsp	MovieService::OnEvent	C	slot 5: replies 0x3030001 (ShootingInfo), 0x30C0001, 0x800006..0x800009 (StoreImage) -> Mailbox::Send to own task + EventFlag::Set
+0x104DDE5E	dsp	MovieService::Run	C	slot 6 task body (TaskEntry callee at boot); WaitOr on flags; recording loop: Prepare 0x104DE308, per-frame 0x104DE9DE/0x104DEAF2, stop 0x104DED00/0x104DF222; ids 0x30A0001..0x30A0006
+0x104DE308	dsp	Movie::Prepare	L	1208 B: CaptureMem allocs tagged "(Movie)", creates AVI writer (Iface ctor) and audio capture (0x104F0F20/0F5A/0F86)
+0x104DE9DE	dsp	Movie::RequestFrameScale	L	ActiveObject::Post cmd 0x708001 (Resizer/ImgOp family) per frame
+0x104DEAF2	dsp	Movie::WriteChunk	L	ActiveObject::Post cmd 0x800007 to StoreImage service (+ 0x30A0004)
+0x104DEC82	dsp	Movie::OpenFile	L	posts 0x800006 to StoreImage, waits flag
+0x104DED00	dsp	Movie::CloseFile	L	posts 0x800008, waits, frees "(Movie)" buffer
+0x104DEE30	dsp	Movie::ReleaseBuffers	L	CaptureMem_Free tagged "(Movie)", deletes AVI writer
+0x104DEF04	dsp	Movie::DrainMailbox	L	Mailbox::Poll loop then ReleaseBuffers
+0x104DEFC0	dsp	Movie::FinishShort	G	610 B, const 0x16E360; StoreImage helpers 0x103B44AA/0x103D2A48
+0x104DF222	dsp	Movie::Finish	L	1064 B, "(Movie)" allocs, audio stop 0x104F0FB6, StoreImage 0x103B32B6; const 0x16E360
+0x104DA97C	dsp	AviWriter::AviWriter	L	vtbl 0x10615F84 (base 0x10616038, 13 slots)
+0x10615F84	dsp	vtbl_AviWriter	C	slots 5..9 = 104DABCE, WriteHeader 104DAE40, WriteFrame 104DB0A4, 104DB26E, 104DB284
+0x104DAE40	dsp	AviWriter::WriteHeader	C	FourCCs JUNK, LIST, hydt, hymn, movi (0x4A554E4B...)
+0x104DB0A4	dsp	AviWriter::WriteFrame	C	chunk ids 00dc (video) / 01wb (audio)
+0x104DABCE	dsp	AviWriter::Open	G	vslot 5
+0x104DB284	dsp	AviWriter::WriteIndex	G	vslot 9, 662 B
+0x10616038	dsp	vtbl_AviFileBase	L	13-slot interface shared by writer (0x10615F84) and reader (0x10615CCC) at slots 10..13
+0x104D8946	dsp	AviReader::AviReader	C	vtbl 0x10615CCC (base 0x10615D68); constructed on every PLAY via PlaybackMovie::Create chain
+0x10615CCC	dsp	vtbl_AviReader	C	slot5 ParseHeader 104D8A60, 104D9004, 104D9094, 104D92CA, 104D9758, 104D9A6E, ...
+0x104D8A60	dsp	AviReader::ParseHeader	C	memcmp against "AVI hdrlINFOISFThydthymnJUNKmovi" table
+0x104D92CA	dsp	AviReader::ReadVideoFrame	G	vslot 8, 1166 B
+0x104D9758	dsp	AviReader::ReadAudioChunk	G	vslot 9, 790 B
+0x10615D68	dsp	vtbl_AviFileBase2	L	13-slot base of AviReader (stubs 104D9C8C..104D9CAA)
+0x104DD7B8	dsp	PlaybackMovie::OpenReader	L	vtbl 0x106161B4 slot 10, called by PlaybackMovie::Create; -> 0x104DD87E -> AVI reader chain
+0x104DD674	dsp	PlaybackMovieCtl::PlaybackMovieCtl	L	vtbl 0x106161B4 (16 slots)
+0x104F0CEC	dsp	AudioService::AudioService	L	vtbl 0x1063FD64; built by AudioManager vslot 2 0x104F1FC4
+0x1063FD64	dsp	vtbl_AudioService	C	dtor 104F0DAC, Start 104F0E3A, AllocBuffers 104F0E78, FreeBuffers 104F0EA6, OnEvent 104F0ECC, Run 104F11B0
+0x104F0DAC	dsp	AudioService::~AudioService	L	slot 1
+0x104F0E3A	dsp	AudioService::Start	C	Task::Spawn, slot 2; ran at boot
+0x104F0E78	dsp	AudioService::AllocBuffers	C	CaptureMem_Alloc tag "(AudioService)"
+0x104F0EA6	dsp	AudioService::FreeBuffers	C	CaptureMem_Free tag "(AudioService)"
+0x104F0ECC	dsp	AudioService::OnEvent	L	ids 0x3040001, 0x30D0001, 0x30D1001 -> EventFlag::Set
+0x104F0F20	dsp	AudioService::BeginRecord	G	called by Movie::Prepare and 0x1050B2B8 (PlaybackMovie: playback audio)
+0x104F0F5A	dsp	AudioService::Trigger	G	EventFlag::Set; from Movie::Prepare
+0x104F0FB6	dsp	AudioService::StopRecord	G	from Movie::Finish; -> 0x104D721C / 0x104D762C (audio codec driver class 0x10615B14)
+0x104F1F92	dsp	AudioManager::Instance	L	static 0xC0063AD8, registers dtor; 16 callers (UI, capture)
+0x104F1F24	dsp	AudioManager::AudioManager	L	vtbl 0x1063FE34
+0x104F1FC4	dsp	AudioManager::CreateService	L	vslot 2 -> AudioService ctor
+0x104CBAA2	dsp	DevMenu5_Screen	C	strings "Development Menu5", "(((DUST REDUCTION)))", BOARD VER, DSP CHIP VER, DUST REDUCTION TEST, MEDIA TEST, DISPLAY TEST, MEMORY TEST
+0x1050E4AC	dsp	FilterDustAlart::Process	L	called by FilterDustAlart::Execute (slot5) and DigitalFilterService::OnMessage x2; CaptureMem allocs tagged "(FilterDustAlart)", SysParam flags
+0x1050EBB2	dsp	FilterDustAlart::Downscale	G	FillChroma, ReqResizer_708003, ReqImgProc_10E8002 (map-filter names)
+0x1050F23C	dsp	FilterDustAlart::DetectDust	G	1176 B; tagged allocs, 0x1050FDA8/0x1050FF86/0x1050FA68
+0x1050F748	dsp	FilterDustAlart::Stage3	G	tagged alloc, 0x1050FCC4 x2
+0x1050FA68	dsp	FilterDustAlart::Stage2b	G	tagged allocs, from DetectDust
+0x1051016C	dsp	FilterDustAlart::Render	G	876 B, tagged alloc; 3 calls from Process
+0x101B9EC4	dsp	JpegDecoder::Instance	L	static singleton, registers dtor; first call from 0x1024D2C8 at boot (cov)
+0x101BA736	dsp	JpegDecoder::JpegDecoder	C	new(0x1C), vtbl 0x1057D5A4, EventFlag at +4; CaptureMem_Alloc 0x9FDE and 0x70880 tagged "(JpegDecoder)"
+0x101BA7D8	dsp	JpegDecoder::~JpegDecoder	C	frees both "(JpegDecoder)" buffers
+0x101B9F30	dsp	JpegDecoder::DecodeToBuffer	L	854 B: decode (0x101BA28E) then resize (0x101BA414); callers 0x101E4F00/0x101E4F78 (UI menu-screen area)
+0x101BA28E	dsp	JpegDecoder::CallDecode	C	sync post 0xC00002 to JpegCodecService (factory), prints "GetErrorCode() = %d"
+0x101BA414	dsp	JpegDecoder::CallResize	C	sync post 0x708001 via factory service
+0x101B9EFC	dsp	JpegDecoder::OnEvent	L	replies 0xC00002 / 0x3030001 -> EventFlag::Set

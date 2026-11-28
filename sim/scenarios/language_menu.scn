@@ -1,0 +1,28 @@
+# Navigate the Language menu from Initial Setting with the 4-way pad and OK (GPIO 0x5A0 keys).
+at 200M press MENU
+at 230M release MENU
+wait 40M
+expect-crc region EDB5E435          # Initial Setting, Language row selected
+key RIGHT                           # open the Language list
+wait 30M
+shot lang_1_list
+expect-crc lcd E8643A54             # English selected (soft keys "Cancel / OK")
+key DOWN
+wait 30M
+shot lang_2_francais
+expect-crc lcd EA6AC914             # Francais (soft keys "Annuler")
+key DOWN
+wait 30M
+shot lang_3_deutsch
+expect-crc lcd 6E459376             # Deutsch
+key UP
+wait 30M
+expect-crc lcd EA6AC914             # back to Francais
+key OK
+wait 30M
+shot lang_4_reglages
+expect-crc lcd 23E23C70             # Initial Setting, now in French ("Reglages initiaux")
+key DOWN
+wait 30M
+shot lang_5_paris
+expect-crc lcd 89AEA1EB             # home-city row selected

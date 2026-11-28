@@ -1,0 +1,15 @@
+lens kit18-55
+dial M
+wait 100M
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+wait 30M
+key RIGHT
+wait 40M
+key RIGHT
+wait 30M
+key OK
+wait 40M
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+wait 30M
+shot g_status
+end

@@ -1,0 +1,5 @@
+# One shot from the idle configured snapshot (state/idle420_configured_card.kxs + fresh sd/card.img).
+shoot
+expect-file last size>100000
+card-get last shot.jpg
+shot review lcd

@@ -1,0 +1,10 @@
+# Three shots in a row on a cold-booted stock camera with a card (unconfigured: black idle screen).
+# Each 'shoot' = full press through KxInput; KxRelease plays the body side; waits for the file on the card.
+at 300M shoot
+expect-file /DCIM/100_0101/IMGP0001.JPG size>500000
+shoot
+expect-file /DCIM/100_0101/IMGP0002.JPG size>500000
+shoot
+expect-file last size>500000
+expect-files 3
+shot after_three

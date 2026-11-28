@@ -1,0 +1,107 @@
+addr	chip	name	conf	source	evidence	size	covered
+0x103B6B78	dsp	Suppre::Execute	C	nrdist	nrdist: msg 0x10E8001 (stage 0A); if job+0x44 (req+0x47) != 0: GetWorkBuffer, HighIsoNrDrv::Program, wai_flg(Suppre+0x38, 1, timeout *0x1057AADC), HighIsoNrDrv::Finish; reply 0x3040001. ISO 1600/2000 captures complete with the sim model	278	yes
+0x103B6CA4	dsp	Suppre::GetWorkBuffer	C	nrdist	nrdist: returns Suppre+0x30 or +0x34 by 0x103E98B2(); passed as the 0x400A work buffer (+0x40, 0x0FD7F400 in captures). Was Suppre::StartHighIsoNr	38	yes
+0x103F34B4	dsp	HighIsoNrDrv::Program	C	nrdist	nrdist: (drv, svc, P=req+0x10B4, work): lock drv+0x14, programs every 0x400A register from P (map in kx-map-nr-dist.md), IrqSource_Enable(drv+0x10, 0x80000005), start +0x02 bit 14. Was HighIsoNr_Program400A	782	yes
+0x103F37C2	dsp	HighIsoNrDrv::Finish	C	nrdist	nrdist: IrqSource_Disable(0x80000005), clears +0x02 start, unlock drv+0x14	58	yes
+0x103F37FC	dsp	HighIsoNrDrv::ctor	L	nrdist	nrdist: vtable 0x105E9F80/0x105E9FB0, mutexes at +0x18/+0x30	120	no
+0x103F3874	dsp	HighIsoNrDrv::dtor	L	nrdist	nrdist: same vtables, deletes +0x18/+0x30	104	no
+0x103C4246	dsp	CImageTuning::SelectHighIsoNrParams	C	nrdist	nrdist: fills the NR struct S = req+0x3FF4 (read by PrepSuppre): row = A+0x26+A+0x28+A+0x2A+A+0x2E-16 (<=111), level = T+0x64 (0..3); six u16[4][112] tables 0x105E3524/38A4/3C24/3FA4/4324/46A4 -> S+4/6, +8/A, +E, +10, +18, +1A; S+0=2, +C=0, +D=1; watch-confirmed only writer. Was CImageTuning::SelectLevelParams	236	yes
+0x103DD6A6	dsp	CaptureRequest::PrepSuppre	C	nrdist	nrdist: stage 0A: P = req+0x10B4: +0x44 = req+0x47 (enable); planes from req+0x110.. (or +0x15C), outputs = Cb/Cr - 16; tuning from S = req+0x3FF4 (+0 mode, +4..A thresholds, +C/+D flags, +E, +10, +14 LUT ptr, +18, +1A, +1C, +20)	30	yes
+0x10534ABC	dsp	Nr400A_SetEnable	C	nrdist	nrdist: 0x400A0000 bit 0	16	yes
+0x10534ACC	dsp	Nr400A_GetEnable	C	nrdist	nrdist: 0x400A0000 bit 0	20	no
+0x10534AE0	dsp	Nr400A_Start	C	nrdist	nrdist: 0x400A0002 = arg ? 0x4000 : 0 (start; the sim model completes on it)	22	yes
+0x10534AF6	dsp	Nr400A_IsIdle	L	nrdist	nrdist: (0x400A0002 & 0xC000) == 0xC000	24	no
+0x10534B0E	dsp	Nr400A_SetTh08	C	nrdist	nrdist: 0x400A0008 = lo | hi<<8 (T0 = S+4/+6; 13 at ISO 1600, 16 at ISO 2000 Medium)	16	yes
+0x10534B1E	dsp	Nr400A_GetTh08Lo	C	nrdist	nrdist: 0x400A0008 low byte	14	no
+0x10534B2C	dsp	Nr400A_GetTh08Hi	C	nrdist	nrdist: 0x400A0008 high byte	16	no
+0x10534B3C	dsp	Nr400A_SetTh0A	C	nrdist	nrdist: 0x400A000A = lo | hi<<8 (T1 = S+8/+A)	16	yes
+0x10534B4C	dsp	Nr400A_GetTh0ALo	C	nrdist	nrdist: 0x400A000A low byte	14	no
+0x10534B5A	dsp	Nr400A_GetTh0AHi	C	nrdist	nrdist: 0x400A000A high byte	16	no
+0x10534B6A	dsp	Nr400A_Set0C	C	nrdist	nrdist: 0x400A000C 5 bits (T4 = S+0x18: 4 at ISO 1600, 6 at ISO 2000)	14	yes
+0x10534B78	dsp	Nr400A_Get0C	C	nrdist	nrdist: 0x400A000C	16	no
+0x10534B88	dsp	Nr400A_SetMode	C	nrdist	nrdist: 0x400A0010 bits 0-2 (= S+0 + 1 = 3)	34	yes
+0x10534BAA	dsp	Nr400A_GetMode	C	nrdist	nrdist: 0x400A0010 bits 0-2	14	no
+0x10534BB8	dsp	Nr400A_Set10b45	C	nrdist	nrdist: 0x400A0010 bits 4-5 (S+0x1A 0/1/2 -> 0/0x10/0x20)	34	yes
+0x10534BDA	dsp	Nr400A_Get10b45	C	nrdist	nrdist: 0x400A0010 bits 4-5	14	no
+0x10534BE8	dsp	Nr400A_SetLutEnable	C	nrdist	nrdist: 0x400A0010 bit 8 (S+0xC; LUT 0x400A0100 copied from S+0x14 when set; 0 in all captures)	44	yes
+0x10534C14	dsp	Nr400A_GetLutEnable	C	nrdist	nrdist: 0x400A0010 bit 8	22	no
+0x10534C2A	dsp	Nr400A_Set10b9	C	nrdist	nrdist: 0x400A0010 bit 9 (S+0xD = 1)	44	yes
+0x10534C56	dsp	Nr400A_Get10b9	C	nrdist	nrdist: 0x400A0010 bit 9	22	no
+0x10534C6C	dsp	Nr400A_Set10b10_11	C	nrdist	nrdist: 0x400A0010 bits 10-11 (S+0x1C 0/1/2 -> 0/0x400/0xC00)	34	yes
+0x10534C8E	dsp	Nr400A_Get10b10_11	C	nrdist	nrdist: 0x400A0010 bits 10-11	16	no
+0x10534C9E	dsp	Nr400A_Set10b12_14	C	nrdist	nrdist: 0x400A0010 bits 12-14 (S+0x20)	40	yes
+0x10534CC6	dsp	Nr400A_Get10b12_14	C	nrdist	nrdist: 0x400A0010 bits 12-14	20	no
+0x10534CDA	dsp	Nr400A_Set14	C	nrdist	nrdist: 0x400A0014 byte (S+0xE, 0)	12	yes
+0x10534CE6	dsp	Nr400A_Get14	C	nrdist	nrdist: 0x400A0014	14	no
+0x10534CF4	dsp	Nr400A_SetGain16	C	nrdist	nrdist: 0x400A0016 9 bits (S+0x10 = 256 in every table row)	16	yes
+0x10534D04	dsp	Nr400A_GetGain16	C	nrdist	nrdist: 0x400A0016	18	no
+0x10534D16	dsp	Nr400A_SetWidth	C	nrdist	nrdist: 0x400A001C & 0x3FF0 (P+8, 4288)	16	yes
+0x10534D26	dsp	Nr400A_SetHeight	C	nrdist	nrdist: 0x400A001E & 0x3FF0 (P+0xA, 2848)	16	yes
+0x10534D36	dsp	Nr400A_GetWidth	C	nrdist	nrdist: 0x400A001C	18	no
+0x10534D48	dsp	Nr400A_GetHeight	C	nrdist	nrdist: 0x400A001E	18	no
+0x10534D5A	dsp	Nr400A_LutBase	C	nrdist	nrdist: returns 0x400A0100 (256-byte LUT)	8	no
+0x10534D62	dsp	Nr400A_SetChromaFormat	C	nrdist	nrdist: 0x400A0020 bits 0-2 (P+4 0..4; 2 = 4:2:2, strides halved)	34	yes
+0x10534D84	dsp	Nr400A_GetChromaFormat	C	nrdist	nrdist: 0x400A0020 bits 0-2	14	no
+0x10534D92	dsp	Nr400A_Set20b15	C	nrdist	nrdist: 0x400A0020 bit 15 set when arg == 0 (Y address region flag from 0x103E98B2)	44	yes
+0x10534DBE	dsp	Nr400A_Set20b14	C	nrdist	nrdist: 0x400A0020 bit 14 set when arg == 0 (Cb-out region flag)	44	yes
+0x10534DEA	dsp	Nr400A_Set20b13	C	nrdist	nrdist: 0x400A0020 bit 13 set when arg == 0 (work-buffer region flag)	44	yes
+0x10534E16	dsp	Nr400A_Get20b15	C	nrdist	nrdist: 0x400A0020 bit 15	22	no
+0x10534E2C	dsp	Nr400A_Get20b14	C	nrdist	nrdist: 0x400A0020 bit 14	22	no
+0x10534E42	dsp	Nr400A_Get20b13	C	nrdist	nrdist: 0x400A0020 bit 13	22	no
+0x10534E58	dsp	Nr400A_SetYAddr	C	nrdist	nrdist: 0x400A0024 (Y plane in, phys)	18	yes
+0x10534E6A	dsp	Nr400A_SetCbIn	C	nrdist	nrdist: 0x400A002C	18	yes
+0x10534E7C	dsp	Nr400A_SetCrIn	C	nrdist	nrdist: 0x400A0030	18	yes
+0x10534E8E	dsp	Nr400A_SetCbOut	C	nrdist	nrdist: 0x400A0034 (= Cb in - 16: written in place)	18	yes
+0x10534EA0	dsp	Nr400A_SetCrOut	C	nrdist	nrdist: 0x400A0038 (= Cr in - 16)	18	yes
+0x10534F0C	dsp	Nr400A_SetYStride	C	nrdist	nrdist: 0x400A0028 (4352)	16	yes
+0x10534F1C	dsp	Nr400A_SetCbStride	C	nrdist	nrdist: 0x400A003C (2176 for 4:2:2)	16	yes
+0x10534F2C	dsp	Nr400A_SetCrStride	C	nrdist	nrdist: 0x400A003E	16	yes
+0x10534F72	dsp	Nr400A_SetWorkAddr	C	nrdist	nrdist: 0x400A0040 (work buffer)	18	yes
+0x1052DC0E	dsp	IrqSrc_Enable_400A	C	nrdist	nrdist: 0x400A0004 bit 8 = enable	22	yes
+0x1052DC24	dsp	IrqSrc_IsEnabled_400A	C	nrdist	nrdist: 0x400A0004 bit 8	22	no
+0x1052DC3A	dsp	IrqSrc_Pending_400A	C	nrdist	nrdist: 0x400A0004 bit 0 = done	20	yes
+0x1052DC4E	dsp	IrqSrc_Clear_400A	C	nrdist	nrdist: 0x400A0004 |= 1 (write-1-to-clear, keeps the enable bit)	18	yes
+0x1052DC60	dsp	IrqSrc_Enable_400B	C	nrdist	nrdist: 0x400B0006 bit 15	22	no
+0x1052DC76	dsp	IrqSrc_IsEnabled_400B	C	nrdist	nrdist: 0x400B0006 bit 15	22	no
+0x1052DC8C	dsp	IrqSrc_Pending_400B	C	nrdist	nrdist: 0x400B0006 bit 7	20	no
+0x1052DCA0	dsp	IrqSrc_Clear_400B	C	nrdist	nrdist: 0x400B0006 |= 0x80	18	no
+0x1052DCB2	dsp	IrqSrc_Enable_4016	C	nrdist	nrdist: 0x40160004 bit 15	22	yes
+0x1052DCC8	dsp	IrqSrc_IsEnabled_4016	C	nrdist	nrdist: 0x40160004 bit 15	22	no
+0x1052DCDE	dsp	IrqSrc_Pending_4016	C	nrdist	nrdist: 0x40160004 bit 7 = done	20	yes
+0x1052DCF2	dsp	IrqSrc_Clear_4016	C	nrdist	nrdist: 0x40160004 |= 0x80	18	yes
+0x103EC7CC	dsp	ImageIntAggregator::Isr_400A	C	nrdist	nrdist: aggregator line 0 (FR 40) bit 22: pending -> clear -> if enabled callback source 0x80000005	86	yes
+0x103EC822	dsp	ImageIntAggregator::Isr_400B	C	nrdist	nrdist: bit 20, source 0x80000006	86	no
+0x103EC878	dsp	ImageIntAggregator::Isr_4016	C	nrdist	nrdist: bit 19, source 0x80000007	86	yes
+0x103ED296	dsp	ImageIntAggregator::DispatchLine	C	nrdist	nrdist: tests source-word bits 8..25 and calls the per-block ISR (bit 22 0x400A, 20 0x400B, 19 0x4016, 13 font decoder, 11/12 resizers); routing 0x550 = FF8700FF (line 0 enables 8-15, 19-22)	252	yes
+0x103A39F8	dsp	DistortionService::Execute	C	nrdist	nrdist: msg 0x708001: GeomDrv4016::Program(svc+0x24, svc+4, msg+4), wai_flg(svc+0x28, 1), Finish, reply 0x20B0001; one job per shot in lens_dist; completes with the sim model	230	yes
+0x103E6BD4	dsp	GeomDrv4016::Program	C	nrdist	nrdist: programs 0x4016 from the job (map in kx-map-nr-dist.md), reset pulse when not idle, IrqSource_Enable(0x80000007), start +0x02 bit 14	646	yes
+0x103E6E5A	dsp	GeomDrv4016::Finish	C	nrdist	nrdist: IrqSource_Disable(0x80000007), clear start, 0x103EC652, unlock	70	yes
+0x10525C4A	dsp	Geom4016_SetReset	C	nrdist	nrdist: 0x40160000 = arg ? 0x8000 : 0	22	yes
+0x10525C60	dsp	Geom4016_GetReset	C	nrdist	nrdist: 0x40160000 bit 15	22	no
+0x10525C76	dsp	Geom4016_Start	C	nrdist	nrdist: 0x40160002 bit 14 (mask 0x38E3 kept)	44	yes
+0x10525CA2	dsp	Geom4016_IsIdle	L	nrdist	nrdist: (0x40160002 & 0xC000) == 0xC000	24	no
+0x10525CCE	dsp	Geom4016_SetSrcRegion	C	nrdist	nrdist: 0x40160002 bit 13 (from 0x103E98B2(src))	44	yes
+0x10525CFA	dsp	Geom4016_SetDstRegion	C	nrdist	nrdist: 0x40160002 bit 12 (from 0x103E98B2(dst))	44	yes
+0x10525D52	dsp	Geom4016_Set02b11	C	nrdist	nrdist: 0x40160002 bit 11 (always 0)	44	yes
+0x10525D94	dsp	Geom4016_SetFormat	C	nrdist	nrdist: 0x40160002 bits 6-7 (job+0: 0/1/2 -> 0/0x40/0x80; 1 in lens correction)	34	yes
+0x10525DC4	dsp	Geom4016_Set02b5	C	nrdist	nrdist: 0x40160002 bit 5 (job+0x14)	42	yes
+0x10525E02	dsp	Geom4016_Set02b1	C	nrdist	nrdist: 0x40160002 bit 1 (job+0x15)	42	yes
+0x10525E2C	dsp	Geom4016_Set02b0	C	nrdist	nrdist: 0x40160002 bit 0 (job+0x16)	42	yes
+0x10525E7E	dsp	Geom4016_SetSrc	C	nrdist	nrdist: 0x40160010 (job+0xC)	18	yes
+0x10525EA2	dsp	Geom4016_SetSrcStride	C	nrdist	nrdist: 0x40160014 & 0x7FF0 (job+4)	16	yes
+0x10525EC4	dsp	Geom4016_SetWidth	C	nrdist	nrdist: 0x40160016 & 0x1FFF (job+6)	16	yes
+0x10525EE6	dsp	Geom4016_SetHeight	C	nrdist	nrdist: 0x40160018 & 0x1FFF (job+8)	16	yes
+0x10525F08	dsp	Geom4016_SetDst	C	nrdist	nrdist: 0x40160020 (job+0x10)	18	yes
+0x10525F2C	dsp	Geom4016_SetDstStride	C	nrdist	nrdist: 0x40160024 & 0x7FF0 (job+0xA)	16	yes
+0x10525F4E	dsp	Geom4016_Set30b14_15	C	nrdist	nrdist: 0x40160030 bits 14-15 (job+0x18 0/1/2 -> 0/0x4000/0x8000)	34	yes
+0x10525F80	dsp	Geom4016_Set30b13	C	nrdist	nrdist: 0x40160030 bit 13 set when arg == 0	44	yes
+0x10525FC2	dsp	Geom4016_Set32b15	L	nrdist	nrdist: 0x40160032 bit 15	42	no
+0x10526016	dsp	Geom4016_Set34	C	nrdist	nrdist: 0x40160034 = (job+0x1E & 0x3F)<<8 | job+0x1C & 0x3F	20	yes
+0x10526058	dsp	Geom4016_Set40b15	C	nrdist	nrdist: 0x40160040 bit 15 (job+0x28)	44	yes
+0x1052609A	dsp	Geom4016_Set40Lo	C	nrdist	nrdist: 0x40160040 bits 0-9 (job+0x2A; 0xFF)	32	yes
+0x105260C8	dsp	Geom4016_Set40b14	C	nrdist	nrdist: 0x40160040 bit 14 set when arg == 0	44	yes
+0x1052610A	dsp	Geom4016_Set40b11_13	C	nrdist	nrdist: 0x40160040 bits 11-13 (job+0x2C 0..5)	34	yes
+0x1052613C	dsp	Geom4016_Set40b10	C	nrdist	nrdist: 0x40160040 bit 10 (job+0x30)	44	yes
+0x1052617E	dsp	Geom4016_SetTableLen	C	nrdist	nrdist: 0x40160042 (job+0x32; 612 for kit 18-55)	10	yes
+0x10526192	dsp	Geom4016_SetTable	C	nrdist	nrdist: 0x40160044 (job+0x34, phys)	18	yes
+0x105261B6	dsp	Geom4016_Set50	C	nrdist	nrdist: 0x40160050 = job+0x38 ? 0x40 : 0	18	yes

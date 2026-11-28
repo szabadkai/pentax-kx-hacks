@@ -1,0 +1,6 @@
+# From the idle configured snapshot (state/idle420_configured_card.kxs) with a fresh copy of sd/card.img:
+# two shots; the first file must be IMGP0001 (the snapshot was taken with an empty card).
+shoot
+expect-file last size>500000
+shoot
+expect-files 2

@@ -1,0 +1,14 @@
+# Memory benchmark: C:\APP\BENCH.TXT on the card -> results screen before Doom; OK -> Doom starts (title).
+at 450M press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 900M
+shot bench lcd
+press OK
+wait 12M
+release OK
+wait 900M
+shot title lcd
+end

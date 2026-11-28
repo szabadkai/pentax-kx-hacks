@@ -1,0 +1,88 @@
+--- a/KxDisplay.java	2026-11-14 18:08:41
++++ b/KxDisplay.java	2026-11-14 18:08:41
+@@ -35,6 +35,49 @@
+     static final int OUT_W = 640, OUT_H = 480;     // aspect-correct view of the 4:3 panel
+     static final boolean swapCbCr = Boolean.getBoolean("lcdSwapCbCr");   // wrong order on purpose (Y|Cr|Cb), for comparison only
+     static final boolean maskOn = !"false".equals(System.getProperty("lcdMask"));   // -DlcdMask=false: ignore the index mask
++    // Camera behaviour seen with the app launcher on a real K-x (2026-11-14), both [G] as to the mechanism:
++    //  -DlcdPalLock=true: palette words written while that controller's OSD layer is on are stored (they read
++    //   back) but the scan-out keeps using the entry it had; the firmware itself writes the palette only once,
++    //   at boot, before it switches the OSD layer on.
++    //  -DlcdBlink=true: entries with bit 27 set are hidden (alpha 0) in every other period of +0xF2 frames
++    //   (30 = ~0.5 s); in the ROM palette that bit marks the unused slots 01-0E, 13, 87, 8E, A4, E4-FE.
++    static final boolean palLock = Boolean.getBoolean("lcdPalLock");
++    static final boolean blink = Boolean.getBoolean("lcdBlink");
++    //  -DlcdVideoMute=true: video0 +0x28 bit 31 set = the layer shows no frame (black). The firmware sets it at idle
++    //   (0x1053E308 from ScreenControl) and clears it for live view; what the camera shows instead is [G].
++    static final boolean videoMute = Boolean.getBoolean("lcdVideoMute");
++
++    /** -DlcdPalLock: the palette the scan-out uses, per controller (see palLock). */
++    static class PalLatch implements MemoryActivityListener, KxFastMem.Paged {
++        static PalLatch it;
++        final DebuggableMemory mem;
++        final int[][] used = new int[2][256];
++        final boolean[][] latched = new boolean[2][256];
++        long dropped;
++        PalLatch(DebuggableMemory mem) { this.mem = mem; }
++        static int entry(DebuggableMemory m, int dc, int i) {
++            int k = dc == LCD ? 0 : 1;
++            return it != null && it.latched[k][i] ? it.used[k][i] : r32(m, dc + 0x400 + 4 * i);
++        }
++        public boolean coversPage(int page) { return page == 0x4004; }
++        public boolean matches(int a) { return (a & 0xFFFFF400) == 0x40040400; }   // 0x40040400-7FF, 0x40040C00-FFF
++        public boolean isReadOnly() { return true; }
++        void store(int a, int size) {
++            int dc = (a & 0x800) == 0 ? LCD : TV, k = dc == LCD ? 0 : 1, i = (a & 0x3FF) >> 2;
++            if ((r16(mem, dc + 0xC0) & 0x4000) == 0) { latched[k][i] = false; return; }   // layer off: the write takes effect
++            if (!latched[k][i]) { used[k][i] = r32(mem, dc + 0x400 + 4 * i); latched[k][i] = true; }   // (called before the store)
++            if (dropped++ == 0) System.out.printf("LCD palette: write to %08X while the OSD layer is on -> not shown (-DlcdPalLock)%n", a);
++        }
++        public Byte onLoadData8(byte[] p, int a, byte v, DebuggableMemory.AccessSource s) { return null; }
++        public Integer onLoadData16(byte[] p, int a, int v, DebuggableMemory.AccessSource s) { return null; }
++        public Integer onLoadData32(byte[] p, int a, int v, DebuggableMemory.AccessSource s) { return null; }
++        public void onLoadInstruction8(byte[] p, int a, byte v, DebuggableMemory.AccessSource s) {}
++        public void onLoadInstruction16(byte[] p, int a, int v, DebuggableMemory.AccessSource s) {}
++        public void onLoadInstruction32(byte[] p, int a, int v, DebuggableMemory.AccessSource s) {}
++        public void onStore8(byte[] p, int a, byte v, DebuggableMemory.AccessSource s) { store(a, 1); }
++        public void onStore16(byte[] p, int a, int v, DebuggableMemory.AccessSource s) { store(a, 2); }
++        public void onStore32(byte[] p, int a, int v, DebuggableMemory.AccessSource s) { store(a, 4); }
++    }
+ 
+     static int ram(int phys) { return 0xC0000000 | (phys & 0x0FFFFFFF); }   // phys 0x0Fxxxxxx = SDRAM
+     static int r16(DebuggableMemory m, int a) { return m.loadUnsigned16(a, null); }
+@@ -90,9 +133,12 @@
+      */
+     static int[] palette(DebuggableMemory m, int dc, int[] alpha) {
+         int[] rgb = new int[256];
++        int blinkPeriod = r16(m, dc + 0xF2) & 0x3FE;
++        boolean blinkOff = blink && blinkPeriod != 0 && KxBoot.vsync != null && (KxBoot.vsync.count / blinkPeriod & 1) != 0;
+         for (int i = 0; i < 256; i++) {
+-            int e = r32(m, dc + 0x400 + 4 * i);
++            int e = PalLatch.entry(m, dc, i);
+             boolean visible = !maskOn || (r16(m, dc + 0xD0 + 2 * (i >> 4)) >> (i & 15) & 1) != 0;
++            if (blinkOff && (e & 0x08000000) != 0) visible = false;
+             alpha[i] = visible ? (e >>> 24) & 7 : 0;
+             rgb[i] = swapCbCr ? ycc((e >>> 16) & 0xFF, e & 0xFF, (e >>> 8) & 0xFF) : ycc((e >>> 16) & 0xFF, (e >>> 8) & 0xFF, e & 0xFF);
+         }
+@@ -149,11 +195,12 @@
+                     int best = -1;
+                     for (int i = 0; i < 256; i++) if (hist[i] > 0 && (best < 0 || hist[i] > hist[best])) best = i;
+                     if (best < 0) break;
+-                    info.append(String.format(" %02X=%08X(%d)", best, r32(m, dc + 0x400 + 4 * best), hist[best]));
++                    info.append(String.format(" %02X=%08X(%d)", best, PalLatch.entry(m, dc, best), hist[best]));
+                     hist[best] = 0;
+                 }
+                 info.append('\n');
+             } else {
++                if (videoMute && l.base == 0x10 && (r32(m, dc + 0x28) & 0x80000000) != 0) { info.append("  -> muted (+0x28 bit 31, -DlcdVideoMute): black\n"); continue; }
+                 if (blankZero && !planeWritten(m, l)) { info.append("  -> planes all zero (never written): shown as black\n"); continue; }
+                 int ya = ram(l.addr[0]), cba = ram(l.addr[1]), cra = ram(l.addr[2]);
+                 for (int y = 0; y < ph; y++) {
+@@ -225,6 +272,7 @@
+     // ---- periodic frames ------------------------------------------------------------------------
+     /** -DlcdEvery=N: write OUT/lcd_frame_NNNNN.png every N LCD frames, only when the picture changed. */
+     public static void install(DebuggableMemory mem, String outDir) {
++        if (palLock) mem.addActivityListener(PalLatch.it = new PalLatch(mem));
+         int every = Integer.getInteger("lcdEvery", 0);
+         if (every > 0) mem.addActivityListener(new Frames(mem, outDir, every));
+     }

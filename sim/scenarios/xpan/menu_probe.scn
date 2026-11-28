@@ -1,0 +1,19 @@
+key MENU
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key RIGHT
+wait 30M
+shot m3 lcd
+key DOWN
+wait 30M
+shot m4 lcd
+key RIGHT
+wait 30M
+shot m5 lcd

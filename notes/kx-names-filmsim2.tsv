@@ -1,0 +1,11 @@
+addr	chip	name	conf	source	evidence	size	covered
+0x104E16F0	dsp	CAwb::Estimate_CpForcesCte	C	filmsim2	block in CAwb::Estimate 0x104E16B2: if (in+0x94 Cross Processing != 0) in+0x20 (WB mode, store 0x0B) = 0x10 = CTE; sim: P1 in+0x94=2 -> 0x10, block loop r5 4 instead of 1, WB 26A/104/104/14F vs Off 17A/104/104/211; v2 patches 0x104E16F4 to "== 1"	14	yes
+0x103E54FC	dsp	BackEnd_ApplyShotOverrides	L	filmsim2	(?, store copy r5, kind r6): per-shot settings copy (store+0xB2+id, 0x805DA7F8 in sim) adjusted for effects; kind 0 = still capture (sim), 0xA/5/8 other paths; flag [r14-32] -> tail 0x103E5B32 writes store 0x0B (WB) = 0; r11 -> 0x103E5D70; [r14-20] -> store_load_tone_defaults 0x103E5FA4	1640	yes
+0x103E5AC6	dsp	BackEnd_ApplyShotOverrides_CpBlock	C	filmsim2	kind-0 path: reads store 0x9E; if != 0 sets force_wb_auto [r14-32], r11, [r14-20] = 1; sim: daylight WB + CP P1 -> store 0x0B 1 -> 0 at 0x10378804 (rp 0x103E5B46); v2 replaces 0x103E5ACC with a call to wb_keep	14	yes
+0x103E5572	dsp	BackEnd_ApplyShotOverrides_CpBlockA	C	filmsim2	same Cross Processing block in the kind-0xA path (not reached in any sim shot); also gated by 0x103E5F5C; not patched in v2	28	no
+0x103E5B32	dsp	BackEnd_ApplyShotOverrides_Tail	C	filmsim2	if [r14-32] store 0x0B = 0 (WB Auto); if r11 call 0x103E5D70; if [r14-20] call store_load_tone_defaults	50	yes
+0x103E5D70	dsp	BackEnd_EffectOverrides2	G	filmsim2	called from the tail when r11 != 0 (Cross Processing); writes store id 0x0F = 7 in a CP shot	?	yes
+0x10650040	dsp	filmsim2_wb_keep	C	filmsim2	mod v2, hand assembly in free flash: r0 = 1; r11 = 1; [r14-20] = 1; if (r4 == 1 Random) [r14-32] = 1; ret	14	yes
+0x105E54F0	dsp	vtbl_PreStageAwb	C	filmsim2	vtable of the PreStage AWB object (RAM 0x80618FBC); slot +0x28 {adj, fn} = PreStage_RunAwb 0x103C6698 (entry word at 0x105E551C); vcall 0x103B9D52	?	yes
+0x103DFFB8	dsp	BackEnd_fill_tuning_struct_Wb	C	filmsim2	T+0x20 = store 0x0B (WB mode) via SettingsStore_GetByte 0x10378806	4	yes
+0x103E003C	dsp	BackEnd_fill_tuning_struct_Cp	C	filmsim2	T+0x94 = store 0x9E (Cross Processing); the only writer of the PreStage AWB input's +0x94 in a shot (sim watch); CAwb (0x104E16F2) and CCrossProcess::Select (r6 = same T) read it	4	yes

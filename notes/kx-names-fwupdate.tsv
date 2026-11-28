@@ -1,0 +1,55 @@
+addr	chip	name	conf	evidence
+0x100F03BE	dsp	reset_entry	C	reset vector 0x10001FFC; sets SP/TBR, calls 0x100F0000, 0x100F00A4, 0x100F0BE8, jumps 0x100F2376
+0x100F0BE8	dsp	boot_factory_sd_loader_check	C	if 0x5A3.6 low (0x100F0C80) and 0x5A8.0 high (0x100F0C94): SD raw-image loader, else returns
+0x100F0C80	dsp	gpio_5A3_6_low	C	ldub 0x5A3 & 0x40 == 0
+0x100F0C94	dsp	gpio_5A8_0_high	C	ldub 0x5A8 & 1
+0x100F0E4C	dsp	boot_sd_read_image	L	SD host 0x67000000; reads LBA 0 (header) or 0x5000 blocks (10 MB) into buffer
+0x100F0CB0	dsp	boot_image_header_check	L	model word 0x10000010 vs image +0x10, A55A5AA5 table 0x100F233C
+0x100F2376	dsp	main_entry_after_boot	C	jumped to from reset_entry
+0x100F2488	dsp	copy_flash_ram_routines	C	0x370 bytes 0x100F24E8 -> 0xC0000784 (erase/program/compare/ID)
+0x100F24A8	dsp	copy_update_ram_code	C	0x1696 bytes 0x100F2858 -> 0xC0000AF4 (phase 2 driver, decompressor)
+0x100F24C8	dsp	copy_update_ram_ui	C	0x2908 bytes 0x100F3EF0 -> 0xC000218C (phase 2 UI/font)
+0xC0000786	dsp	ram_flash_compare	C	copy of 0x100F24EA: halfword compare, 3 = differs
+0xC00007AA	dsp	ram_flash_erase_sector	C	AA/55/80/AA/55/30, DQ7 poll
+0xC00007C8	dsp	ram_flash_program	C	A0 + word per halfword, DQ7/DQ5 poll
+0xC0000814	dsp	ram_flash_reset	C	F0 @0x10000AAA
+0xC0000918	dsp	ram_flash_boot_flag	C	autoselect + CFI query, returns word at 0x1000009E (CFI 0x4F boot flag)
+0xC0001984	dsp	update_phase2	C	called from 0x1039D5C2 with (2,0); up to 3 tries; COMPLETE 0xC00017F2, error 0xC0001918, end loop 0xC0001B04
+0xC0001B4C	dsp	update_phase2_write_all	C	sector walk: chip 1 sectors 0,4-7 (8 KB), 0x10010000, 0x10020000, 0x100F0000-0x107F0000; chip 2 via 0xC0002056
+0xC0001FB2	dsp	update_phase2_sector	C	compare, erase+program only if different, compare again (chip 1)
+0xC0002056	dsp	update_phase2_sector_chip2	C	same for 0x10800000-0x109FFFFF (16/8/8/32 KB + 64 KB sectors)
+0xC00017F2	dsp	update_phase2_complete	C	reached on success in sim
+0x1039CAC0	dsp	update_check_at_boot	C	strap pins -> service (KB492*) or customer (FWDC206*) path
+0x1039D838	dsp	update_strap_service	C	pin obj+0x234 = GPIO 0x5A3.6 low
+0x1039D84C	dsp	update_strap_menu	C	pin = GPIO 0x5A8.0 high (body P05.4)
+0x1039D860	dsp	update_strap_ack_low	C	pin = GPIO 0x5A7.2 low
+0x1039D1AA	dsp	update_file_D	C	FWDC206D.BIN (DSP only, 0xA00000)
+0x1039D31A	dsp	update_file_C	C	FWDC206C.BIN (body only)
+0x1039D4C0	dsp	update_file_B	C	FWDC206B.BIN (both, 0xA80000): full customer sequence
+0x1039E850	dsp	update_file_open_size	C	opens C:\FWDC206x.BIN, size must equal 0xA00000/0x80000/0xA80000
+0x1039E9D0	dsp	update_file_load_B	C	reads the file into *(0xC0004A94)
+0x1039D9F6	dsp	update_check_battery	C	ACK 0x5A7.2 low = OK, else BATTERY LOW
+0x1039D97E	dsp	update_descramble	C	0x101AFFBA(ui,0/1): DSP and body sections
+0x1039D874	dsp	update_check_firmware_data	C	A55A5AA5 markers (tables 0x105DF79C/7A4) + word sum (0x101AFF5E)
+0x1039D904	dsp	update_show_versions	C	stores current/update versions; result of 0x101AFFAC
+0x101AFFAC	dsp	update_version_ok	C	returns 1 for 0 (DSP) and 1 (CPU): no version compare in 1.03
+0x1039DA5E	dsp	update_get_body_version	C	message frame, expects 4E (COM ERR I)
+0x1039DAF2	dsp	update_get_body_switches	C	message frame, expects 41
+0x1039D77C	dsp	update_prompt_yes_no	C	keys from 41: b0.2 abort, b0.6 OK, b2.3 YES, b2.2 NO
+0x1039D66E	dsp	update_phase1_body	C	3 attempts: send 0x1039DB86, read back 0x1039DC64, verify 0x1039D9B0
+0x1039DB86	dsp	update_body_send	C	64 x (F0 + 0x2000) with 0x5A7.4/0x5A7.0 block handshake
+0x1039DC64	dsp	update_body_readback	C	0x1037BD04(link, F0, buf+0xA80000, 0x80000)
+0x1039D9B0	dsp	update_body_verify	C	compares 0x80000 bytes, skips body 0x78000-0x7BFFF
+0x1039DCCA	dsp	update_link_enter	C	raises 0x5A8.0 + 0x5A7.6 + 0x5A7.4, waits 0x5A7.0
+0x1037BA76	dsp	updlink_message	C	cmd/size/data frame, per-byte REQ/ACK
+0x1037BC0A	dsp	updlink_bulk_write	C	cmd + N bytes
+0x1037BD04	dsp	updlink_bulk_read	C	sends 00, expects cmd echo, then N bytes
+0x1037B64C	dsp	updlink_set_mode	L	switches REQ pin set (0x5A7.6 vs 0x5A8.0)
+0x105DB294	dsp	updlink_status_ok	C	word 0 = OK status
+0x1057B200	dsp	update_phase1_retries	C	word 3
+0x8D4F4	body	dsp_powerup_menu_strap	C	MENU (sub-IC reg1.0) held -> 0x8B744(1) DDR05.4, 0x8B722(1) PDR05.4 high
+0x8B718	body	pin_P05_4_read	C	dmovb @5 bit 4
+0x8B722	body	pin_P05_4_write	C	PDR05 bit 4
+0x8B744	body	pin_DDR05_4_write	C	DDR05 bit 4
+0xFC3E8	body	ram_update_receive_program	L	runs at 0x3E3E8: P03.3 wait, P04.3 ready, 0x2000 bytes to 0x3C000, program by segment table
+0xFC538	body	ram_update_send_readback	L	sends F0 over CSIO ch11 then flash data

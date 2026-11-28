@@ -1,0 +1,14 @@
+at 400M key MENU
+wait 40M
+key RIGHT
+wait 40M
+key DOWN
+wait 30M
+key RIGHT
+wait 40M
+shot gui_cp_menu
+key MENU
+wait 30M
+key MENU
+wait 30M
+end

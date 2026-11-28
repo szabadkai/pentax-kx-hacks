@@ -1,0 +1,14 @@
+# GUI redraw while the app runs: the mode dial (a 42 frame, not a key) makes the camera draw the mode guide and flip
+# the OSD layer.  The app must stay on top, and after exit the camera's newest screen must show.  SIMULATION ONLY.
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 40M
+at 520M dial AV
+wait 80M
+shot app_dial lcd
+at 585M key MENU
+at 622M shot after lcd
+end

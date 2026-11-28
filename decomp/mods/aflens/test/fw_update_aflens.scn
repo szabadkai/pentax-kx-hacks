@@ -1,0 +1,20 @@
+# aflens: customer firmware update with decomp/build/aflens/FWDC206B.BIN (copy of the sim's fw_update_mod.scn).
+# Card: a copy of sim/sd/card.img with the file put at the root (tools/fat32.py put). Needs:
+#   -DflashAll=true  -Dstubs=<kx-stubs with "5A3 E0">  -DsdImage=<card copy>  [-DflashImage=FILE  -DfwuBodyOut=FILE]
+# MENU held at power-on -> NOW LOADING -> PROGRAM UPDATE (CURRENT/UPDATE VERSION 1.03) -> UP = YES -> OK ->
+# phase 1/2: body CPU 64 x 8 KB + read-back (ends ~596M) -> phase 2/2: DSP flash compare/erase/program (~600-666M).
+hold-at-boot MENU
+at 60M release MENU
+at 215M shot prompt                # screen at 215M (prompt being drawn)
+expect-crc lcd 4D382919
+key UP
+wait 30M
+shot prompt_yes
+expect-crc lcd BC099BD5
+key OK
+wait 100M
+shot phase1
+expect-crc lcd D15DD280
+at 1900M shot phase2_done   # 5 sectors incl. two dense code sectors: phase 2 needs longer than for film-sim
+expect-crc lcd 182690D2
+expect-mem 10660000 17819F8C1037A35C   # aflens code landed in DSP flash

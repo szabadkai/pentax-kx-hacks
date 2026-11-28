@@ -1,0 +1,151 @@
+diff -u a/doomtype.h b/doomtype.h
+--- a/doomtype.h	2026-11-14 21:24:53
++++ b/doomtype.h	2026-11-14 21:24:53
+@@ -84,7 +84,7 @@
+ 
+ #include <limits.h>
+ 
+-#if defined(_WIN32) || defined(__DJGPP__)
++#if defined(_WIN32) || defined(__DJGPP__) || defined(__KX__)
+ 
+ #define DIR_SEPARATOR '\\'
+ #define DIR_SEPARATOR_S "\\"
+diff -u a/i_swap.h b/i_swap.h
+--- a/i_swap.h	2026-11-14 21:24:53
++++ b/i_swap.h	2026-11-14 21:24:53
+@@ -32,7 +32,14 @@
+ #else  // __DJGPP__
+ 
+ 
+-#if ( __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ )
++#if defined(__KX__)
++#define SYS_BIG_ENDIAN
++#define swapLE16(x) ((unsigned short) ((((unsigned short) (x)) << 8) | (((unsigned short) (x)) >> 8)))
++#define swapLE32(x) ((unsigned long) ((((unsigned long) (x)) << 24) | ((((unsigned long) (x)) << 8) & 0x00FF0000UL) \
++                    | ((((unsigned long) (x)) >> 8) & 0x0000FF00UL) | (((unsigned long) (x)) >> 24)))
++#define SHORT(x)  ((signed short) swapLE16(x))
++#define LONG(x)   ((signed int) swapLE32(x))
++#elif ( __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__ )
+ #define SYS_LITTLE_ENDIAN
+ #define SHORT(x)  ((signed short) (x))
+ #define LONG(x)   ((signed int) (x))
+@@ -59,7 +66,7 @@
+         ((short int)((((unsigned short int)(x) & 0x00ff) << 8) | \
+                               (((unsigned short int)(x) & 0xff00) >> 8))) 
+ 
+-#if ( __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__ )
++#if ( __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__ ) || defined(__KX__)
+ #define doom_wtohs(x) doom_swap_s(x)
+ #else
+ #define doom_wtohs(x) (short int)(x)
+diff -u a/i_system.c b/i_system.c
+--- a/i_system.c	2026-11-14 21:24:53
++++ b/i_system.c	2026-11-14 21:24:53
+@@ -51,12 +51,21 @@
+ #include "w_wad.h"
+ #include "z_zone.h"
+ 
++#ifdef __KX__
++void DG_Fatal(const char *msg);
++#endif
++
+ #ifdef __MACOSX__
+ #include <CoreFoundation/CFUserNotification.h>
+ #endif
+ 
++#ifdef __KX__
++#define DEFAULT_RAM 8 /* MiB, from the camera's image pool */
++#define MIN_RAM     4  /* MiB */
++#else
+ #define DEFAULT_RAM 6 /* MiB */
+ #define MIN_RAM     6  /* MiB */
++#endif
+ 
+ 
+ typedef struct atexit_listentry_s atexit_listentry_t;
+@@ -452,6 +461,10 @@
+     {
+         printf("%s\n", msgbuf);
+         exit(-1);
++    }
++#elif defined(__KX__)
++    {
++        DG_Fatal(msgbuf);
+     }
+ 
+ #else
+diff -u a/i_video.c b/i_video.c
+--- a/i_video.c	2026-11-14 21:24:53
++++ b/i_video.c	2026-11-14 21:24:53
+@@ -171,7 +171,7 @@
+                          (c.b >> 3);
+ 
+ #ifdef SYS_BIG_ENDIAN
+-            p = swapeLE16(p); // can't use SHORT() because this needs to stay unsigned
++            p = swapLE16(p); // can't use SHORT() because this needs to stay unsigned
+ #endif
+             for (k = 0; k < fb_scaling; k++) {
+                 *(uint16_t *)out = p;
+@@ -206,6 +206,7 @@
+ {
+     int i, gfxmodeparm;
+     char *mode;
++    extern void I_InitInput(void);
+ 
+ 	memset(&s_Fb, 0, sizeof(struct FB_ScreenInfo));
+ 	s_Fb.xres = DOOMGENERIC_RESX;
+@@ -291,7 +292,6 @@
+ 
+ 	screenvisible = true;
+ 
+-    extern void I_InitInput(void);
+     I_InitInput();
+ }
+ 
+@@ -323,6 +323,12 @@
+     int y;
+     int x_offset, y_offset, x_offset_end;
+     unsigned char *line_in, *line_out;
++
++#ifdef __KX__
++    /* the K-x front end presents I_VideoBuffer through colors[] itself (no copy) */
++    DG_DrawFrame();
++    return;
++#endif
+ 
+     /* Offsets in case FB is bigger than DOOM */
+     /* 600 = s_Fb heigt, 200 screenheight */
+diff -u a/p_setup.c b/p_setup.c
+--- a/p_setup.c	2026-11-14 21:24:53
++++ b/p_setup.c	2026-11-14 21:24:53
+@@ -669,11 +669,13 @@
+ 
+     unsigned int rejectpad[4] =
+     {
+-        ((totallines * 4 + 3) & ~3) + 24,     // Size
++        0,                                    // Size (set below)
+         0,                                    // Part of z_zone block header
+         50,                                   // PU_LEVEL
+         0x1d4a11                              // DOOM_CONST_ZONEID
+     };
++
++    rejectpad[0] = ((totallines * 4 + 3) & ~3) + 24;
+ 
+     // Copy values from rejectpad into the destination array.
+ 
+diff -u a/r_draw.c b/r_draw.c
+--- a/r_draw.c	2026-11-14 21:24:53
++++ b/r_draw.c	2026-11-14 21:24:53
+@@ -36,6 +36,12 @@
+ // State.
+ #include "doomstat.h"
+ 
++#ifdef __KX__
++/* r_draw_kx.asm has the real ones */
++#define R_DrawColumn R_DrawColumn_C
++#define R_DrawSpan R_DrawSpan_C
++#endif
++
+ 
+ // ?
+ #define MAXWIDTH			1120

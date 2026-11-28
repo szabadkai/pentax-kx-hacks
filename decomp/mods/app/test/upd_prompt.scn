@@ -1,0 +1,11 @@
+# MENU held at power-on with a card holding stock FWDC206B.BIN: does PROGRAM UPDATE come up?  Then YES and run the  (copied from mods/xpan/test)
+# whole update (back to stock).
+hold-at-boot MENU
+at 60M release MENU
+at 215M shot prompt
+expect-crc lcd 4D382919
+key UP
+wait 30M
+key OK
+wait 100M
+at 1900M shot done

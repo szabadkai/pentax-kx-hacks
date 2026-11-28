@@ -1,0 +1,39 @@
+# M: open ISO, UP to AUTO row, OK -> 1F 21 FF; status; reopen; DOWN fixed, RIGHT 400, OK -> 1F 21 30
+lens kit18-55
+dial M
+wait 100M
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+wait 30M
+log === open ISO in M
+key RIGHT
+wait 40M
+shot a_open
+log === UP to AUTO
+key UP
+wait 30M
+shot b_auto
+log === OK
+key OK
+wait 40M
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+wait 30M
+shot c_status
+log === reopen
+key RIGHT
+wait 40M
+shot d_reopen
+log === DOWN fixed
+key DOWN
+wait 30M
+shot e_fixed
+log === RIGHT 400
+key RIGHT
+wait 30M
+shot f_400
+log === OK
+key OK
+wait 40M
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+wait 30M
+shot g_status
+end

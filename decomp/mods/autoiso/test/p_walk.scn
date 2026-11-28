@@ -1,0 +1,21 @@
+lens kit18-55
+wait 5M
+key RIGHT
+wait 40M
+shot c_open
+key RIGHT
+wait 30M
+shot d_r1
+key DOWN
+wait 30M
+shot d_dn
+key RIGHT
+wait 30M
+shot d_dnr
+key UP
+wait 30M
+shot d_up
+key MENU
+wait 40M
+shot e_after
+end

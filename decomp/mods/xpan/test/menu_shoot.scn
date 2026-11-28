@@ -1,0 +1,41 @@
+# XPan via Rec 1 > JPEG Recorded Pixels (5th drop-down item), then one shot and playback.  SIMULATION ONLY.
+# From state/idle420_configured_card.kxs with -DloadStateKeepRom=true -Dfw=<mod image> -DshootReadyLevel=true.
+key MENU
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key RIGHT
+wait 30M
+shot dd_open lcd
+expect-crc lcd FEC8EC24
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+shot dd_xpan lcd
+expect-crc lcd 97404336
+key OK
+wait 30M
+shot row_xpan lcd
+expect-crc lcd 37DB9624
+key MENU
+wait 30M
+shoot 260M
+expect-file last size>100000
+card-get last xpan.jpg
+shot review lcd
+wait 150M
+key PLAY
+wait 40M
+shot play_40M lcd
+wait 80M
+shot play_120M lcd
+expect-decoded 4288x1584

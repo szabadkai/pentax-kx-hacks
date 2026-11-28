@@ -1,0 +1,8 @@
+# Benchmark: Av + MENU with DOOMARGS.TXT = "-timedemo demo3"; Doom plays demo3 uncapped and reports on the UART.
+at 450M press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 12000M
+end

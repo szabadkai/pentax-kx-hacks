@@ -1,0 +1,24 @@
+# xpan byte patches, applied to the linked image by finish.py.   ADDR OLDHEX NEWHEX  # comment
+# NEWHEX may be {_symbol}: the symbol's 4-byte address from the linker map (build/kx.map).
+# Sectors: 0x102D0000 (LV overlay), 0x103D0000 (capture), 0x10590000 (RecMenu1 vtable), 0x10680000 (code), 0x107F0000 (checksum).
+# --- GetImageSize default case (ids >= 41, and 21) -> xpan_gis_dflt: LDI:32 #f,R12 / JMP @R12 (2 bytes after it are dead)
+0x103D24F2 9b00     9f8c                 # GetImageSize default: was LDI:20 #0x280,R0 ...
+0x103D24F4 02801560 {_xpan_gis_dflt}
+0x103D24F8 9b00     970c                 # JMP @R12
+# --- PrepFRes: CalcCenterCrop(out2 -> screennail) -> xpan_fres_crop (crops out2 to the band for XPan requests)
+0x103DD974 103c8272 {_xpan_fres_crop}    # LDI:32 operand at 0x103DD972
+# --- PrepJpegEncode entry -> xpan_tramp_jpeg (main descriptor -> band, plane-offset mode)
+0x103DDCB0 c40d     9f8c                 # was LDI:8 #0x40,R13
+0x103DDCB2 9b00116c {_xpan_tramp_jpeg}   # was LDI:20 #0x116C,R0
+0x103DDCB6 0241     970c                 # was LDUB @(R13,R4),R1 -> JMP @R12
+# --- BackEndContractor::PostResize: review job message ctor call -> xpan_review (centres the XPan band in the review)
+0x103D6D22 101ae228 {_xpan_review}       # LDI:32 operand at 0x103D6D20
+# --- LvOverlay_LayoutGrid entry -> _xpan_lv_hook (asm stub: xpan_lv_pre, the stock layout, xpan_lv_post)
+0x102DB2FA 1781     9f8c                 # was ST RP,@-R15
+0x102DB2FC 0f0f8ff0 {_xpan_lv_hook}      # was ENTER #0x3C / STM1 (R8-R11)
+0x102DB300 8b48     970c                 # was MOV R4,R8
+# --- Scr0E80_RecMenu1 vtable 0x1059133C: BuildParts, GetDefaultFocus, OnFocusIn, OnFocusOut
+0x10591450 101bce2e {_xpan_m1_build}
+0x10591460 101be828 {_xpan_m1_focus}
+0x10591468 101be8de {_xpan_m1_fin}
+0x10591470 101beb2a {_xpan_m1_fout}

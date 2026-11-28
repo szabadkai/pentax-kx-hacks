@@ -1,0 +1,4 @@
+# MENU held at power-on, no card. Debug mode on: the DSP asks the version service with request 7, off: 2
+# (0x1049F2FA / 0x104A551A). The simulator does not draw the version screen (the request times out).
+hold-at-boot MENU
+at 450M end

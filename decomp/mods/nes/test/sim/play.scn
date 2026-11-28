@@ -1,0 +1,30 @@
+# NES app: cold boot with APP/DOOM.BIN (this build) + APP/GAME.NES, Av + MENU -> the game; INFO = Start,
+# RIGHT walks, OK = A jumps; MENU held 1.5 s quits back to the status screen.  ~83 M steps = 1 emulated second.
+at 450M shot before lcd
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 250M
+shot title lcd
+press INFO
+wait 10M
+release INFO
+wait 300M
+shot start lcd
+press RIGHT
+wait 120M
+press OK
+wait 30M
+release OK
+wait 60M
+shot run lcd
+release RIGHT
+wait 20M
+press MENU
+wait 130M
+release MENU
+wait 120M
+shot after lcd
+end

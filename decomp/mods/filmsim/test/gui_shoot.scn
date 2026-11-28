@@ -1,0 +1,21 @@
+at 400M key MENU
+wait 40M
+key RIGHT
+wait 40M
+key DOWN
+wait 30M
+key RIGHT
+wait 40M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key OK
+wait 40M
+key MENU
+wait 40M
+shoot 300M
+expect-files 1
+wait 60M
+shot after_shot
+end

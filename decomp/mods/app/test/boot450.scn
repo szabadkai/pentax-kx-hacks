@@ -1,0 +1,2 @@
+# Normal power-on (no buttons): the LCD at 450M (status screen on a healthy flash).
+at 450M shot boot450 lcd

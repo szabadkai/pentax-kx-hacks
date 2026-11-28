@@ -1,0 +1,54 @@
+--- a/KxBoot.java
++++ b/KxBoot.java
+@@ -235,6 +235,13 @@
+     static final Map<Integer, Integer> histOther = new HashMap<>();
+     static int[] histOrder = new int[4096];
+     static int histN;
++    /** -DprobeMem=PC:REG:OFF:LEN[;...] (xpanmod): when PC executes, also dump LEN bytes at register REG + OFF (hex). Adds PC to the probes. */
++    static final Map<Integer, List<int[]>> probeMem = new HashMap<>();
++    static {
++        String p = System.getProperty("probeMem");
++        if (p != null) for (String x : p.split(";")) { String[] t = x.split(":"); int pc = (int) Long.parseLong(t[0], 16);
++            probes.put(pc, 0); probeMem.computeIfAbsent(pc, k -> new ArrayList<>()).add(new int[]{Integer.parseInt(t[1]), (int) Long.parseLong(t[2], 16), Integer.parseInt(t[3])}); }
++    }
+     static final boolean probesOn = !probes.isEmpty();
+     static void histFirst(int b) {
+         if (histN == histOrder.length) histOrder = Arrays.copyOf(histOrder, histN * 2);
+@@ -287,6 +294,11 @@
+                 }
+                 if (n <= probeMax) System.out.printf("PROBE %08X #%d step=%d r0=%08X r4=%08X r5=%08X r6=%08X r7=%08X r12=%08X r13=%08X rp=%08X r15=%08X%n",
+                         pc, n, step, cpu.getReg(0), cpu.getReg(4), cpu.getReg(5), cpu.getReg(6), cpu.getReg(7), cpu.getReg(12), cpu.getReg(13), cpu.getReg(FrCPUState.RP), cpu.getReg(15));
++                if (n <= probeMax && probeMem.containsKey(pc)) for (int[] pm : probeMem.get(pc)) {
++                    int a = cpu.getReg(pm[0]) + pm[1]; StringBuilder hx = new StringBuilder();
++                    for (int k = 0; k < pm[2]; k++) hx.append(String.format("%02X", memRef.loadUnsigned8(a + k, null)));
++                    System.out.printf("PROBEMEM %08X #%d r%d+%X=%08X: %s%n", pc, n, pm[0], pm[1], a, hx);
++                }
+             }
+             if ((step & (WINDOW - 1)) == 0) {
+                 histBuild();
+--- a/KxRelease.java
++++ b/KxRelease.java
+@@ -72,6 +72,10 @@
+     static final double fps = Double.parseDouble(System.getProperty("shootFps", "4.7"));
+     static final long burstWait = Long.getLong("shootBurstWait", 400 * M);
+     static final boolean pinLog = Boolean.getBoolean("shootPinLog");
++    /** -DshootReadyLevel=true (xpanmod): a press while the DSP already holds ready low starts the exposure at once
++     *  (the body samples the level), instead of waiting for a new falling edge. Default off: unchanged behaviour. */
++    static final boolean readyLevel = Boolean.getBoolean("shootReadyLevel");
++    int lastPin = 0xFF;
+     static final boolean realTiming = Boolean.getBoolean("shootRealTiming");
+     // Dark frame (long-exposure NR): after the exposure the DSP arms a second, shutter-closed capture and waits up to 5 s
+     // for INT3 from the body (kx-map-dark-interval.md). Its 01 status shows it: data byte 4 = 0x04 just before, 0x08
+@@ -193,10 +197,12 @@
+         KxBodyAe.inst.flushLens();
+         if (r.cardBase < 0) r.cardBase = r.completeImages(null) - r.written;   // files already on the card don't count
+         log("armed (press #%d, screen key handler %08X), waiting for the DSP ready line 0x5A7.7", r.presses, screenKeyHandler());
++        if (readyLevel && (r.lastPin & 0x80) == 0) { log("ready line already low at the press (-DshootReadyLevel)"); r.startExposure(); }
+     }
+ 
+     /** From BodyCpu.write: the DSP changed GPIO 0x5A7. */
+     void pin(int old, int now) {
++        lastPin = now;
+         if (pinLog) log("DSP ready line 0x5A7.7 = %d (phase %s)", (now >> 7) & 1, phase);
+         boolean fall = (old & 0x80) != 0 && (now & 0x80) == 0, rise = (old & 0x80) == 0 && (now & 0x80) != 0;
+         // Continuous drive. The DSP withdraws ready for a moment after a file write (agent map-mem, kx-map-capture-mem.md):

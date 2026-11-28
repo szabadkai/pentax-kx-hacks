@@ -1,0 +1,30 @@
+# Exposure program of the scripted body (KxBodyAe) per dial position, checked in the EXIF of the written files.
+# "ae" switches from the legacy fixed 43 (38 28 30 = 2.8 s, ISO 400, +8 EV in the DSP's encoding) to the program model.
+# Note: the DSP writes 1/180 s into EXIF for anything faster than 1/180 (open question), so speeds here stay slower.
+lens kit18-55
+ae bv=5 iso=200 av=8 tv=1/30 xv=0
+dial AV
+wait 40M
+shoot                             # Av: f/8, Ev 11 -> Tv 5 = 1/32 s
+expect-exif last fnumber=8 exposure=1/30 iso=200 program=3 bias=0
+dial TV
+wait 40M
+shoot                             # Tv: 1/30 s (user), Av = 11 - 5 = 6 -> f/8
+expect-exif last exposure=1/30 fnumber=8 program=4
+dial P
+ae xv=-1
+wait 40M
+shoot                             # P: Ev 11, comp -1 -> T 12: Av = 5 (f/5.6), Tv 7 (1/125)
+expect-exif last fnumber=5.6 exposure=1/125 bias=-1 program=2
+dial M
+ae tv=1/15 av=11 xv=0
+wait 40M
+shoot                             # M: user values
+expect-exif last exposure=1/15 fnumber=11 program=1
+dial AV
+ae iso=dsp bv=4 av=8              # ISO from the DSP's settings (05 / 1F subs): configured camera = AUTO 200..1600
+wait 40M
+shoot 600M                        # Ev 10 at ISO 200 -> 1/16 s, below 1/60: auto ISO climbs to 800 -> 1/64 s
+expect-exif last iso=800 exposure=1/60 fnumber=8
+# (ISO 1600 is avoided: that capture never completes in r9, probably high-ISO NR on the raw engine 0x40061000,
+#  which map-dark's KxRawProc models.)

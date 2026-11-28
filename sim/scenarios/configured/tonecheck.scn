@@ -1,0 +1,11 @@
+# After a reboot: is Natural still the Image Tone?
+at 400M key MENU
+wait 40M
+key DOWN
+wait 30M
+shot k0_menu_row
+expect-crc lcd BC4ACBE5
+key RIGHT
+wait 40M
+shot k1_custom_image
+expect-crc lcd 10AFF419

@@ -1,0 +1,12 @@
+0x103C15DE	dsp	CColorStageSharpness::Run	C	programs 0x40100800..80E, 0x40103000/3800 (i>>2), 0x40104000/4800 (flat edge gain G), 0x40105000/5800 via 0x104E8E58
+0x104E8E58	dsp	EdgeTable_Build(P,row,blk,G,params[16])	C	builds 0x40105000/5800; slope/clip params divided by G (p*64/G), breakpoints not
+0x105E340C	dsp	g_EdgeGainTable[25]	C	u16 32..256 in 1/8-octave steps, 64 = x1; index A+0x28 + A+0x2C - 8
+0x10527118	dsp	EdgeBlk_SetEnable	C	0x40100800 bit15
+0x1052715C	dsp	EdgeBlk_SetMode	C	0x40100800 bits 0-3
+0x10527194	dsp	EdgeBlk_SetCoefs	C	0x40100802..80C six s16<<2 (masks 0xFFC/0x3FC)
+0x10527254	dsp	EdgeBlk_SetShiftHi	L	0x4010080E bits 8-12
+0x10527290	dsp	EdgeBlk_SetShiftLo	L	0x4010080E bits 0-4
+0x10527A06	dsp	EdgeBlk_Lut3000	C	returns 0x40103000
+0x10527A0E	dsp	EdgeBlk_GainLut	C	returns 0x40104000
+0x10527A16	dsp	EdgeBlk_CoreLut	C	returns 0x40105000
+0x1061AFD2	kr	EdgeBlk_GainLut (K-r 1.15)	C	returns 0x40104000; caller ~0x10497A7A fills flat from 0x1071B5C0

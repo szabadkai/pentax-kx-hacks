@@ -1,0 +1,17 @@
+addr	chip	name	conf	source	evidence	size	covered
+0x0009B2D8	body	ae_dial_to_program_lookup	C	autoiso	dial table 0xE4514 lookup inside 0x9B298; patched to call autoiso_dial_hook	6	yes
+0x0009ADE0	body	ae_fix_iso_m_branch	C	autoiso	0x9AD44 branch for program 8/0x11 (clears Auto ISO, ISO = 0x3466F); patched to call autoiso_m_sanitize	6	yes
+0x0009AD62	body	ae_fix_iso_xv	C	autoiso	0x34670 (43 b3 XVD) = 0x40 if 0x346BE bit 5 (M), else 0x34671 (from 1F 03 / 0x9AF10)		yes
+0x00090A3A	body	ae_tav_sv_delta	C	autoiso	leaf: clamp(Tv + 0x80 - Ev 0x34702 - 0x40 + Av, 0..0x80); callers 0x9070C/0x908DA only (TAv); patched at 0x90A3E to jmp autoiso_tav_delta_comp	0x22	yes
+0x000908A6	body	ae_tav_iso_initial	C	autoiso	Sv 0x34706 += delta(0x90A3A) - 0x40, clamp to auto range 0x3466A..0x3466B; ran in sim with program 7	0x194	yes
+0x0008F2C8	body	ae_calc_ev	C	autoiso	0x34702 = (0x34780 + 2)/4 + 0x34708 (Sv + XV + ..) + adj rec 00; Ev x8	0x2C	yes
+0x00034780	body	ae_bv_metered	C	autoiso	s16, x32 per EV (0x40 = 2 EV in 0x34702); sim: -DbodyForce=34780=XXXX	2	
+0x00034702	body	ae_ev	C	autoiso	u16 Ev x8 (Bv/4 + Sv + XV)	2	
+0x00034670	body	ae_xv	L	autoiso	43 b3 XVD source (0xA41B4); 0x40 in stock M, 0x34671 elsewhere (0 with the configured EEPROM)	1	
+0x00034741	body	ae_tav_flags	L	autoiso	bit 6 set by 0x931FC when program 7 (first TAv pass: Sv = 0x3471F)	1	
+0x000E4A00	body	tbl_program_modecode_7	C	autoiso	entry 7 of 0xE49E4 (0xA4410 -> mode code 0x0D); autoiso points it to 0xA441A (M: 8/9)	4	yes
+0x000EC000	body	autoiso_dial_hook	C	autoiso	free flash: r4 = 0xE4514[r0]; if r4 == 8 and ring at A (0x34129.0 = 0) and not bulb (0x346BE.0 = 0) and 0x3466F == FF: r4 = 7	0x2A	yes
+0x000EC040	body	autoiso_m_sanitize	C	autoiso	free flash: stock 0x345F9 &= ~1; if 0x3466F == FF (M with ring off A): r8 -> 0xEC07E (ISO 200)	0x14	
+0x000EC07E	body	autoiso_const_iso200	C	autoiso	byte 0x28	1	
+0x000EC080	body	autoiso_tav_delta_comp	C	autoiso	free flash: tail of 0x90A3A plus EV comp 0x34673 (s8 x8)	0x28	yes
+0x000EC0FC	body	autoiso_checksum_balance	C	autoiso	makes the 512 KB big-endian u32 word sum 0 (updater FIRMWARE DATA ERROR check)	4	

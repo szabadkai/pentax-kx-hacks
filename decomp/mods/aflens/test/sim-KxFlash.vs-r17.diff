@@ -1,0 +1,35 @@
+--- sim/base/r17/KxFlash.java	2026-11-06 16:49:07
++++ src/KxFlash.java	2026-11-06 21:38:08
+@@ -69,6 +69,7 @@
+     File in, out;
+     boolean dirty;
+     int state;                                           // 0 read, 1/2 unlock, 3..5 erase unlock, 6 program, 7 autoselect, 8 cfi, 9 erase window
++    int hookedStore = -1;                                // address of the STH that pcHook already completed (aflens fix)
+     boolean autoselect, cfi;
+     final int[] st2 = new int[2]; final boolean[] as2 = new boolean[2], cfi2 = new boolean[2];   // per-chip state (flashAll)
+     int chip = 0;
+@@ -96,11 +97,11 @@
+         if (pc == 0xC0000840 && f.state == 5 && (KxDevices.cpu.getReg(0) & 0xFF) == 0x30) {
+             int s = f.sectorOf(a);
+             if (s < 0) return;
+-            f.state = 0; f.erase(s);
++            f.state = 0; f.erase(s); f.hookedStore = a;
+             if (f.hiErase.merge(s, 1, Integer::sum) == 1 || LOG)
+                 System.out.printf("FLASH erase sector %d (%08X, %d KB, outside the parameter page) at step %d%n", s, f.secStart[s], f.secSize[s] >> 10, KxBoot.step);
+         } else if (pc == 0xC000085C && f.state == 6) {
+-            f.state = 0;
++            f.state = 0; f.hookedStore = a;   // the STH itself must not be decoded again as a command cycle
+             f.program(a, KxDevices.cpu.getReg(5) & 0xFFFF);
+             f.hiProg.merge(f.sectorOf(a & ~1), 1, Integer::sum);
+         }
+@@ -327,6 +328,10 @@
+     public void onLoadInstruction32(byte[] p, int a, int v, DebuggableMemory.AccessSource s) {}
+     public void onStore8(byte[] p, int a, byte v, DebuggableMemory.AccessSource s) { if (s != null) command(a, v & 0xFF); }
+     public void onStore16(byte[] p, int a, int v, DebuggableMemory.AccessSource s) {
++        // aflens fix: with -DflashAll/-Dfwu this listener also sees the program-data / erase-confirm STH that pcHook
++        // has just completed.  Decoding it again as a command cycle turned data such as xx98 at ...AA into CFI mode
++        // (DQ7 polling then never ends) or xxAA at ...AAA into a first unlock cycle (the next word is lost).
++        if (a == hookedStore) { hookedStore = -1; return; }
+         selectChip(a);
+         if (state == 6) { state = 0; program(a, v & 0xFFFF); return; }
+         command(a, v & 0xFFFF);

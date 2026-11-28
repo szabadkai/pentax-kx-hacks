@@ -1,0 +1,16 @@
+# Configured camera from the idle snapshot (state/idle420_configured_card.kxs, fresh card copy): four-way LEFT opens
+# White Balance, DOWN selects Daylight, OK; then shoot (agent awb). With the scene statistics modelled, a preset must
+# still give its fixed gains: the same WB registers for any raw (compare -DsensorRaw=...PEF and ...DNG).
+at 5M shot w0_status
+key LEFT
+wait 40M
+shot w1_wb_screen
+key DOWN
+wait 30M
+shot w2_wb_daylight
+key OK
+wait 40M
+shot w3_wb_set
+shoot
+expect-file last size>300000
+card-get last wb.jpg

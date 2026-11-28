@@ -1,0 +1,4 @@
+# One shot on a cold-booted stock camera with a card (agent awb).
+at 300M shoot
+expect-file /DCIM/100_0101/IMGP0001.JPG size>500000
+card-get last shot1.jpg

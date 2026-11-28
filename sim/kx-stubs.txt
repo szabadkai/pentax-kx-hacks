@@ -1,0 +1,6 @@
+# K-x hardware status bits forced on when read (ADDR ORMASK [ANDMASK]).
+# Each line is a guess made to get past a boot wait; note where it was found.
+4007000A 2000   # SDRAM controller (0x40070000) init-done flag, polled at 0x1036D69E
+000005B0 08     # GPIO 0x5B0 bit 3: board-test strap (low = factory BOARD TEST mode, 0x1048C4D4); high for normal boot
+000005A0 1F     # GPIO 0x5A0 bits 0-4 = OK/left/right/down/up, active low; 1 = released
+000005A3 A0     # GPIO 0x5A3 bits 5,7 = keys 0x21/0x22 (active low, see notes/kx-keys.md); low blocks MENU, so 1 = released

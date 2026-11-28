@@ -1,0 +1,5 @@
+at 450M key OK
+wait 40M
+shot after_ok
+shoot 200M
+expect-files 1

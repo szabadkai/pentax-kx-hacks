@@ -1,0 +1,7 @@
+# app launcher byte patches, applied to the linked image by finish.py.   ADDR OLDHEX NEWHEX  # comment
+# NEWHEX may be {_symbol}: the symbol's 4-byte address from the linker map (build/kx.map).
+# Sectors: 0x101E0000 (MenuScreen::DispatchKey), 0x10700000 (launcher + hello app), 0x107F0000 (checksum).
+# --- MenuScreen::DispatchKey entry -> _app_dk_hook: LDI:32 #f,R12 / JMP @R12 (the stub runs the 4 replaced insns)
+0x101E534E 1781     9f8c                 # was ST RP,@-R15
+0x101E5350 8fe08b48 {_app_dk_hook}       # was STM1 (R8,R9,R10) / MOV R4,R8
+0x101E5354 8b59     970c                 # was MOV R5,R9 -> JMP @R12

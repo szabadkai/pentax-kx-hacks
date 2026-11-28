@@ -1,0 +1,7 @@
+# Recovery-plan Stage 1, part 2: card = cards/1-debug-off ([DEBUG_MODE DIS]), flash = the flash left by part 1.
+# The card is read at ~157M and DEBUG_MODE is cleared in flash (sectors 3 and 10). The screen stays blank; power off.
+at 300M shot 10_off dev
+expect-crc dev 690E4497
+send 70 00
+wait 60M
+end

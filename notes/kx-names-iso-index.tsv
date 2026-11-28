@@ -1,0 +1,8 @@
+addr	chip	name	conf	evidence
+0x103812F6	dsp	CExposureInfo::GetByteField(obj,k)	C	(byte obj+4+tbl[k].off & mask)>>shift, table 0x105DBE78; k=2 -> Sv
+0x105DBE78	dsp	g_ExposureFieldDesc[8]	C	{u32 off,u8 mask,u8 shift}: k0..5 bytes 0..5, k6 byte6 bit0, k7 byte6 bits1+
+0x105DC7F8	dsp	vtbl_CExposureInfo	L	vptr of req+0x29C; slot +0x10 = 0x103812F6
+0x1037F6E8	dsp	CExposureInfo copy loop (0x18 bytes)	C	writes req+0x2A0..2A2 = 38 28 30 from 0x8064592C+4 at capture start
+0x8064592C	dsp	g_ExposureInfo (capture)	L	source of the copy; holds body-CPU 43 Ae Tv/Av/Sv (APEX x8)
+0x103DFEA4	dsp	BackEnd::FillTuning (T=req+0x1AF8)	C	T+0x18 = GetByteField(req+0x29C,2) = Sv (pc 0x103DFF70)
+0x103C360E	dsp	CImageTuning::Write builds sharpness args A	C	A=r14-0x54; A+0x26=T+0x18, A+0x28=2*T+0x78+..., A+0x2A=4*T+0x14, A+0x2C=T+0x6B?16:8

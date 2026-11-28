@@ -1,0 +1,34 @@
+# First-boot setup of a factory-fresh camera through the real UI, then a save of the parameter flash.
+# Needs -Dflash=OUT.bin (missing file = factory sectors from the firmware image) and -DflashOut.
+at 199M shot c0_black
+at 200M press MENU
+at 230M release MENU
+wait 40M
+shot c1_initial_setting
+key DOWN
+wait 20M
+key DOWN
+wait 20M
+key DOWN
+wait 20M
+shot c2_settings_complete
+key OK
+wait 50M
+shot c3_date_adjustment
+key DOWN
+wait 20M
+key DOWN
+wait 20M
+key DOWN
+wait 20M
+shot c4_date_complete
+key OK
+wait 60M
+shot c5_after_setup
+wait 100M
+shot c6_status
+# Power off the way the body CPU does (0x8D95C sends cmd 0x70): DSP event 0xB0001 -> sysctl 0xD0001 ->
+# power-off request 0x1049F5D0 -> the parameter sectors are written (user sector 2, sector 1).
+send 70 00
+wait 60M
+shot c7_after_save

@@ -1,0 +1,367 @@
+addr	chip	name	conf	evidence
+0x10576EE0	dsp	memset	C	byte loop p[--n]=c; 109 callers; bzero wrapper 0x1057A18A
+0x1057A18A	dsp	bzero	C	calls memset(p,0,n)
+0x10576EC6	dsp	memcmp	C	byte compare loop, returns diff
+0x10579CF4	dsp	memcpy	C	copies n bytes backwards (libc-internal, used by sprintf/vsprintf/_doprnt)
+0x10577BA8	dsp	strlen	C	96 callers; scan for NUL, return length
+0x10577B9A	dsp	strcpy	C	byte copy incl NUL
+0x10577BFA	dsp	strncpy	C	copy up to n, NUL-pad remainder
+0x10577B6C	dsp	strcat	C	find end of dst, append src
+0x10577BB8	dsp	strncat	C	append at most n, terminate
+0x10577B86	dsp	strcmp	C	returns *a-*b at first difference
+0x10577BDC	dsp	strncmp	C	bounded compare
+0x10577C1A	dsp	strstr	C	substring search, returns ptr or 0
+0x10577802	dsp	sprintf	C	varargs (stm0 r4-r7); '%' -> 0x10577E68, literals -> memcpy; length via g 0xC0008EEC; 179 callers
+0x10577DD4	dsp	vsprintf	L	same body as sprintf but takes va_list (r6); used by debug printf 0x101AF3D4/0x101AF41E
+0x10577E68	dsp	_printf_conv	L	formats one %-conversion for sprintf/vsprintf
+0x10578078	dsp	_doprnt_full	G	2.4 KB formatter with 64-bit and double helpers; no direct callers (via pointer)
+0x10577CE2	dsp	strtol	L	(s,endp,base 2..36) via core 0x10579738; jump table 0x1064FA5C
+0x10577D6C	dsp	strtoul	L	same core; sets errno 0x21 (ERANGE) at 0xC0008FA0
+0x10579738	dsp	_strtoxl_core	L	shared number parser for strtol/strtoul
+0xC0008FA0	dsp	g_errno	L	written 0x21 (ERANGE) by strtoul
+0x105777AA	dsp	rand	L	LCG seed at *(0xC0008EFC); result & 0x7FFFFFFF
+0x105777D6	dsp	srand	L	stores seed to *(0xC0008EFC)
+0x105777E2	dsp	floor	G	double in r4:r5 -> 0x10579454(&x,0); returns double
+0x10576A40	dsp	ceil	G	double in r4:r5 -> 0x10579454(&x,1)
+0x10579454	dsp	_dround_core	G	floor/ceil core (mode 0/1), soft-double
+0x10575B24	dsp	__subd	L	flips sign of b then falls into __addd
+0x10575B2A	dsp	__addd	L	soft double add (exponent align, 0x7FF)
+0x10575D12	dsp	__subf	L	flips sign of b, falls into __addf
+0x10575D18	dsp	__addf	L	soft float add (exp 0xFF)
+0x10575E08	dsp	__cmpd	L	double compare -> flags
+0x10575E3A	dsp	__cmpf	L	float compare -> flags
+0x10575EA8	dsp	__divd	L	soft double divide (exp sub + 0x3FF)
+0x105760B0	dsp	__divf	L	soft float divide (exp sub + 0x7F)
+0x10576152	dsp	__dtof	L	double -> float
+0x105761B2	dsp	__dtoi	L	double -> int (trunc)
+0x105761F0	dsp	__dtou	L	double -> unsigned
+0x1057622E	dsp	__ftod	L	float -> double
+0x10576256	dsp	__ftoi	L	float -> int
+0x1057628E	dsp	__ftou	L	float -> unsigned
+0x105762C6	dsp	__itod	L	abs + __utod + sign
+0x105762E0	dsp	__itof	L	abs + __utof + sign
+0x10576348	dsp	__muld	L	soft double multiply (exp add - 0x3FF); 61 callers
+0x1057644C	dsp	__mulf	L	soft float multiply (exp add - 0x7F)
+0x10576536	dsp	__utod	L	unsigned -> double (normalise, bias 0x41E)
+0x10576580	dsp	__utof	L	unsigned -> float (bias 0x9E)
+0x105764C0	dsp	__udiv32	L	32 div1 steps on mdl (unsigned divide helper)
+0x10576508	dsp	__udivmod64	G	64-bit shift-subtract divide
+0x105765D2	dsp	__divmod64	G	64-bit divide variant (printf, 0x105615DA)
+0x1057660C	dsp	__mul64	C	r4:r5 * r6:r7 low 64 bits via mulu
+0x10579894	dsp	__sub64	C	r4:r5 - r6:r7 (sub/subc)
+0x10579DB0	dsp	__add64	C	add/addc
+0x10579DBC	dsp	__cmp64u	L	64-bit compare
+0x10579DCE	dsp	__eq64	L	64-bit equality flags
+0x101AEEBC	dsp	operator_new	C	MemoryManager::Instance()->Alloc(size, pool 2); 1895 callers
+0x101AEEDC	dsp	operator_delete	C	if(p) MemoryManager::Free(p); 2247 callers
+0x101AEEFE	dsp	operator_new_array	L	same as new (pool 2), used by __vec_new
+0x101AEF1E	dsp	operator_delete_array	L	same as delete, used by __vec_delete helper
+0x101AEB26	dsp	MemoryManager::Instance	C	static at 0xC0009C6C, guard 0xC0009CE8, ctor 0x101AEC12, registers dtor
+0x101AEB58	dsp	MemoryManager::Alloc	C	(mgr,size,pool 0..5) pool rec 0x14 B, +0xC = mplid -> get_mpl 0x100FDD1C
+0x101AEBA0	dsp	MemoryManager::Free	C	finds pool whose [start,end] holds p, rel_mpl 0x100FAE84
+0x101AEC12	dsp	MemoryManager::MemoryManager	L	ctor of singleton; creates up to 6 variable pools (acre_mpl 0x100F9E80)
+0x101AEC54	dsp	MemoryManager::CreatePools	L	3x acre_mpl 0x100F9E80, pool table 0x1057AB8C
+0xC0009C6C	dsp	g_MemoryManager	C	singleton object (6 pools x 0x14 B)
+0x101AF0F6	dsp	Task::Spawn	C	(task, pri, stksz, pool): MemoryManager::Alloc stack, Task::Create(task,0,pri,stk,stksz), frees on error; 71 callers (each service Start)
+0x1057A1EA	dsp	__register_global_dtor	C	links record into list 0xC006CD4C; 249 callers (static objects)
+0x1057A1AE	dsp	__call_global_dtors	C	walks 0xC006CD4C calling dtor(obj,2)
+0xC006CD4C	dsp	g_global_dtor_list	C	head of static-destructor chain
+0x1057A01A	dsp	__vec_new	C	(p,n,size,ctor) allocates via new[] when p==0, calls ctor per element; base 0xC0008FA4
+0x1057A0CE	dsp	__vec_new_simple	L	wrapper __vec_new(...,0)
+0x1057A0E0	dsp	__vec_delete	L	calls dtor per element, then delete[] (0x10579FE8)
+0x1057A154	dsp	__vec_delete_simple	L	wrapper of __vec_delete
+0x10579FE8	dsp	__vec_delete_elem	L	per-element dtor call / delete[]
+0x1036C8EA	dsp	__delete_if_flag	L	if(p && (flag&1)) operator delete(p): deleting-dtor tail; 476 callers
+0x10452C1C	dsp	__vcall_member2C_slot33	L	this->+0x2C ->vtbl(+0x24) entry 0x108: {short delta, fn}; 545 callers
+0x101E5444	dsp	__vcall_thunk_this4	L	this+4 then 0x10452C1C; 748 callers
+0x100F98B2	dsp	krn_svc_entry	C	vector 64 (int 0x40): saves context, frame ptr -> 0x6A0142E8, ILM 0x1E, calls service in r12; hooks 0x10553BB4/0x10553BBE
+0x100F2466	dsp	krn_tick_isr	C	vector 24 (FR int 24 OS tick): acks timer (0x1A -> 0x4E), calls isig_tim via 0x10553C7C
+0x10553C7C	dsp	krn_call_isig_tim	C	svc 0x100FE17C
+0x100FE17C	dsp	isig_tim	L	tick service: walks alarm (cfg 0x460) and cyclic (0x464) tables, timeouts
+0x100FA7B8	dsp	krn_unhandled_vector	C	default for unused vectors: calls exception hooks from cfg 0x100FE428 (count 0x100FE488) then loops forever
+0x100F9C12	dsp	krn_exception14_hook	C	vector 14: saves regs, calls *(0x100FE3E0)(sp) with r12=14
+0x100F03BE	dsp	reset_entry	C	vector 0 (reset); calls 0x100F0000, 0x100F00A4, 0x100F0BE8
+0x100FB6FC	dsp	krn_init_objects	L	follows sta_cyc inside the 0x100FB644 split; builds every object table from cfg 0x100FE400-0x100FE4BE
+0x100FE460	dsp	tbl_krn_cfg	C	kernel config: control-block ptrs alm 6A010838, cyc 6A010BF8, mpl 6A010E28, mpf 6A010F68, mtx 6A011080, mbx 6A0115F8, flg 6A0119B8, sem 6A012048
+0x100FE4A8	dsp	tbl_krn_maxid	C	u16 max IDs: alm 40, cyc 20, mpl 10, mpf 10, -, mtx 100, mbx 60, -, flg 140, sem 100, tsk 100 (0x4BC), maxpri 31 (0x4BE)
+0x6A012758	dsp	g_krn_tcb	C	task control blocks, 0x44 B each, index = task id; +0 state u16 (0xFFFE none), +0x1A initial pri, +0x1E wait state, +0x2C activation count
+0x6A0142C8	dsp	g_krn_curtsk	C	current task id (u16)
+0x6A014238	dsp	g_krn_systim	L	64-bit system time, copied by get_tim/set_tim
+0x6A0142E8	dsp	g_krn_ctxframe	C	ptr to the saved context frame of the current service call (+76 PS)
+0x6A01461D	dsp	g_krn_dsp_disabled	L	dispatch-disabled byte; services return E_CTX (-28) when set
+0x100F9B22	dsp	krn_tcb_of	C	r14 = 0x6A012758 + id*0x44
+0x100F9B36	dsp	krn_request_dispatch	L	sets *(*(0x100FE3C8))=1 (delayed-dispatch request, int 63)
+0x100FA9CC	dsp	krn_ctx_invalid	L	1 if called from interrupt level or dispatch disabled; services return E_CTX (-25)
+0x100F99BE	dsp	krn_in_task_ctx	L	tests S flag in saved PS
+0x100F9C38	dsp	acre_alm	C	auto-ID create alarm handler (cfg 0x460, 0x18 B rec), E_NOID -34
+0x100FB5A8	dsp	sta_alm	L	(almid, time>0) from Alarm::Start 0x101AE41C
+0x100FC350	dsp	stp_alm	L	(almid) from Alarm::Stop 0x101AE440
+0x100F9CB0	dsp	acre_cyc	C	packet {attr, exinf, hdr 0x101AE620, cyctim, phs}; cfg 0x464
+0x100FB644	dsp	sta_cyc	L	(cycid); 0x1C B records; function split runs on into kernel init
+0x100FC3C4	dsp	stp_cyc	L	(cycid), CyclicHandler::Stop
+0x100FA628	dsp	del_cyc	L	(cycid)
+0x100F9E80	dsp	acre_mpl	L	variable memory pool create (cfg 0x468), called by MemoryManager pool setup
+0x100FA69C	dsp	del_mpl	L	cfg 0x468
+0x100FAC24	dsp	ref_mpl	G	cfg 0x468, from 0x104220F8
+0x100FDD1C	dsp	pget_mpl	L	(mplid,size,&p), no wait path; from MemoryManager::Alloc; function list splits it into 4-byte pieces up to 0x100FDE5A
+0x100FAE84	dsp	rel_mpl	L	(mplid,p) from MemoryManager::Free
+0x100F9F58	dsp	acre_mtx	L	cfg 0x474 (0xE B), checks ceiling vs max priority 0x4BE
+0x100FA500	dsp	del_mtx	L	cfg 0x474
+0x100FC454	dsp	tloc_mtx	L	(mtxid, tmo -1) wrapper 0x101AEE1E; 164 callers paired with unl_mtx
+0x100FC970	dsp	unl_mtx	L	(mtxid) wrapper 0x101AEE32
+0x100F9DD8	dsp	acre_mbx	L	cfg 0x478 (max 60)
+0x100FA470	dsp	del_mbx	L	cfg 0x478
+0x100FB41C	dsp	snd_mbx	L	(mbxid, msg) from Mailbox::Send 0x101AE854
+0x100FC630	dsp	trcv_mbx	L	(mbxid,&msg,tmo); blocks via 0x100FDA10; from Mailbox::Receive
+0x100FDE5C	dsp	prcv_mbx	L	(mbxid,&msg) polling; from 0x101AE936
+0x100FABB0	dsp	ref_mbx	L	(mbxid, &pk) +4 = first message; from 0x101AE996
+0x100F9D58	dsp	acre_flg	L	cfg 0x480 (0xC B, max 140)
+0x100FA3FC	dsp	del_flg	L	cfg 0x480
+0x100FB198	dsp	set_flg	C	(flgid, setptn) via EventFlag::Set 0x101AE6BC (355 callers)
+0x100FA390	dsp	clr_flg	C	(flgid, ~bits) via EventFlag::Clear 0x101AE6D4 (556 callers)
+0x100FC734	dsp	twai_flg	C	(flgid, waiptn, mode 1=OR/0=AND, &ptn, tmo)
+0x100FAB44	dsp	ref_flg	L	(flgid,&pk) +4 = current pattern
+0x100F9FF8	dsp	acre_sem	L	cfg 0x484 (0xA B, max 100)
+0x100FA594	dsp	del_sem	L	cfg 0x484
+0x100FB33C	dsp	sig_sem	L	(semid) wrapper 0x101AEF96
+0x100FC87C	dsp	twai_sem	L	(semid, tmo) wrapper 0x101AEFAE
+0x100FACD8	dsp	ref_sem	L	(semid,&pk) +4 count; wrapper 0x101AEFDC
+0x100FA098	dsp	acre_tsk	L	auto-ID task create; checks max task 0x4BC and max pri 0x4BE; from Task::Create
+0x100F96BE	dsp	cre_tsk	L	fixed-ID variant used by Task::Create when id != 0
+0x100F9826	dsp	act_tsk	L	(tskid) dormant->ready else ++actcnt (+0x2C); wrapper 0x101AF152, 29 callers
+0x100F97C6	dsp	ext_tsk	L	decrements actcnt, requests dispatch; tail of task trampoline 0x101AF252
+0x100FA728	dsp	dly_tsk	C	(ms<=0x7FFFFFFF) sets TCB +0x1E=4; wrapper Task::Sleep 0x101AF08E (144 callers)
+0x100FAABC	dsp	get_pri	L	(tskid 0=self, &pri); used before chg_pri pairs
+0x100FD088	dsp	chg_pri	C	(tskid 0=self, pri 0=initial +0x1A, 1..31); mutex inheritance; 20 svc sites
+0x100FB104	dsp	rot_rdq	L	(pri) checks max pri; 0x103E34E6 calls rot_rdq(15)
+0x100FAD44	dsp	ref_tsk	L	used by stack-check 0x101AF1BE
+0x100FDF68	dsp	ref_cfg	G	reads every max-id word; used by stack-check to iterate tasks
+0x100FD3C4	dsp	get_tid	C	*p = 0x6A0142C8
+0x100FD3E8	dsp	get_tim	L	64-bit copy from 0x6A014238 to *p; 10 svc sites
+0x100FB314	dsp	set_tim	L	64-bit copy from *p to 0x6A014238
+0x100FDBA8	dsp	loc_cpu	L	clears I flag in caller PS
+0x100FC960	dsp	unl_cpu	L	sets I flag in caller PS
+0x100FB590	dsp	sns_ctx	L	returns 1 in non-task context
+0x100F9ADA	dsp	krn_copy64	C	*r4 = *r5 (two words)
+0x101AE6BC	dsp	EventFlag::Set	C	set_flg(this->id, bits); 355 callers
+0x101AE6D4	dsp	EventFlag::Clear	C	clr_flg(this->id, ~bits); returns ok; 556 callers
+0x101AE6F4	dsp	EventFlag::WaitOr	C	twai_flg(id,bits,TWF_ORW,&out,tmo<0?-1:tmo); 390 callers
+0x101AE74A	dsp	EventFlag::WaitAnd	C	twai_flg(...,TWF_ANDW,...); 118 callers
+0x101AE68E	dsp	EventFlag::Get	L	ref_flg -> current pattern
+0x101AE7A0	dsp	EventFlag::Create	L	acre_flg / del_flg pair
+0x101AEE1E	dsp	Mutex::Lock	L	tloc_mtx(id, forever); 164 callers
+0x101AEE32	dsp	Mutex::Unlock	L	unl_mtx(id); 164 callers
+0x101AEE4A	dsp	Mutex::Create	L	acre_mtx / del_mtx
+0x101AEF96	dsp	Semaphore::Signal	L	sig_sem(id)
+0x101AEFAE	dsp	Semaphore::Wait	L	twai_sem(id, tmo<0 -> forever)
+0x101AEFDC	dsp	Semaphore::GetCount	L	ref_sem
+0x101AF000	dsp	Semaphore::Create	L	acre_sem / del_sem then recreate
+0x101AEF40	dsp	Semaphore::Semaphore	L	8-byte object {id, vtbl 0x1057AC14}
+0x101AD26E	dsp	OwnedLock::Acquire	L	Semaphore::Wait(this+4, tmo g 0x1057AC0C); owner=r5; 205 callers
+0x101AD2A2	dsp	OwnedLock::ReleaseNotify	L	calls owner virtual (+0x10 slot), then Semaphore::Signal
+0x101AD310	dsp	OwnedLock::Release	L	owner=0; Semaphore::Signal; 98 callers
+0x101AD2E2	dsp	OwnedLock::NotifyOwner	G	owner virtual call (+0x10) without release
+0x101AD1F0	dsp	OwnedLock::OwnedLock	L	0x18 B, vtbl 0x1057A674, Semaphore at +4
+0x101AE854	dsp	Mailbox::Send	C	new 0x18 B ITRON T_MSG_PRI: +0 link, +4 msgpri (u16, 1 or 2 seen), +8..11 payload ptr (LE bytes); snd_mbx; deletes on failure. Probe: 84 sends in a 450M boot
+0x101AE8D4	dsp	Mailbox::Receive	C	trcv_mbx(id,&msg,tmo r6); returns code from msg+8 (LE), deletes msg
+0x101AE936	dsp	Mailbox::Poll	L	prcv_mbx variant
+0x101AE996	dsp	Mailbox::HasMessage	L	ref_mbx, +4 != 0
+0x101AE9C6	dsp	Mailbox::Create	L	acre_mbx / del_mbx
+0x101AEAA6	dsp	ActiveObject::Post	C	Mailbox::Send(this+0x14, code, param); 182 callers (ActiveObject = message-loop task, name shared with map-play)
+0x101AEABA	dsp	ActiveObject::PollMsg	L	Mailbox::Poll(this+0x14,...) via prcv_mbx
+0x101AEACE	dsp	ActiveObject::HasMsg	L	wrapper to Mailbox::HasMessage 0x101AE996
+0x101AEAE2	dsp	ActiveObject::Run	C	default task body: loop Mailbox::Receive(this+0x14, &msg, tmo *0x1057AB04) then this->vtbl(+0x10)[3](msg); Run of 33 of 65 tasks in idle dump
+0x101AE3E4	dsp	Alarm::Create	C	acre_alm{0, this, 0x101AE460}
+0x101AE41C	dsp	Alarm::Start	C	sta_alm(id, time)
+0x101AE440	dsp	Alarm::Stop	C	stp_alm(id)
+0x101AE460	dsp	Alarm::HandlerThunk	L	kernel alarm handler -> object virtual
+0x101AE500	dsp	CyclicHandler::Create	C	acre_cyc{0,this,0x101AE620,period,0}
+0x101AE562	dsp	CyclicHandler::SetPeriod	L	stp/del/acre/sta_cyc sequence
+0x101AE600	dsp	CyclicHandler::Stop	L	stp_cyc
+0x101AE620	dsp	CyclicHandler::HandlerThunk	L	kernel cyclic handler -> object virtual
+0x101AF08E	dsp	Task::Sleep	C	dly_tsk(ms) -> bool; 144 callers
+0x101AF152	dsp	Task::Activate	L	act_tsk(this->id); 29 callers
+0x101AF174	dsp	Task::SetPriority	L	chg_pri wrapper
+0x101AF196	dsp	Task::SetPriority2	G	chg_pri wrapper (second form)
+0x101AF252	dsp	Task::EntryTrampoline	C	calls this->vtbl(+0x10) slot 2 (Run) then ext_tsk (= ActiveObject::TaskEntry in map-play)
+0x101AF278	dsp	Task::Create	C	(this,id,pri,stk,stksz) canary 0x5AA55AA5 at stack base, entry 0x101AF252, exinf=this; acre_tsk if id==0 else cre_tsk
+0x101AF1BE	dsp	Task::StackOverflowCheck	C	prints "Task Stack Overflow Check", checks canary per task via ref_cfg/ref_tsk
+0x101AF05E	dsp	krn_sns_ctx_wrapper	G	svc sns_ctx
+0x101AF072	dsp	Task::GetCurrentId	L	svc get_tid
+0x1036E7E0	dsp	krn_loc_unl_cpu_user	G	loc_cpu ... unl_cpu pair
+0x1030AF26	dsp	SysTime::Get	L	svc get_tim
+0x103933C2	dsp	SysTime::Set	L	svc set_tim
+0x101AF310	dsp	dbg_uart_init	C	UART0 at I/O 0x60: mode, baud reload 0x2BE, enable; sim run2 SIO0 prints "[Scheduler] Handshake NG!!" through dbg_uart_putc
+0x101AF36A	dsp	dbg_uart_putc	C	writes 9-bit data to 0x64, waits TX ready
+0x101AF3A2	dsp	dbg_puts	C	puts with LF -> CRLF
+0x101AF3D4	dsp	dbg_printf	C	vsprintf into 256 B stack buffer, dbg_puts; 66 callers
+0x101AF41E	dsp	dbg_assert_printf	C	"Assertion Failed! --- " + vsprintf
+0x101AF488	dsp	dbg_printf_nop	C	empty varargs stub
+0x101AF484	dsp	dbg_nop1	C	empty stub (ret)
+0x101AF486	dsp	dbg_nop2	C	empty stub (ret)
+0x10540D20	dsp	isr_stub_int16	C	one 0x28 B stub per FR int 16..61 (0x10540D20 + 0x28*(n-16), int 24 excepted): InterruptManager::Dispatch(n-16)
+0x101ADF3C	dsp	InterruptManager::Instance	C	static 0xC0009C64, ctor 0x101AE0E4
+0x101ADF6E	dsp	InterruptManager::Dispatch	C	obj = tbl 0xC0009BAC[idx]; calls obj vtbl slot +0x10 (Handle)
+0x101ADF9A	dsp	InterruptManager::Register	C	tbl[idx] = obj if free
+0x101ADFB4	dsp	InterruptManager::Unregister	C	tbl[idx] = 0
+0x101ADFC4	dsp	InterruptManager::InitLevels	L	writes ICR levels 0x440.. (0x13/0x1F/0x1B)
+0xC0009BAC	dsp	g_interrupt_handlers	C	48 x obj ptr, index = FR int - 16
+0x101ADEA2	dsp	CInterruptMultipleChainBase::Regist	C	string "CInterruptMultipleChainBase::Regist Overflow"; 48 slots, +0xC4 parallel array
+0x101ADF08	dsp	CInterruptMultipleChainBase::Unregist	L	clears matching slot
+0x100FA9F4	dsp	krn_idle	C	idle-task body: if no ready task (0x6A0142CC==0) call idle hook 0x10541466; 450M hits = idle CPU
+0x10541466	dsp	krn_idle_hook	C	empty (ret); called from krn_idle
+0x100FC200	dsp	krn_idle_task	L	calls krn_idle in a loop
+0x100F9AEC	dsp	krn_systim_inc	C	64-bit ++ of system time (1 per tick) from isig_tim
+0x10553BB4	dsp	krn_hook_svc_enter	C	empty hook, called at svc entry
+0x10553BBE	dsp	krn_hook_svc_exit	C	empty hook, called before reti of svc
+0x10553BDC	dsp	krn_hook_tick1	C	empty hook from isig_tim
+0x10553BEA	dsp	krn_hook_tick2	C	empty hook from isig_tim
+0x10553C30	dsp	krn_hook_dispatch1	C	empty hook from dispatcher 0x100F9B48
+0x10553C3E	dsp	krn_hook_dispatch2	C	empty hook from dispatcher 0x100F9B48
+0x10553C60	dsp	krn_hook_ready	C	empty hook from krn_ready_enqueue
+0x10553C6E	dsp	krn_hook_unready	C	empty hook from krn_ready_dequeue
+0x100F9B48	dsp	krn_dispatch	L	vector-63 path; calls dispatch hooks
+0x100FC214	dsp	krn_ready_enqueue	L	puts TCB in ready queue 0x6A014240+(pri-1)*4 (pri at TCB+0x18), sets bitmap; 16 callers
+0x100FC298	dsp	krn_ready_dequeue	L	removes TCB from its ready queue; 10 callers
+0x100FDA10	dsp	krn_timeout_enqueue	L	delta list head 0x6A014234, delta at TCB+0x34, links +4/+6
+0x100FCB1C	dsp	krn_timeout_dequeue	L	unlinks TCB from delta list (TCB+0x34 = -1 when none)
+0x100FDACC	dsp	krn_waitq_append	L	FIFO wait-queue append (head/tail u16 ids)
+0x100FDB20	dsp	krn_waitq_insert_pri	L	priority-ordered wait-queue insert (TCB+0x18)
+0x6A014240	dsp	g_krn_readyq	L	31 ready queues {u16 head, u16 tail}
+0x6A014234	dsp	g_krn_timeoutq	L	head/tail of timeout delta list
+0x6A0142CC	dsp	g_krn_schedtsk	L	next task to run (0 -> idle)
+0x101ADDF8	dsp	CInterruptMultipleChainBase::Notify	C	calls up to 48 listeners (obj+4.. array), vtbl +0x10
+0x101ADD0A	dsp	CInterruptChain::Notify	C	single listener at obj+4: vtbl +0x10 slot; 35 callers
+0x10521E7E	dsp	ExtIntHandler::Handle	L	FR int 16-23 and 32-35 (12 objs, vtbl 0x106476AC): ack via own virtual +0x80, then multi-chain notify; FR 18 = INT2 body CPU (378 hits)
+0x1051E97E	dsp	ReloadTimerHandler::Handle	L	FR int 25,26 (vtbl 0x106471A8): chain notify then 0x1051ED30 (FR 24 = OS tick timer)
+0x105240D0	dsp	UartHandler::Handle	L	FR int 27-31 (5 objs, vtbl 0x10647814): status bit 0x10 RDRF / 0x08 TDRE, then chain notify
+0x10520422	dsp	DmaChannelHandler::Handle	G	FR int 54-61 (8 objs, vtbl 0x1064748C): status u16 & 0x7F00, chain notify, 0x10520912
+0x10521B06	dsp	Timer5C006Handler::Handle	G	FR int 50 (vtbl 0x106475F4), regs 0x5C006007, routing 0x510
+0x10522B82	dsp	Timer5C003Handler::Handle	G	FR int 51 (vtbl 0x10647734), regs 0x5C00320A
+0x1052192A	dsp	Timer5C002Handler::Handle	G	FR int 52 (vtbl 0x1064759C), regs 0x5C002000
+0x103EB430	dsp	ImageIntAggregator::Handle	L	FR int 36,38,40-45 (one obj 0x8062A464); see sim README (LCD vsync = FR 41)
+0x104D530A	dsp	Coproc401C::IntHandler	L	FR int 39, 0x401C0000 microcode unit (map-capture notes)
+0x104A70FE	dsp	Int46Handler::Handle	G	FR int 46 (vtbl 0x105F7168); 0x104A7292 then 0x104A732C
+0x101AD0A6	dsp	EventLoopTask::Run	C	Run of tasks 52,58,60,65,66: vcalls +0x50 (init), +0x58, waits flag this+8, +0x68 idle, +0x60 event
+0x101AD098	dsp	EventLoopTask::PostEvent	L	(this, ev) -> 0x101AD04A with 0x50000; 9 callers
+0x101AD04A	dsp	EventLoopTask::Dispatch	L	this+0x3C handler object: if vtbl+0x10 accepts, call vtbl+0x18
+0x1057AB04	dsp	g_activeobject_rcv_timeout	C	timeout word used by ActiveObject::Run
+0x1057AC0C	dsp	g_ownedlock_timeout	C	timeout word used by OwnedLock::Acquire
+0x10455D7C	dsp	IndexProcessPipeService::Execute	L	task 2 (pri 16) message handler; README: pipeline worker
+0x10455AB6	dsp	IndexProcessPipe_task3_Run	G	task 3 Run (pri 16), next to IndexProcessPipeService
+0x1044F8A4	dsp	task04_service_Execute	G	task 4 ActiveObject (pri 20), vtbl 0x105F01DC, ctor 0x1044EB8E
+0x1048AD8A	dsp	CaptureCommand::Execute	L	task 5 (pri 20); module tag CaptureCommand 0x10489F0C
+0x1042039C	dsp	task06_Run	G	task 6 (pri 20), vtbl 0x105EC030, waits flag 0x13
+0x1037D7CC	dsp	CpuComTx_task07_Run	G	task 7 (pri 6, highest with 40), in the CPUCOM object range 0x1037C-0x1037F
+0x1037CC40	dsp	CpuComRx_task08_Run	G	task 8 (pri 7), CPUCOM range; waits flag 4
+0x103A39F8	dsp	task09_imgsvc_Execute	G	task 9 (pri 14) pipe service, ctor 0x103A38BA (imgdesc_* neighbours)
+0x103A5232	dsp	task10_imgsvc_Execute	G	task 10 (pri 14) pipe service
+0x103A648E	dsp	BayerFrameOperation::Execute	G	task 11 (pri 13), tag BayerFrameOperation 0x103A6AE2 nearby
+0x103B0006	dsp	task13_capturePrep_Execute	G	task 13; reached from 0x101E5D7E chain -> capture preparation 0x103F1802 (notes)
+0x103A7726	dsp	YccService::Execute	L	task 14 (pri 13), msgs 0x600001/0x600002; get_pri/chg_pri bracket (notes: YCC service)
+0x103A7C1A	dsp	DpcService::Execute	L	task 15; string "[DefectPixelCorrect S/W Level]", tag DpcService 0x103A7F00
+0x103AB696	dsp	FRes::Execute	G	task 16; tag FRes 0x103AB9D0
+0x103AF0FA	dsp	task19_imgsvc_Execute	G	task 19; msgs 0xC00001-2 and 0x3000001-5
+0x103AFDE4	dsp	task20_imgsvc_Execute	G	task 20 (pri 14)
+0x103B0FC6	dsp	CaptureAeModule::Execute	L	task 21; handles msg 0x708001, posts event 0x3020001 (sim README)
+0x103B2BFA	dsp	ShootingInfo::Execute	G	task 22; uses 0x40060000 +0x200 group; tag ShootingInfo 0x103B2D00
+0x103B6B78	dsp	Suppre::Execute	G	task 23; tag Suppre 0x103B6AFA
+0x10548724	dsp	task25_service_Execute	G	task 25 (pri 14), vtbl 0x1064BD90
+0x103B9BDC	dsp	PreStageService::Execute	L	task 26; msg 0x608001 -> 0x103B8A5E (notes); get_pri/chg_pri bracket
+0x103BA0F8	dsp	task27_imgsvc_Execute	G	task 27 (pri 14)
+0x103B3E8E	dsp	StoreImage::Execute	L	task 28; msgs 0x800001-0x800009 (notes: StoreImage handler)
+0x1045633C	dsp	task30_IndexPipe_Execute	G	task 30 (pri 18), next to IndexProcessPipeService
+0x104E9C26	dsp	TrackObjectPipeService::Execute	L	task 31 (pri 19), msgs 0x4000001-3; tag 0x104E997E
+0x104F2C5E	dsp	FaceDetectPipeService::Execute	L	task 32 (pri 19); tag 0x104F2AF6
+0x103D31E6	dsp	BackEndContractor::Execute	L	task 34 (pri 16); tag BackEndContractor 0x103D2D02
+0x104DF7A2	dsp	Movie::Execute	L	task 35; tag Movie 0x104DF222; get_pri/chg_pri bracket
+0x104DDE5E	dsp	Movie_task37_Run	G	task 37 (pri 14), tag Movie 0x104DE308
+0x104EACF8	dsp	ContrastAfService::Run	L	task 38 (pri 14), tag ContrastAfService 0x104EAA4A
+0x1040F144	dsp	task39_capture_Run	G	task 39 (pri 10), capture range 0x1040B-0x1040F
+0x103F6E5A	dsp	task40_capture_Run	G	task 40 (pri 6), msgs 0xD00001/0xD00005, CBS range
+0x10400DD2	dsp	CaptureProcess::Run	L	task 41 (pri 9), flag 0x3C (notes: CaptureProcess task 41)
+0x10397558	dsp	ScreenControl::Run	L	task 42 (pri 14), tag ScreenControl 0x103977F6
+0x1039F736	dsp	KeyManager::Run	L	task 43 (pri 11); K-r map "key task loop" (flag this+0x1CC)
+0x104873E4	dsp	PlaybackService::Execute	L	task 44 (pri 18); tag PlaybackService 0x10486C1A
+0x1046C3D8	dsp	task45_play_Run	G	task 45 (pri 16), playback range
+0x1050C7AC	dsp	PlaybackMovie_task46_Run	G	task 46; tag PlaybackMovie 0x1050AFE6
+0x10509CEC	dsp	PlaybackMovie_task47_Run	G	task 47; tag PlaybackMovie 0x1050A580
+0x1048C392	dsp	BoardTest::Run	L	task 48; "BOARD TEST START", "COMMAND: %02X HEX "
+0x104D535C	dsp	Coproc401C::Execute	L	task 49; FR 39 handler 0x104D530A lives in the same class (ctor 0x104D51BA)
+0x104F11B0	dsp	AudioService::Run	L	task 50; tag AudioService 0x104F0EA6
+0x104882E4	dsp	PlaybackService_task51_Execute	G	task 51, ctor 0x10487CC6 next to PlaybackService
+0x1049E4D8	dsp	task53_camctl_Execute	G	task 53 (pri 9), next to settings object 0x1049F00E
+0x104A3878	dsp	VersionPcService::Run	L	task 54 server loop (README 0x104A387A), request flag 0x56, msg 0x4000004
+0x104C0B16	dsp	task56_Run	G	task 56 (pri 22, lowest)
+0x104BBF64	dsp	task57_usb_Run	G	task 57 (pri 18), near CUsbDeviceProtocolFactory 0x104BE89E
+0x1026A44E	dsp	task59_Run	G	task 59 (pri 16), object in 0xC0010060
+0x104C8454	dsp	task61_file_Run	G	task 61, near file-error class names 0x104C8CAC
+0x104CC092	dsp	DustReduction_task62_Run	G	task 62, tag DUST REDUCTION 0x104CBAA2
+0x104C62AE	dsp	task63_file_Run	G	task 63 (pri 16)
+0x104C5BBC	dsp	task64_file_Run	G	task 64 (pri 16)
+0x1057A1A0	dsp	__pure_virtual_called	C	fills every abstract vtable slot in the OS lib (0x1057A6A4...); calls exit path 0x1057A1F8
+0x1057A1F8	dsp	exit_cleanup	L	_fcloseall 0x1057A20E then _exit stub 0x1036C126
+0x1057A20E	dsp	_fcloseall	L	walks FILE table (*(0xC0008EEC)+8, 0x18 B entries) calling fclose 0x1057A264
+0x1057A264	dsp	fclose	L	flushes via _write stub 0x1036C122, _close stub 0x1036C11E, frees buffer (0x1057A338) when flag 0x20
+0x1057A338	dsp	free	L	C-heap free list at *(0xC0008F00), address-ordered insert/coalesce
+0x1057A478	dsp	memmove	C	overlap-safe copy (backward when dst>src); split runs into data to 0x10580000
+0x1036C0E6	dsp	sbrk	L	heap break 0xC0005338 (+base 0xC001B4FC), limit 0x19000 (100 KB), high-water 0xC000533C
+0x1036C122	dsp	_write_stub	C	returns 0
+0x1036C11E	dsp	_close_stub	C	returns 0
+0x1036C126	dsp	_exit_stub	C	ret
+0xC0008EEC	dsp	g_stdio_state	L	sprintf writes char count through it; FILE table ptr at +8, count at +4
+0x1036CB10	dsp	__delete_if_flag2	L	same as 0x1036C8EA: if(p && flag&1) operator delete
+0x101AE63C	dsp	EventFlag::EventFlag	C	new 8 B {id, vtbl 0x1057AAE4}; 95 callers
+0x101AE662	dsp	EventFlag::~EventFlag	L	vtbl 0x1057AAE4 slot 1 (deleting dtor)
+0x101AE682	dsp	EventFlag::Init	C	-> EventFlag::Create 0x101AE7A0 (acre_flg)
+0x101AE800	dsp	Mailbox::Mailbox	C	new 8 B, vtbl 0x1057AB1C
+0x101AE826	dsp	Mailbox::~Mailbox	L	deleting dtor
+0x101AE846	dsp	Mailbox::Init	C	-> Mailbox::Create (acre_mbx)
+0x101AEA14	dsp	ActiveObject::ActiveObject	C	new 0x1C B, vtbl 0x1057AB3C (slot2 Run=0x101AEAE2, slot3 Execute pure); Task base + Mailbox at +0x14; 39 callers
+0x101AEA62	dsp	ActiveObject::~ActiveObject	L	deleting dtor
+0x101AEDC8	dsp	Mutex::Mutex	C	new 8 B, vtbl 0x1057ABEC
+0x101AEDEE	dsp	Mutex::~Mutex	L	deleting dtor
+0x101AEE0E	dsp	Mutex::Init	C	-> Mutex::Create (acre_mtx)
+0x101AEF66	dsp	Semaphore::~Semaphore	L	deleting dtor, vtbl 0x1057AC14
+0x101AEF86	dsp	Semaphore::Init	C	-> Semaphore::Create (acre_sem); 35 callers
+0x101AF0A2	dsp	Task::Task	C	new 0x14 B, vtbl 0x1057AC38 (slot2 Run pure)
+0x101AF0D6	dsp	Task::~Task	L	deleting dtor
+0x101AE39E	dsp	Alarm::Alarm	L	new 8 B, vtbl 0x1057AA78 (handler slot pure); 28 callers like Alarm::Create
+0x101AE3C4	dsp	Alarm::~Alarm	L	deleting dtor
+0x101AE47A	dsp	CyclicHandler::CyclicHandler	L	new 0xC B, vtbl 0x1057AA9C (handler slot pure)
+0x101AE4E0	dsp	CyclicHandler::~CyclicHandler	L	deleting dtor
+0x101AE4A4	dsp	CyclicHandler::CreateNew	G	new + init helper (no direct callers)
+0x101ADD58	dsp	CInterruptMultipleChainBase::ctor	L	new 0x184 B, vtbl 0x1057A81C (Notify/Regist/Unregist)
+0x101ADDC4	dsp	CInterruptMultipleChainBase::dtor	L	deleting dtor
+0x101ADC9C	dsp	CInterruptChain::ctor	L	new 8 B, vtbl 0x1057A7F4 (Notify 0x101ADD0A, Regist 0x101ADD2E, Unregist 0x101ADD44)
+0x101ADCD6	dsp	CInterruptChain::dtor	L	deleting dtor
+0x101ADD2E	dsp	CInterruptChain::Regist	L	sets single listener at +4
+0x101ADD44	dsp	CInterruptChain::Unregist	L	clears listener
+0x101ADC5E	dsp	IInterruptChain::ctor	G	4 B abstract base, vtbl 0x1057A7CC
+0x101AD5B2	dsp	InterruptSource::ctor	G	new 0x10 B: base 0x101AD56C + CInterruptChain at +8; vtbls 0x1057A6CC/0x1057A6F4; 46 callers
+0x101AD5FE	dsp	InterruptSource::dtor	G	deleting dtor
+0x101AD6B0	dsp	InterruptSourceMulti::ctor	G	like 0x101AD5B2 but with CInterruptMultipleChainBase
+0x101AD64C	dsp	InterruptSource::Attach	L	InterruptManager-like registry 0x101AD7B0 lookup + register (id)
+0x101AD7B0	dsp	ObjectRegistry::Instance	L	singleton 0xC0008FA8 (256 x 0xC B entries, ctor 0x101AD83C); 84 callers
+0x101AD81C	dsp	ObjectRegistry::Lookup	C	(reg, id<0x100) -> entry+8 if used; 81 callers
+0x101AD83C	dsp	ObjectRegistry::ObjectRegistry	L	__vec_new of 256 entries
+0xC0008FA8	dsp	g_ObjectRegistry	L	256-entry id registry
+0x101AE16E	dsp	Iface_1057A918::ctor	G	4 B abstract base (vtbl 0x1057A918); 87 callers
+0x101AE18E	dsp	Iface_1057A918::dtor	G	deleting dtor
+0x101AE27C	dsp	Iface_1057A980::ctor	G	4 B abstract base (3 pure slots); 152 callers
+0x101AE29C	dsp	Iface_1057A980::dtor	G	deleting dtor
+0x101AE228	dsp	Iface_1057A970::ctor	G	0x14 B base derived from Iface_1057A980; 96 callers
+0x101AE25C	dsp	Iface_1057A970::dtor	G	deleting dtor
+0x101AE130	dsp	Iface_1057A8F8::ctor	G	4 B abstract base
+0x101AE150	dsp	Iface_1057A8F8::dtor	G	deleting dtor
+0x101AD8FA	dsp	Iface_1057A76C::ctor	G	4 B abstract base; 73 callers
+0x101AD91A	dsp	Iface_1057A76C::dtor	G	deleting dtor
+0x101AD236	dsp	OwnedLock::~OwnedLock	L	deleting dtor
+0x1051ED1E	dsp	ReloadTimer::IsUnderflow	L	TMCSR (*(this+0x18)) bit 2 (UF); polled 6.4M times by the busy-wait
+0x1051EAE6	dsp	ReloadTimer::IsUnderflowV	L	virtual wrapper of 0x1051ED1E
+0x1051EE4C	dsp	ReloadTimer::SetCtrl	L	read-modify-write TMCSR keeping bits 0x84
+0x1051E99C	dsp	ReloadTimer::Stop	L	TMCSR = 0
+0x1051E9A6	dsp	ReloadTimer::BusyWaitUs	L	us <= 0x651: reload = us*0x28-1, start, spin on UF (0x1051EDF2)
+0x1051EDF2	dsp	ReloadTimer::StartAndWait	L	writes reload *(this+0x1C), starts, spins until UF, stops
+0x1051ED30	dsp	ReloadTimer::AckInterrupt	L	clears TMCSR bits 0x84 (UF/INTE) from the FR 25/26 handler
+0x10559662	dsp	dbg_printf_nop_rtfs	C	empty varargs printf stub (stm0 r4-r7, addsp 16); 94 callers in the RTFS/USB range 0x10556xxx

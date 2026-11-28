@@ -1,0 +1,38 @@
+# XPan selected, then the INFO control panel and its JPEG Recorded Pixels screen (Scr0159, not extended by the mod).
+key MENU
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key RIGHT
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key OK
+wait 30M
+key MENU
+wait 30M
+wait 40M
+key INFO
+wait 40M
+shot panel lcd
+key LEFT
+wait 30M
+key LEFT
+wait 30M
+shot panel_pixels lcd
+key OK
+wait 40M
+shot pixels_screen lcd
+key MENU
+wait 40M
+shot after_cancel lcd

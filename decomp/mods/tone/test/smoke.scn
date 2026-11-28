@@ -1,0 +1,22 @@
+# Launch the audio test, play once (OK), run the gap test (GREEN) and the Doom sound test (PLAY), quit with MENU.
+at 450M shot before lcd
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 300M
+shot ready lcd
+key OK
+wait 400M
+shot played lcd
+key GREEN
+wait 400M
+shot gaps lcd
+key PLAY
+wait 2500M
+shot sfx lcd
+key MENU
+wait 150M
+shot back lcd
+end

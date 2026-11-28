@@ -1,0 +1,12 @@
+# Idle configured snapshot + fresh card, with -DloadStateKeepRom=true -DpatchFile=patches/force_size_33.patch (SIMULATION ONLY):
+# shoot a 4096x2304 16:9 JPEG, then PLAY: screennail, then the main image is decoded and shown.
+shoot
+expect-file last size>100000
+card-get last p169.jpg
+wait 60M
+key PLAY
+wait 40M
+shot play_40M lcd
+wait 80M
+shot play_120M lcd
+expect-decoded 4096x2304

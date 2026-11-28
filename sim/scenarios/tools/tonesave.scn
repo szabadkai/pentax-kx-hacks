@@ -1,0 +1,24 @@
+# Configured camera: change Image Tone Bright -> Natural through the menu, then power off (saves).
+at 400M key MENU
+wait 40M
+key DOWN
+wait 30M
+key RIGHT
+wait 40M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+shot n0_natural_selected
+key OK
+wait 40M
+shot n1_after_ok
+key OK
+wait 40M
+shot n1b_after_ok2
+key MENU
+wait 40M
+shot n2_menu_closed
+send 70 00
+wait 60M
+shot n3_after_poweroff

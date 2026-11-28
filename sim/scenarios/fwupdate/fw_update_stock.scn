@@ -1,0 +1,20 @@
+# Customer firmware update with the stock 1.03 FWDC206B.BIN (Pentax procedure), end to end, 2026-11-06 (fwupdate agent).
+# Card: a copy of sim/sd/card.img with the file put at the root (tools/fat32.py put). Needs:
+#   -DflashAll=true  -Dstubs=<kx-stubs with "5A3 E0">  -DsdImage=<card copy>  [-DflashImage=FILE  -DfwuBodyOut=FILE]
+# MENU held at power-on -> NOW LOADING -> PROGRAM UPDATE (CURRENT/UPDATE VERSION 1.03) -> UP = YES -> OK ->
+# phase 1/2: body CPU 64 x 8 KB + read-back (ends ~596M) -> phase 2/2: DSP flash compare/erase/program (~600-666M).
+hold-at-boot MENU
+at 60M release MENU
+at 215M shot prompt                # screen at 215M (prompt being drawn)
+expect-crc lcd 4D382919
+key UP
+wait 30M
+shot prompt_yes
+expect-crc lcd BC099BD5
+key OK
+wait 100M
+shot phase1
+expect-crc lcd D15DD280
+at 690M shot phase2_done
+expect-crc lcd 182690D2
+expect-mem 10650000 FFFFFFFFFFFFFFFF

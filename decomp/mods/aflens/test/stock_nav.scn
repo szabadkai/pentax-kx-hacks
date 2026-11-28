@@ -1,0 +1,27 @@
+# stock firmware, same camera: MENU -> Setup tab 4 -> MENU -> power off (for the flash diff baseline)
+at 400M key MENU
+wait 40M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 40M
+shot s4
+expect-crc lcd 7279DC4C
+key MENU
+wait 50M
+shot after_menu
+send 70 00
+wait 60M
+shot off

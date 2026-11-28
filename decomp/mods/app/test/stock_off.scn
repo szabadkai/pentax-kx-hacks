@@ -1,0 +1,5 @@
+# Stock reference: power-off from the idle status screen.  SIMULATION ONLY.
+send 70 00
+wait 120M
+shot off lcd
+end

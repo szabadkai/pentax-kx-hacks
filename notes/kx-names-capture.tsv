@@ -1,0 +1,472 @@
+addr	chip	name	conf	evidence
+0x1024BE52	dsp	App::OnReleaseMovie	L	vt 0x1059E4E8 slot 0x240 via OnKeyInfo; acts only when dial==0x14 (movie) (release note)
+0x1024F704	dsp	App::OnCaptureStarted	G	called by CaptureFrame (332.84M) with this=0x805FBA34; 0x103537F6, 0x101E46B0
+0x103A5084	dsp	PipeSvc20C::PipeSvc20C	L	ctor stores vt 0x105DFFD4; class: msg 0x70800x, reply 0x20C000x; task 10; no-op in a stock JPEG shot
+0x103A5110	dsp	PipeSvc20C::~PipeSvc20C	L	vt 0x105DFFD4 slot 0x08 (deleting dtor); class: msg 0x70800x, reply 0x20C000x; task 10; no-op in a stock JPEG shot
+0x103A519A	dsp	PipeSvc20C::Start	L	vt 0x105DFFD4 slot 0x10; class: msg 0x70800x, reply 0x20C000x; task 10; no-op in a stock JPEG shot
+0x103A51D8	dsp	PipeSvc20C::IsReady	L	vt 0x105DFFD4 slot 0x18; class: msg 0x70800x, reply 0x20C000x; task 10; no-op in a stock JPEG shot
+0x103A51DC	dsp	PipeSvc20C::Nop	L	vt 0x105DFFD4 slot 0x20; class: msg 0x70800x, reply 0x20C000x; task 10; no-op in a stock JPEG shot
+0x103A51DE	dsp	PipeSvc20C::OnEvent	L	vt 0x105DFFD4 slot 0x28; class: msg 0x70800x, reply 0x20C000x; task 10; no-op in a stock JPEG shot
+0x103A53E0	dsp	PipeSvc20C::v38	L	vt 0x105DFFD4 slot 0x38; class: msg 0x70800x, reply 0x20C000x; task 10; no-op in a stock JPEG shot
+0x103A62AA	dsp	PipeSvc20C::m_103A62AA	L	called with this=PipeSvc20C object in shoot trace (1 calls); capture-only
+0x103A69CC	dsp	BayerFrameOperation::BayerFrameOperation	L	ctor stores vt 0x105E013C; class: "(BayerFrameOperation)" tags in slots 0x10/0x20, task 12; msg 0x10E000x, reply 0x20D000x
+0x103A6A58	dsp	BayerFrameOperation::~BayerFrameOperation	L	vt 0x105E013C slot 0x08 (deleting dtor); class: "(BayerFrameOperation)" tags in slots 0x10/0x20, task 12; msg 0x10E000x, reply 0x20D000x
+0x103A6AE2	dsp	BayerFrameOperation::Start	L	vt 0x105E013C slot 0x10; class: "(BayerFrameOperation)" tags in slots 0x10/0x20, task 12; msg 0x10E000x, reply 0x20D000x
+0x103A6B40	dsp	BayerFrameOperation::IsReady	L	vt 0x105E013C slot 0x18; class: "(BayerFrameOperation)" tags in slots 0x10/0x20, task 12; msg 0x10E000x, reply 0x20D000x
+0x103A6B44	dsp	BayerFrameOperation::Nop	L	vt 0x105E013C slot 0x20; class: "(BayerFrameOperation)" tags in slots 0x10/0x20, task 12; msg 0x10E000x, reply 0x20D000x
+0x103A6B78	dsp	BayerFrameOperation::OnEvent	L	vt 0x105E013C slot 0x28; class: "(BayerFrameOperation)" tags in slots 0x10/0x20, task 12; msg 0x10E000x, reply 0x20D000x
+0x103A6DEA	dsp	BayerFrameOperation::v38	L	vt 0x105E013C slot 0x38; class: "(BayerFrameOperation)" tags in slots 0x10/0x20, task 12; msg 0x10E000x, reply 0x20D000x
+0x103A6E00	dsp	BayerFrameOperation::m_103A6E00	L	called with this=BayerFrameOperation object in shoot trace (1 calls); capture-only
+0x103A748A	dsp	BayerFrameOperation::m_103A748A	L	called with this=BayerFrameOperation object in shoot trace (1 calls); capture-only
+0x103A7534	dsp	YccService::YccService	C	ctor stores vt 0x105E021C; class: msg 0x600001/2, drives YccDriver; task 14
+0x103A75D6	dsp	YccService::~YccService	C	vt 0x105E021C slot 0x08 (deleting dtor); class: msg 0x600001/2, drives YccDriver; task 14
+0x103A766E	dsp	YccService::Start	L	vt 0x105E021C slot 0x10; class: msg 0x600001/2, drives YccDriver; task 14
+0x103A76AC	dsp	YccService::IsReady	L	vt 0x105E021C slot 0x18; class: msg 0x600001/2, drives YccDriver; task 14
+0x103A76B0	dsp	YccService::Nop	L	vt 0x105E021C slot 0x20; class: msg 0x600001/2, drives YccDriver; task 14
+0x103A76B2	dsp	YccService::OnEvent	L	vt 0x105E021C slot 0x28, ran in shot; class: msg 0x600001/2, drives YccDriver; task 14
+0x103A7996	dsp	YccService::v38	L	vt 0x105E021C slot 0x38; class: msg 0x600001/2, drives YccDriver; task 14
+0x103A79AC	dsp	YccService::m_103A79AC	L	called with this=YccService object in shoot trace (1 calls); capture-only
+0x103A7AA0	dsp	YccService::m_103A7AA0	L	called with this=YccService object in shoot trace (1 calls); capture-only
+0x103A7B2C	dsp	DpcService::DpcService	L	ctor stores vt 0x105E02BC; class: handler uses "[DefectPixelCorrect S/W Level]"; msg 0x118000x; task 15
+0x103A7B88	dsp	DpcService::~DpcService	L	vt 0x105E02BC slot 0x08 (deleting dtor); class: handler uses "[DefectPixelCorrect S/W Level]"; msg 0x118000x; task 15
+0x103A7BE2	dsp	DpcService::Start	L	vt 0x105E02BC slot 0x10; class: handler uses "[DefectPixelCorrect S/W Level]"; msg 0x118000x; task 15
+0x103A7BFA	dsp	DpcService::IsReady	L	vt 0x105E02BC slot 0x18; class: handler uses "[DefectPixelCorrect S/W Level]"; msg 0x118000x; task 15
+0x103A7C18	dsp	DpcService::Nop	L	vt 0x105E02BC slot 0x20; class: handler uses "[DefectPixelCorrect S/W Level]"; msg 0x118000x; task 15
+0x103A7D9E	dsp	DpcEngine::DpcEngine	L	ctor stores vt 0x105E032C; class: "(DpcService)" alloc tags; helper object of DpcService
+0x103A7EC8	dsp	DpcEngine::~DpcEngine	L	vt 0x105E032C slot 0x08 (deleting dtor); class: "(DpcService)" alloc tags; helper object of DpcService
+0x103A7EFC	dsp	DpcEngine::Start	L	vt 0x105E032C slot 0x10; class: "(DpcService)" alloc tags; helper object of DpcService
+0x103A7F00	dsp	DpcEngine::IsReady	L	vt 0x105E032C slot 0x18; class: "(DpcService)" alloc tags; helper object of DpcService
+0x103A801C	dsp	DpcEngine::Nop	L	vt 0x105E032C slot 0x20; class: "(DpcService)" alloc tags; helper object of DpcService
+0x103A804C	dsp	DpcEngine::m_103A804C	L	called with this=DpcEngine object in shoot trace (1 calls); capture-only
+0x103A811A	dsp	DpcEngine::m_103A811A	L	called with this=DpcEngine object in shoot trace (1 calls); capture-only
+0x103A87D4	dsp	DpcEngine::m_103A87D4	L	called with this=DpcEngine object in shoot trace (2 calls); capture-only
+0x103A87F8	dsp	DpcEngine::m_103A87F8	L	called with this=DpcEngine object in shoot trace (2 calls); capture-only
+0x103A8872	dsp	DpcEngine::m_103A8872	L	called with this=DpcEngine object in shoot trace (1 calls); capture-only
+0x103AB77C	dsp	FRes::FRes	L	ctor stores vt 0x105E075C; class: "(FRes)" tags in slots 0x10/0x20; msg 0x70800x, reply 0x20F000x; task 17; uses ResizerDriver
+0x103AB946	dsp	FRes::~FRes	L	vt 0x105E075C slot 0x08 (deleting dtor); class: "(FRes)" tags in slots 0x10/0x20; msg 0x70800x, reply 0x20F000x; task 17; uses ResizerDriver
+0x103AB9D0	dsp	FRes::Start	L	vt 0x105E075C slot 0x10; class: "(FRes)" tags in slots 0x10/0x20; msg 0x70800x, reply 0x20F000x; task 17; uses ResizerDriver
+0x103ABA30	dsp	FRes::IsReady	L	vt 0x105E075C slot 0x18; class: "(FRes)" tags in slots 0x10/0x20; msg 0x70800x, reply 0x20F000x; task 17; uses ResizerDriver
+0x103ABA34	dsp	FRes::Nop	L	vt 0x105E075C slot 0x20; class: "(FRes)" tags in slots 0x10/0x20; msg 0x70800x, reply 0x20F000x; task 17; uses ResizerDriver
+0x103ABA9C	dsp	FRes::OnEvent	L	vt 0x105E075C slot 0x28, ran in shot; class: "(FRes)" tags in slots 0x10/0x20; msg 0x70800x, reply 0x20F000x; task 17; uses ResizerDriver
+0x103ABD1A	dsp	FRes::v38	L	vt 0x105E075C slot 0x38; class: "(FRes)" tags in slots 0x10/0x20; msg 0x70800x, reply 0x20F000x; task 17; uses ResizerDriver
+0x103ABD30	dsp	FRes::m_103ABD30	L	called with this=FRes object in shoot trace (1 calls); capture-only
+0x103AC382	dsp	FRes::m_103AC382	L	called with this=FRes object in shoot trace (2 calls); capture-only
+0x103ACD9C	dsp	FRes::m_103ACD9C	L	called with this=FRes object in shoot trace (2 calls); capture-only
+0x103AD828	dsp	FRes::m_103AD828	L	called with this=FRes object in shoot trace (1 calls); capture-only
+0x103AEF38	dsp	JpegCodecService1::JpegCodecService1	L	ctor stores vt 0x105E08E4; class: msg 0xC00001/2, reply 0x300000x; task 19; drives JpegDriver1 (0x40150000)
+0x103AEFD4	dsp	JpegCodecService1::~JpegCodecService1	L	vt 0x105E08E4 slot 0x08 (deleting dtor); class: msg 0xC00001/2, reply 0x300000x; task 19; drives JpegDriver1 (0x40150000)
+0x103AF06C	dsp	JpegCodecService1::Start	L	vt 0x105E08E4 slot 0x10; class: msg 0xC00001/2, reply 0x300000x; task 19; drives JpegDriver1 (0x40150000)
+0x103AF0AA	dsp	JpegCodecService1::IsReady	L	vt 0x105E08E4 slot 0x18; class: msg 0xC00001/2, reply 0x300000x; task 19; drives JpegDriver1 (0x40150000)
+0x103AF0AE	dsp	JpegCodecService1::Nop	L	vt 0x105E08E4 slot 0x20; class: msg 0xC00001/2, reply 0x300000x; task 19; drives JpegDriver1 (0x40150000)
+0x103AF0B0	dsp	JpegCodecService1::OnEvent	L	vt 0x105E08E4 slot 0x28, ran in shot; class: msg 0xC00001/2, reply 0x300000x; task 19; drives JpegDriver1 (0x40150000)
+0x103AF2DE	dsp	JpegCodecService1::v38	L	vt 0x105E08E4 slot 0x38; class: msg 0xC00001/2, reply 0x300000x; task 19; drives JpegDriver1 (0x40150000)
+0x103AF6E6	dsp	JpegCodecService1::m_103AF6E6	L	called with this=JpegCodecService1 object in shoot trace (3 calls); capture-only
+0x103AF802	dsp	JpegCodecService1::m_103AF802	L	called with this=JpegCodecService1 object in shoot trace (3 calls)
+0x103AF9D8	dsp	JpegCodecService1::m_103AF9D8	L	called with this=JpegCodecService1 object in shoot trace (3 calls); capture-only
+0x103AFBCC	dsp	JpegCodecService1::m_103AFBCC	L	called with this=JpegCodecService1 object in shoot trace (1 calls)
+0x103AFC3A	dsp	JpegCodecService1::m_103AFC3A	L	called with this=JpegCodecService1 object in shoot trace (1 calls); capture-only
+0x103B2D00	dsp	ShootingInfo::ShootingInfo	C	non-virtual data class, not the factory+0x3C pipe service; "(ShootingInfo)" alloc tag; constructed by CaptureRequest ctor at req+0x284 (r4=0x805D99D8)
+0x103B30EA	dsp	ShootingInfo::~ShootingInfo	C	"(ShootingInfo)" free; called by CaptureRequest dtor
+0x103B32B6	dsp	ShootingInfo::Snapshot	L	from CaptureRequest::SetupForShot with this=req+0x284; reads camera settings (0x1037F80E, 0x10379FFA, 0x103CE9A0)
+0x103B36C2	dsp	StoreImage::GetState	G	queried by BackEndService::OnStoreReply / InitStore
+0x103B3730	dsp	StoreImage::StoreImage	C	ctor vt 0x105E0C38 (+4 0C70, +0x18 0C88)
+0x103B3890	dsp	StoreImage::~StoreImage	C	vt slot 0x08
+0x103B3982	dsp	StoreImage::Start	C	vt slot 0x10 (Task::Spawn); "(StoreImage)" alloc tag
+0x103B3AAA	dsp	StoreImage::IsReady	L	vt slot 0x18
+0x103B3AC8	dsp	StoreImage::Nop	C	vt slot 0x20 (map-play slot name; here frees "(StoreImage)" buffers); "(StoreImage)" free
+0x103B3B44	dsp	StoreImage::OnEvent	L	vt slot 0x28 = iface +4 slot 0x10
+0x103B4342	dsp	StoreImage::GetFreeSpace	G	queried by BackEndService::OnStoreReply / InitStore
+0x103B435A	dsp	StoreImage::m_103B435A	L	called with this=StoreImage object in shoot trace (5 calls)
+0x103B48B2	dsp	StoreImage::m_103B48B2	L	called with this=StoreImage object in shoot trace (1 calls); capture-only
+0x103B4A24	dsp	StoreImage::m_103B4A24	L	called with this=StoreImage object in shoot trace (1 calls); capture-only
+0x103B4B18	dsp	StoreImage::m_103B4B18	L	called with this=StoreImage object in shoot trace (1 calls); capture-only
+0x103B4BA6	dsp	StoreImage::m_103B4BA6	L	called with this=StoreImage object in shoot trace (1 calls); capture-only
+0x103B4C98	dsp	StoreImage::m_103B4C98	L	called with this=StoreImage object in shoot trace (7 calls)
+0x103B4CEC	dsp	StoreImage::m_103B4CEC	L	called with this=StoreImage object in shoot trace (1 calls); capture-only
+0x103B4F62	dsp	StoreImage::m_103B4F62	L	called with this=StoreImage object in shoot trace (1 calls); capture-only
+0x103B5058	dsp	StoreImage::Reply	L	reply helper used by every case
+0x103B5148	dsp	StoreImage::OnStore	L	0x800001 case (write image file); 40k descendants incl. EXIF/FAT
+0x103B58FA	dsp	StoreImage::OnMsg2	G	0x800002 case
+0x103B5972	dsp	StoreImage::OnInit	L	0x800004 case (boot, card)
+0x103B5A70	dsp	StoreImage::OnMsg5	G	0x800005 case
+0x103B5B0C	dsp	StoreImage::OnMsg6	G	0x800006 case
+0x103B5D86	dsp	StoreImage::OnMsg7	G	0x800007 case (replies 0x800009)
+0x103B5E12	dsp	StoreImage::OnMsg8	G	0x800008 case
+0x103B6954	dsp	Suppre::Suppre	L	ctor stores vt 0x105E0E00; class: "(Suppre)" tags in slots 0x10/0x20; msg 0x10E8001, reply 0x304000x; task 23
+0x103B69E4	dsp	Suppre::~Suppre	L	vt 0x105E0E00 slot 0x08 (deleting dtor); class: "(Suppre)" tags in slots 0x10/0x20; msg 0x10E8001, reply 0x304000x; task 23
+0x103B6A6E	dsp	Suppre::Start	L	vt 0x105E0E00 slot 0x10; class: "(Suppre)" tags in slots 0x10/0x20; msg 0x10E8001, reply 0x304000x; task 23
+0x103B6AF6	dsp	Suppre::IsReady	L	vt 0x105E0E00 slot 0x18; class: "(Suppre)" tags in slots 0x10/0x20; msg 0x10E8001, reply 0x304000x; task 23
+0x103B6AFA	dsp	Suppre::Nop	L	vt 0x105E0E00 slot 0x20; class: "(Suppre)" tags in slots 0x10/0x20; msg 0x10E8001, reply 0x304000x; task 23
+0x103B6B56	dsp	Suppre::OnEvent	L	vt 0x105E0E00 slot 0x28; class: "(Suppre)" tags in slots 0x10/0x20; msg 0x10E8001, reply 0x304000x; task 23
+0x103B6C8E	dsp	Suppre::v38	L	vt 0x105E0E00 slot 0x38; class: "(Suppre)" tags in slots 0x10/0x20; msg 0x10E8001, reply 0x304000x; task 23
+0x103B6CCA	dsp	Suppre::m_103B6CCA	L	called with this=Suppre object in shoot trace (1 calls); capture-only
+0x103B9A5C	dsp	PreStageService::PreStageService	L	ctor stores vt 0x105E1000; class: msg 0x608001, reply 0x306000x; task 26 (name after map-os)
+0x103B9AEC	dsp	PreStageService::~PreStageService	L	vt 0x105E1000 slot 0x08 (deleting dtor); class: msg 0x608001, reply 0x306000x; task 26 (name after map-os)
+0x103B9B76	dsp	PreStageService::Start	L	vt 0x105E1000 slot 0x10; class: msg 0x608001, reply 0x306000x; task 26 (name after map-os)
+0x103B9BB4	dsp	PreStageService::IsReady	L	vt 0x105E1000 slot 0x18; class: msg 0x608001, reply 0x306000x; task 26 (name after map-os)
+0x103B9BB8	dsp	PreStageService::Nop	L	vt 0x105E1000 slot 0x20; class: msg 0x608001, reply 0x306000x; task 26 (name after map-os)
+0x103B9BBA	dsp	PreStageService::OnEvent	L	vt 0x105E1000 slot 0x28; class: msg 0x608001, reply 0x306000x; task 26 (name after map-os)
+0x103B9EBC	dsp	PreStageService::v38	L	vt 0x105E1000 slot 0x38; class: msg 0x608001, reply 0x306000x; task 26 (name after map-os)
+0x103B9ED2	dsp	PreStageService::m_103B9ED2	L	called with this=PreStageService object in shoot trace (1 calls); capture-only
+0x103B9F80	dsp	PipeSvc307::PipeSvc307	L	ctor stores vt 0x105E10B0; class: msg 0x10E000x, reply 0x307000x; task 27; no-op in a stock JPEG shot
+0x103BA008	dsp	PipeSvc307::~PipeSvc307	L	vt 0x105E10B0 slot 0x08 (deleting dtor); class: msg 0x10E000x, reply 0x307000x; task 27; no-op in a stock JPEG shot
+0x103BA092	dsp	PipeSvc307::Start	L	vt 0x105E10B0 slot 0x10; class: msg 0x10E000x, reply 0x307000x; task 27; no-op in a stock JPEG shot
+0x103BA0D0	dsp	PipeSvc307::IsReady	L	vt 0x105E10B0 slot 0x18; class: msg 0x10E000x, reply 0x307000x; task 27; no-op in a stock JPEG shot
+0x103BA0D4	dsp	PipeSvc307::Nop	L	vt 0x105E10B0 slot 0x20; class: msg 0x10E000x, reply 0x307000x; task 27; no-op in a stock JPEG shot
+0x103BA0D6	dsp	PipeSvc307::OnEvent	L	vt 0x105E10B0 slot 0x28; class: msg 0x10E000x, reply 0x307000x; task 27; no-op in a stock JPEG shot
+0x103BA33C	dsp	PipeSvc307::v38	L	vt 0x105E10B0 slot 0x38; class: msg 0x10E000x, reply 0x307000x; task 27; no-op in a stock JPEG shot
+0x103BA352	dsp	PipeSvc307::m_103BA352	L	called with this=PipeSvc307 object in shoot trace (1 calls); capture-only
+0x103BA658	dsp	PipeSvc307::m_103BA658	L	called with this=PipeSvc307 object in shoot trace (1 calls); capture-only
+0x103D2C48	dsp	BackEndContractor::Start	C	vt slot 0x10 (Task::Spawn); "(BackEndContractor)" alloc tag
+0x103D2CFE	dsp	BackEndContractor::IsReady	L	vt 0x105E7E34 slot 0x18; class: "(BackEndContractor)" tags in slots 0x10/0x20, task 34
+0x103D2D02	dsp	BackEndContractor::Nop	C	vt slot 0x20 (map-play slot name; here frees buffers); "(BackEndContractor)" free
+0x103D2D98	dsp	BackEndContractor::OnReply	C	iface +4 slot 0x10; decodes every BackEnd reply id (0x20C/0x20D/0x20F, 0x300..0x307, 0x600002, 0x800001..3, 0x110000x, 0x1160001, 0xF0000x)
+0x103D3266	dsp	BackEndContractor::PostImgProc	C	posts 0x10E8005 to ImgProcService (349.17M, after the store)
+0x103D375C	dsp	BackEndContractor::m_103D375C	L	called with this=BackEndContractor object in shoot trace (2 calls); capture-only
+0x103D379C	dsp	BackEndContractor::m_103D379C	L	called with this=BackEndContractor object in shoot trace (1 calls); capture-only
+0x103D390E	dsp	BackEndContractor::CopyShootingMsg	L	"(BackEndContractor)" tag; callers in playback 0x10474C38.. (tune note: copies the settings store from the shooting message)
+0x103D507A	dsp	BackEndContractor::Run	L	2.3 KB loop referenced from 0x101E4D3C; runs PrepPreStage/PrepYccJob and posts 0x608001/0x600001 itself (jpeg agent harness path); not entered in a normal shot
+0x103D6B4A	dsp	BackEndContractor::PostResize	C	posts 0x708005 to ResizerService (349.33M, review image)
+0x103D6DA6	dsp	BackEndContractor::BackEndContractor	C	ctor: vt 0x105E7E34 (+4 7E6C, +0x18 7E84); object 0xC0056F08, task 34
+0x103D70EC	dsp	BackEndContractor::~BackEndContractor	C	vt slot 0x08
+0x103D72B4	dsp	CaptureRequest::CaptureRequest	C	ctor (request ~0x4168 B; vptr 0x105E825C at +0x4164); ShootingInfo ctor at +0x284; trace 330.694M
+0x103D9308	dsp	CaptureRequest::~CaptureRequest	C	vt 0x105E825C slot 0x08
+0x103D9972	dsp	CaptureRequest::SetWorkBuffer	L	vt slot 0x50; from BackEndBrowser::AllocRequest with 0xCF21A800
+0x103DA122	dsp	CaptureRequest::SetupForShot	L	vt slot 0xA0; from CaptureFrame: ShootingInfo::Snapshot, NR/DPC decisions, output size, capture blocks
+0x103DA586	dsp	CaptureRequest::SetupForShot2	G	vt slot 0xA8; from CaptureFrame
+0x103DA9C6	dsp	CaptureRequest::FinishCapture	L	from SubmitToBackEnd; Req_DarkStatsAndRatio 0x103DAF66
+0x103DBBDC	dsp	CaptureRequest::PrepStage03	L	job set-up for stage 0x03 (0x10E0001)
+0x103DC2E4	dsp	CaptureRequest::PrepDpc	C	job set-up for stage 0x04 (0x1180001); trace
+0x103DC34A	dsp	CaptureRequest::DoneBayerFrameOp	L	called by BackEndService::OnReply (2-byte stub)
+0x103DC34C	dsp	CaptureRequest::PrepBayerFrameOp	C	job set-up for stage 0x05
+0x103DCB5E	dsp	CaptureRequest::DoneStage05	G	called by BackEndService::OnReply
+0x103DCEE2	dsp	CaptureRequest::PrepPreStage	C	stage 0x06: fills WB/tuning struct from the settings store (tune agent: 0x103DFBBC, 0x103DFE10, 0x103DFEA4, 0x103E0342)
+0x103DCF38	dsp	CaptureRequest::DonePreStage	G	called by BackEndService::OnReply
+0x103DCF80	dsp	CaptureRequest::PrepYccJob	C	stage 0x07: geometry/addresses into the YCC job (req+0xEE8)
+0x103DD3E4	dsp	CaptureRequest::DoneYcc	G	called by BackEndService::OnReply
+0x103DD41E	dsp	CaptureRequest::PrepStage08	L	stage 0x08
+0x103DD54E	dsp	CaptureRequest::PrepSvc307	C	stage 0x09
+0x103DD6A4	dsp	CaptureRequest::DoneSvc307	G	called by BackEndService::OnReply
+0x103DD6A6	dsp	CaptureRequest::PrepSuppre	C	stage 0x0A
+0x103DD884	dsp	CaptureRequest::DoneSuppre	G	called by BackEndService::OnReply
+0x103DD886	dsp	CaptureRequest::PrepFRes	C	stage 0x0B
+0x103DDA9A	dsp	CaptureRequest::DoneFRes	G	called by BackEndService::OnReply
+0x103DDC8C	dsp	CaptureRequest::DoneSvc20C	G	called by BackEndService::OnReply
+0x103DDCB0	dsp	CaptureRequest::PrepJpegEncode	C	stage 0x0D
+0x103DDD20	dsp	CaptureRequest::DoneJpegEncode	G	called by BackEndService::OnReply
+0x103DDE3E	dsp	CaptureRequest::PrepStore	C	before 0x800001; 0x103E050C/0x103E067E/0x103E094E x2 (file pieces)
+0x103DE112	dsp	CaptureRequest::DoneStore	G	called by BackEndService::OnReply; 0x103E0AA4/0x103E0B02/0x103E0B24
+0x103DE13A	dsp	CaptureRequest::PrepStage19	L	stage 0x19
+0x103DE194	dsp	CaptureRequest::PrepStage1A	L	stage 0x1A
+0x103DE1B0	dsp	CaptureRequest::PrepDigitalFilter	L	stage 0x1D
+0x103DE558	dsp	CaptureRequest::PrepDigitalFilterHdr	L	stage 0x1E
+0x103DE5E0	dsp	CaptureRequest::PrepStoreMsg2	L	stage 0x1C
+0x103E1326	dsp	BackEndBrowser::Enqueue	L	this=0x80607DFC; from BackEndService::Submit
+0x103E135E	dsp	BackEndBrowser::NextReady	L	this=0x80607DFC; from BackEndService task main 13x; queue 0x8060BFF0
+0x103E14A8	dsp	BackEndBrowser::Mark	G	this=0x80607DFC; stage 0x11/0x12
+0x103E14D2	dsp	BackEndBrowser::Release	G	this=0x80607DFC; from stage-default path
+0x103E153E	dsp	BackEndBrowser::Find	G	this=0x80607DFC; queue walk 0x103E1C92/0x103E1DEE
+0x103E15AE	dsp	BackEndBrowser::Count	G	this=0x80607DFC
+0x103E163A	dsp	BackEndBrowser::Remove	G	this=0x80607DFC
+0x103E180E	dsp	BackEndBrowser::NextStage	L	this=0x80607DFC; from BackEndService task main 13x
+0x103E1922	dsp	BackEndBrowser::GetCount	G	this=0x80607DFC; from 0x103D281E
+0x103E1944	dsp	BackEndBrowser::Register	L	this=0x80607DFC; from BackEnd_GetRequest; queue 0x8060BFF0 0x103E1D2C
+0x103E198C	dsp	BackEndBrowser::AllocRequest	C	this=0x80607DFC; constructs CaptureRequest (0x103D72B4) and its geometry (330.69M)
+0x103E1A2C	dsp	BackEndBrowser::AllocBuffers	L	"(BackEndBrowser)" alloc tag; called from 0x103E1872
+0x103E1B3A	dsp	BackEndBrowser::FreeBuffers	L	"(BackEndBrowser)" free; called from 0x103E12E0
+0x103E1C18	dsp	BackEndBrowser::InitRequestSlot	G	this=0x80607DFC; from AllocRequest
+0x103E1C92	dsp	RequestQueue::Next	G	this=0x8060BFF0 (queue inside BackEndBrowser), 41 calls
+0x103E1D2C	dsp	RequestQueue::Add	G	this=0x8060BFF0
+0x103E1DEE	dsp	RequestQueue::Get	G	this=0x8060BFF0, 41 calls
+0x103E1E18	dsp	RequestQueue::Check	G	this=0x8060BFF0, 39 calls
+0x103E217A	dsp	BackEndService::BackEndService	C	ctor: vt 0x105E8844 (+4 889C, +8 88B4, +0xC 88D4, +0x24 88FC, +0x30 8914); object 0x80607ADC, task 33
+0x103E23E8	dsp	BackEndService::~BackEndService	C	vt slot 0x08
+0x103E2536	dsp	BackEndService::Start	L	vt slot 0x10 (Task::Spawn)
+0x103E2638	dsp	BackEndService::IsReady	L	vt 0x105E8844 slot 0x18; class: "(BackEndService)" tag, task 33
+0x103E2656	dsp	BackEndService::Nop	L	vt 0x105E8844 slot 0x20; class: "(BackEndService)" tag, task 33
+0x103E2658	dsp	BackEndService::OnEvent	L	vt 0x105E8844 slot 0x28; class: "(BackEndService)" tag, task 33
+0x103E265C	dsp	BackEndService::OnReply	C	iface +4 slot 0x10; receives stage replies (0x20D0001, 0x3060001, 0x600002, ...) and calls the CaptureRequest done-handlers; trace 345.14M+
+0x103E2CE0	dsp	BackEndService::v38	L	vt 0x105E8844 slot 0x38; class: "(BackEndService)" tag, task 33
+0x103E2CE4	dsp	BackEndService::PostSelf	L	vt slot 0x40; 0x150001 via 0x103E34F4
+0x103E34E6	dsp	BackEndService::OnTick	G	iface +0x30 slot 0x10; 145 calls, RTOS service 0x100FB104
+0x103E34F4	dsp	BackEndService::Signal	L	event-flag set (0x101AE6BC); 8 callers incl. CaptureFrame
+0x103E350C	dsp	BackEndService::Submit	C	queue request (BackEndBrowser::Enqueue 0x103E1326) + Signal; from CaptureProcess::SubmitToBackEnd (345.00M)
+0x103E3528	dsp	BackEndService::QueryBrowser	L	-> 0x103E153E
+0x103E3638	dsp	BackEndService::m_103E3638	L	called with this=BackEndService object in shoot trace (1 calls)
+0x103E3650	dsp	BackEndService::m_103E3650	L	called with this=BackEndService object in shoot trace (4 calls); capture-only
+0x103E3A6A	dsp	BackEndService::InitStore	L	post 0x800004 to StoreImage (boot 301.10M), called by CaptureProcess::InitStore
+0x103E3BAE	dsp	BackEndService::Stage03_BayerOp	L	stage 0x03: CaptureRequest 0x103DBBDC, post 0x10E0001
+0x103E3BF6	dsp	BackEndService::Stage04_Dpc	C	stage 0x04: CaptureRequest 0x103DC2E4, post 0x1180001 -> DpcService (345.23M)
+0x103E3C3E	dsp	BackEndService::Stage05_BayerFrameOp	C	stage 0x05: 0x103DC34C, post 0x10E0001 -> BayerFrameOperation (345.14M)
+0x103E3C86	dsp	BackEndService::Stage06_PreStage	C	stage 0x06: 0x103DCEE2 (settings -> tuning), post 0x608001 to *(this+0x78) = PreStageService (345.54M)
+0x103E3CF4	dsp	BackEndService::Stage07_Ycc	C	stage 0x07: 0x103DCF80 (YCC job), post 0x600001 -> YccService (346.68M)
+0x103E3D6C	dsp	BackEndService::Stage08	L	stage 0x08: 0x103DD41E, post
+0x103E3DB0	dsp	BackEndService::Stage09_Svc307	C	stage 0x09: 0x103DD54E, post 0x10E0001 -> service vt 0x105E10B0 (347.18M)
+0x103E3DF8	dsp	BackEndService::Stage0A_Suppre	C	stage 0x0A: 0x103DD6A6, post 0x10E8001 -> Suppre (347.25M)
+0x103E3E40	dsp	BackEndService::Stage0B_FRes	C	stage 0x0B: 0x103DD886, post 0x708001 -> FRes (347.35M)
+0x103E3E88	dsp	BackEndService::Stage0C_Svc20C	C	stage 0x0C: 0x103DDB04, post 0x708001 -> service vt 0x105DFFD4 (348.32M)
+0x103E3ED0	dsp	BackEndService::Stage0D_JpegEncode	C	stage 0x0D: 0x103DDCB0, post 0xC00002 -> JpegCodecService1 (348.50M)
+0x103E3F4C	dsp	BackEndService::Stage_Store	C	second switch table 0x105E8AF4 entry 0: CaptureRequest::PrepStore 0x103DDE3E, post 0x800001 -> StoreImage (348.95M)
+0x103E3FAC	dsp	BackEndService::Stage11	L	stage 0x11: 0x103E14A8 with 0xF0000B
+0x103E3FE0	dsp	BackEndService::Stage12	L	stage 0x12: 0xF0000B, broadcast 0xF00001
+0x103E4046	dsp	BackEndService::Stage13	L	stage 0x13: Submit
+0x103E4072	dsp	BackEndService::Stage14	L	stage 0x14: Submit x2
+0x103E40A0	dsp	BackEndService::Stage15	L	stage 0x15: Submit
+0x103E40F8	dsp	BackEndService::Stage16_Finish	C	stage 0x16: 0x103E50C2/0x103E50C6, event 0xF00005, Submit (348.38M)
+0x103E415E	dsp	BackEndService::Stage18	L	stage 0x18: 0x103DE876, 0x103D982A
+0x103E41A6	dsp	BackEndService::Stage19	L	stage 0x19: 0x103DE13A, post
+0x103E41EA	dsp	BackEndService::Stage1A	L	stage 0x1A: 0x103DE194, post
+0x103E4232	dsp	BackEndService::Stage1B_StoreMsg5	L	stage 0x1B: post 0x800005 to StoreImage
+0x103E4266	dsp	BackEndService::Stage1C_StoreMsg2	L	stage 0x1C: 0x103DE5E0, post 0x800002 to StoreImage
+0x103E42C0	dsp	BackEndService::Stage1D_DigitalFilter	L	stage 0x1D: 0x103DE1B0, post 0x1100001 to DigitalFilterService (map-filter)
+0x103E431A	dsp	BackEndService::Stage1E_DigitalFilterHdr	L	stage 0x1E: 0x103DE558, post 0x1100003 (CombineHighDynamicRangeImage, map-filter)
+0x103E4388	dsp	BackEndService::m_103E4388	L	called with this=BackEndService object in shoot trace (1 calls); capture-only
+0x103E4954	dsp	BackEndService::Broadcast	L	vcalls listeners with 0xF0000x (0xF00001/0xF00002 from task main)
+0x103E49A6	dsp	BackEndService::AdvanceStage	L	from task main 12x; ReleaseStage 0x103E4406, 0x103E5046
+0x103E4A7C	dsp	BackEndService::m_103E4A7C	L	called with this=BackEndService object in shoot trace (6 calls); capture-only
+0x103E4A8C	dsp	BackEndService::m_103E4A8C	L	called with this=BackEndService object in shoot trace (1 calls); capture-only
+0x103E4AFC	dsp	BackEndService::RefreshStoreState	G	BackEndBrowser 0x103E153E/0x103E15AE, CaptureRequest 0x103DE84E
+0x103E4C24	dsp	BackEndService::OnStoreReply	L	StoreImage queries 0x103B4342/0x103B36C2, events 0xF00007..0xF0000A
+0x103E4DD6	dsp	BackEndService::m_103E4DD6	L	called with this=BackEndService object in shoot trace (7 calls); capture-only
+0x103E81C8	dsp	YccDriver::YccDriver	L	ctor stores vt 0x105E8F4C; class: 0x40100000/0x40128000; driver 0x103E83B2
+0x103E822C	dsp	YccDriver::~YccDriver	L	vt 0x105E8F4C slot 0x08 (deleting dtor); class: 0x40100000/0x40128000; driver 0x103E83B2
+0x103E8286	dsp	YccDriver::v10	L	vt 0x105E8F4C slot 0x10; class: 0x40100000/0x40128000; driver 0x103E83B2
+0x103E82F0	dsp	YccDriver::v18	L	vt 0x105E8F4C slot 0x18; class: 0x40100000/0x40128000; driver 0x103E83B2
+0x103E82F4	dsp	YccDriver::v20	L	vt 0x105E8F4C slot 0x20; class: 0x40100000/0x40128000; driver 0x103E83B2
+0x103E8318	dsp	YccDriver::v28	L	vt 0x105E8F4C slot 0x28, ran in shot; class: 0x40100000/0x40128000; driver 0x103E83B2
+0x103E83B2	dsp	YccDriver::m_103E83B2	L	called with this=YccDriver object in shoot trace (1 calls); capture-only
+0x103E8AF2	dsp	YccDriver::m_103E8AF2	L	called with this=YccDriver object in shoot trace (1 calls); capture-only
+0x103E8B4A	dsp	YccDriver::m_103E8B4A	L	called with this=YccDriver object in shoot trace (1 calls); capture-only
+0x103E8C4E	dsp	YccDriver::m_103E8C4E	L	called with this=YccDriver object in shoot trace (1 calls); capture-only
+0x103EB16A	dsp	ImageIntAggregator::ImageIntAggregator	L	ctor stores vt 0x105E955C; class: vt of 0x103EB430 (map-os name)
+0x103EB1E2	dsp	ImageIntAggregator::~ImageIntAggregator	L	vt 0x105E955C slot 0x08 (deleting dtor); class: vt of 0x103EB430 (map-os name)
+0x103EB24E	dsp	ImageIntAggregator::v10	L	vt 0x105E955C slot 0x10; class: vt of 0x103EB430 (map-os name)
+0x103EB338	dsp	ImageIntAggregator::v18	L	vt 0x105E955C slot 0x18; class: vt of 0x103EB430 (map-os name)
+0x103EB42E	dsp	ImageIntAggregator::v20	L	vt 0x105E955C slot 0x20; class: vt of 0x103EB430 (map-os name)
+0x103EC672	dsp	ImageIntAggregator::m_103EC672	L	called with this=ImageIntAggregator object in shoot trace (6 calls); capture-only
+0x103EC6C8	dsp	ImageIntAggregator::m_103EC6C8	L	called with this=ImageIntAggregator object in shoot trace (4 calls)
+0x103EC71E	dsp	ImageIntAggregator::m_103EC71E	L	called with this=ImageIntAggregator object in shoot trace (36 calls)
+0x103EC8CE	dsp	ImageIntAggregator::m_103EC8CE	L	called with this=ImageIntAggregator object in shoot trace (1 calls); capture-only
+0x103EC9D4	dsp	ImageIntAggregator::m_103EC9D4	L	called with this=ImageIntAggregator object in shoot trace (1 calls); capture-only
+0x103ECA80	dsp	ImageIntAggregator::m_103ECA80	L	called with this=ImageIntAggregator object in shoot trace (1 calls); capture-only
+0x103ECF68	dsp	ImageIntAggregator::m_103ECF68	L	called with this=ImageIntAggregator object in shoot trace (37 calls)
+0x103ED096	dsp	ImageIntAggregator::m_103ED096	L	called with this=ImageIntAggregator object in shoot trace (12 calls); capture-only
+0x103ED1C2	dsp	ImageIntAggregator::m_103ED1C2	L	called with this=ImageIntAggregator object in shoot trace (170 calls)
+0x103ED296	dsp	ImageIntAggregator::m_103ED296	L	called with this=ImageIntAggregator object in shoot trace (230 calls)
+0x103ED47A	dsp	ImageIntAggregator::m_103ED47A	L	called with this=ImageIntAggregator object in shoot trace (269 calls)
+0x103ED49A	dsp	JpegDriver0::JpegDriver0	L	ctor stores vt 0x105E9AA8; class: 0x40030000 (unit 0)
+0x103ED532	dsp	JpegDriver0::~JpegDriver0	L	vt 0x105E9AA8 slot 0x08 (deleting dtor); class: 0x40030000 (unit 0)
+0x103ED5A4	dsp	JpegDriver0::v10	L	vt 0x105E9AA8 slot 0x10; class: 0x40030000 (unit 0)
+0x103ED646	dsp	JpegDriver0::v18	L	vt 0x105E9AA8 slot 0x18; class: 0x40030000 (unit 0)
+0x103ED674	dsp	JpegDriver0::v20	L	vt 0x105E9AA8 slot 0x20; class: 0x40030000 (unit 0)
+0x103ED698	dsp	JpegDriver0::v28	L	vt 0x105E9AA8 slot 0x28; class: 0x40030000 (unit 0)
+0x103ED6CC	dsp	JpegDriver0::v30	L	vt 0x105E9AA8 slot 0x30; class: 0x40030000 (unit 0)
+0x103EEE1A	dsp	JpegDriver1::JpegDriver1	L	ctor stores vt 0x105E9BA4; class: 0x40150000 (unit 1); 0x103EF058
+0x103EEE7A	dsp	JpegDriver1::~JpegDriver1	L	vt 0x105E9BA4 slot 0x08 (deleting dtor); class: 0x40150000 (unit 1); 0x103EF058
+0x103EEED4	dsp	JpegDriver1::v10	L	vt 0x105E9BA4 slot 0x10; class: 0x40150000 (unit 1); 0x103EF058
+0x103EEF6A	dsp	JpegDriver1::v18	L	vt 0x105E9BA4 slot 0x18; class: 0x40150000 (unit 1); 0x103EF058
+0x103EEF6E	dsp	JpegDriver1::v20	L	vt 0x105E9BA4 slot 0x20; class: 0x40150000 (unit 1); 0x103EF058
+0x103EEF92	dsp	JpegDriver1::v28	L	vt 0x105E9BA4 slot 0x28, ran in shot; class: 0x40150000 (unit 1); 0x103EF058
+0x103EF058	dsp	JpegDriver1::m_103EF058	L	called with this=JpegDriver1 object in shoot trace (12 calls); capture-only
+0x103EF4BA	dsp	JpegDriver1::m_103EF4BA	L	called with this=JpegDriver1 object in shoot trace (12 calls); capture-only
+0x103EF538	dsp	JpegDriver1::m_103EF538	L	called with this=JpegDriver1 object in shoot trace (5 calls)
+0x103EF5A2	dsp	JpegDriver1::m_103EF5A2	L	called with this=JpegDriver1 object in shoot trace (12 calls); capture-only
+0x103EF9FE	dsp	JpegDriver1::m_103EF9FE	L	called with this=JpegDriver1 object in shoot trace (7 calls); capture-only
+0x103EFA2A	dsp	JpegDriver1::m_103EFA2A	L	called with this=JpegDriver1 object in shoot trace (12 calls); capture-only
+0x103EFD86	dsp	SensorDmaDriver::SensorDmaDriver	L	ctor stores vt 0x105E9C54; class: 0x4000C000 channel registers
+0x103EFE26	dsp	SensorDmaDriver::~SensorDmaDriver	L	vt 0x105E9C54 slot 0x08 (deleting dtor); class: 0x4000C000 channel registers
+0x103EFE72	dsp	SensorDmaDriver::v10	L	vt 0x105E9C54 slot 0x10; class: 0x4000C000 channel registers
+0x103EFF76	dsp	SensorDmaDriver::v18	L	vt 0x105E9C54 slot 0x18; class: 0x4000C000 channel registers
+0x103EFF7A	dsp	SensorDmaDriver::v20	L	vt 0x105E9C54 slot 0x20; class: 0x4000C000 channel registers
+0x103EFF7C	dsp	SensorDmaDriver::v28	L	vt 0x105E9C54 slot 0x28; class: 0x4000C000 channel registers
+0x103EFF80	dsp	SensorDmaDriver::m_103EFF80	L	called with this=SensorDmaDriver object in shoot trace (1 calls); capture-only
+0x103F01CA	dsp	SensorDmaDriver::m_103F01CA	L	called with this=SensorDmaDriver object in shoot trace (6 calls); capture-only
+0x103F0370	dsp	SensorDmaDriver::m_103F0370	L	called with this=SensorDmaDriver object in shoot trace (4 calls); capture-only
+0x103F03C4	dsp	SensorDmaDriver::m_103F03C4	L	called with this=SensorDmaDriver object in shoot trace (4 calls); capture-only
+0x103F04AC	dsp	SensorDmaDriver::m_103F04AC	L	called with this=SensorDmaDriver object in shoot trace (1 calls); capture-only
+0x103F054A	dsp	SensorDmaDriver::m_103F054A	L	called with this=SensorDmaDriver object in shoot trace (2 calls); capture-only
+0x103F055C	dsp	SensorDmaDriver::m_103F055C	L	called with this=SensorDmaDriver object in shoot trace (4 calls); capture-only
+0x103F0616	dsp	SensorDmaDriver::m_103F0616	L	called with this=SensorDmaDriver object in shoot trace (4 calls); capture-only
+0x103F06CA	dsp	SensorDmaDriver::m_103F06CA	L	called with this=SensorDmaDriver object in shoot trace (1 calls); capture-only
+0x103F0858	dsp	SensorDmaDriver::m_103F0858	L	called with this=SensorDmaDriver object in shoot trace (4 calls); capture-only
+0x103F0938	dsp	SensorDmaDriver::m_103F0938	L	called with this=SensorDmaDriver object in shoot trace (1 calls); capture-only
+0x103F111C	dsp	SensorDmaDriver::m_103F111C	L	called with this=SensorDmaDriver object in shoot trace (1 calls); capture-only
+0x103F14F6	dsp	SensorDmaDriver::m_103F14F6	L	called with this=SensorDmaDriver object in shoot trace (1 calls); capture-only
+0x103F169E	dsp	HuffCodecDriver::HuffCodecDriver	L	ctor stores vt 0x105E9CDC; class: 0x40090000
+0x103F16FE	dsp	HuffCodecDriver::~HuffCodecDriver	L	vt 0x105E9CDC slot 0x08 (deleting dtor); class: 0x40090000
+0x103F1758	dsp	HuffCodecDriver::v10	L	vt 0x105E9CDC slot 0x10; class: 0x40090000
+0x103F17B0	dsp	HuffCodecDriver::v18	L	vt 0x105E9CDC slot 0x18; class: 0x40090000
+0x103F17B4	dsp	HuffCodecDriver::v20	L	vt 0x105E9CDC slot 0x20; class: 0x40090000
+0x103F17D8	dsp	HuffCodecDriver::v28	L	vt 0x105E9CDC slot 0x28, ran in shot; class: 0x40090000
+0x103F1802	dsp	HuffCodecDriver::m_103F1802	L	called with this=HuffCodecDriver object in shoot trace (37 calls)
+0x103F1BCA	dsp	HuffCodecDriver::m_103F1BCA	L	called with this=HuffCodecDriver object in shoot trace (37 calls)
+0x103F1C04	dsp	HuffCodecDriver::m_103F1C04	L	called with this=HuffCodecDriver object in shoot trace (37 calls)
+0x103F1C16	dsp	HuffCodecDriver::m_103F1C16	L	called with this=HuffCodecDriver object in shoot trace (37 calls)
+0x103F1C46	dsp	ResizerDriver::ResizerDriver	L	ctor stores vt 0x105E9D44; class: this of Resizer_RunJob 0x103F24B0 (map-play)
+0x103F1CB6	dsp	ResizerDriver::~ResizerDriver	L	vt 0x105E9D44 slot 0x08 (deleting dtor); class: this of Resizer_RunJob 0x103F24B0 (map-play)
+0x103F1D1E	dsp	ResizerDriver::v10	L	vt 0x105E9D44 slot 0x10; class: this of Resizer_RunJob 0x103F24B0 (map-play)
+0x103F1DBA	dsp	ResizerDriver::v18	L	vt 0x105E9D44 slot 0x18; class: this of Resizer_RunJob 0x103F24B0 (map-play)
+0x103F1DBE	dsp	ResizerDriver::v20	L	vt 0x105E9D44 slot 0x20; class: this of Resizer_RunJob 0x103F24B0 (map-play)
+0x103F1DE2	dsp	ResizerDriver::v28	L	vt 0x105E9D44 slot 0x28, ran in shot; class: this of Resizer_RunJob 0x103F24B0 (map-play)
+0x103F2ABE	dsp	ResizerDriver::m_103F2ABE	L	called with this=ResizerDriver object in shoot trace (10 calls)
+0x103F2F9A	dsp	ResizerDriver::m_103F2F9A	L	called with this=ResizerDriver object in shoot trace (10 calls)
+0x103F2FA6	dsp	ResizerDriver::m_103F2FA6	L	called with this=ResizerDriver object in shoot trace (20 calls)
+0x103F37FC	dsp	ImgProcDriver::ImgProcDriver	L	ctor stores vt 0x105E9F80; class: used by ImgProcService/FRes
+0x103F3874	dsp	ImgProcDriver::~ImgProcDriver	L	vt 0x105E9F80 slot 0x08 (deleting dtor); class: used by ImgProcService/FRes
+0x103F38DC	dsp	ImgProcDriver::v10	L	vt 0x105E9F80 slot 0x10; class: used by ImgProcService/FRes
+0x103F3A54	dsp	ImgProcDriver::v18	L	vt 0x105E9F80 slot 0x18; class: used by ImgProcService/FRes
+0x103F3A58	dsp	ImgProcDriver::v20	L	vt 0x105E9F80 slot 0x20; class: used by ImgProcService/FRes
+0x103F3A7C	dsp	ImgProcDriver::v28	L	vt 0x105E9F80 slot 0x28, ran in shot; class: used by ImgProcService/FRes
+0x103F3AC8	dsp	ImgProcDriver::m_103F3AC8	L	called with this=ImgProcDriver object in shoot trace (6 calls)
+0x103F3B6E	dsp	ImgProcDriver::m_103F3B6E	L	called with this=ImgProcDriver object in shoot trace (30 calls)
+0x103F3C60	dsp	ImgProcDriver::m_103F3C60	L	called with this=ImgProcDriver object in shoot trace (36 calls)
+0x103F3CAC	dsp	ImgProcDriver::m_103F3CAC	L	called with this=ImgProcDriver object in shoot trace (36 calls)
+0x103F3E68	dsp	ImgProcDriver::m_103F3E68	L	called with this=ImgProcDriver object in shoot trace (72 calls)
+0x103F4582	dsp	CBS::If198_08	L	vt 0x105EA0E8 (+0x198 iface) slot 0x8; class: task 40; "(CBS BULB)" tag in 0x103FB294 called from its method 0x103F721A
+0x103F463C	dsp	CBS::CBS	C	ctor: vt 0x105EA138 (+4 105EA238, +8 105EA258, +0xC 105EA270, +0x24 105EA298, +0x2C, +0x38); object 0x80600944, task 40 pri 6
+0x103F5F3E	dsp	CBS::~CBS	C	vt 0x105EA138 slot 0x08
+0x103F60F2	dsp	CBS::Start	L	vt slot 0x10; Task::Spawn, registers interrupt listeners (0x101AD81C)
+0x103F64FC	dsp	CBS::IsReady	L	vt 0x105EA138 slot 0x18; class: task 40; "(CBS BULB)" tag in 0x103FB294 called from its method 0x103F721A
+0x103F650C	dsp	CBS::Nop	L	vt 0x105EA138 slot 0x20; class: task 40; "(CBS BULB)" tag in 0x103FB294 called from its method 0x103F721A
+0x103F6702	dsp	CBS::OnEvent0	G	iface +4 slot 0x10 (4-byte stub)
+0x103F6706	dsp	CBS::OnEvent	C	iface +4 slot 0x18; 0x80001 from ReleaseSync::OnEvent -> posts 0xD00002 to CaptureProcess::OnEvent (332.718M)
+0x103F677C	dsp	CBS::OnEvent2	L	iface +8 slot 0x10; event 0x2010001 from 0x1041EFA0 (temperature task)
+0x103F6E2A	dsp	CBS::v48	L	vt 0x105EA138 slot 0x48; class: task 40; "(CBS BULB)" tag in 0x103FB294 called from its method 0x103F721A
+0x103F6E4A	dsp	CBS::v50	L	vt 0x105EA138 slot 0x50; class: task 40; "(CBS BULB)" tag in 0x103FB294 called from its method 0x103F721A
+0x103F7016	dsp	CBS::v60	L	vt 0x105EA138 slot 0x60; class: task 40; "(CBS BULB)" tag in 0x103FB294 called from its method 0x103F721A
+0x103F7032	dsp	CBS::AfterExposure	G	from CaptureProcess::Run at 345.01M; 0x103F054A + DspStatus
+0x103F70AE	dsp	CBS::ArmRelease	C	-> ReleaseSync::SetReady; called by CaptureProcess::ArmRelease
+0x103F70C2	dsp	CBS::PrepareExposure	C	from CaptureFrame: ReleaseSync::WaitAeMessage (1000 ms), ProgramSensor, interrupt aggregator set-up
+0x103F8C8E	dsp	CBS::OnVD	C	vt slot 0x68; source 0x8000000B; frame counter +0xA40, flag +0xA58 bit 1
+0x103F8CBA	dsp	CBS::v70	L	vt 0x105EA138 slot 0x70; class: task 40; "(CBS BULB)" tag in 0x103FB294 called from its method 0x103F721A
+0x103F8CBC	dsp	CBS::OnWriteDmaDone	C	vt slot 0x78; source 0x8000000D..12; when all channels in +0xA2C done -> ReadObStats
+0x103F8D7E	dsp	CBS::v80	L	vt 0x105EA138 slot 0x80; class: task 40; "(CBS BULB)" tag in 0x103FB294 called from its method 0x103F721A
+0x103F8E28	dsp	CBS::v88	L	vt 0x105EA138 slot 0x88; class: task 40; "(CBS BULB)" tag in 0x103FB294 called from its method 0x103F721A
+0x103F8E7A	dsp	CBS::WaitVD	C	flag +0xA58 bit 1, 1000 ms (release note step f)
+0x103F8F64	dsp	CBS::ConfigSensorDmaMain	L	called by SensorDma_ConfigAll 0x103F8EC8; -> 0x103EFF80
+0x103F8FBE	dsp	CBS::ConfigSensorDmaChannels	L	called by SensorDma_ConfigAll; 6x 0x103F01CA
+0x103F918A	dsp	CBS::ConfigSensorDmaGeometry	L	called by SensorDma_ConfigAll; 4x 0x103F03C4
+0x103F9244	dsp	CBS::SetupSensorDma	L	-> SensorDmaDriver 0x103F04AC, 0x103F055C x4
+0x103F949A	dsp	CBS::ConfigChannelWindows	G	from SensorDma_ConfigAll; 0x103F0616 x4
+0x103F9526	dsp	CBS::ConfigChannelStride	G	from SensorDma_ConfigAll; 0x103F06CA
+0x103F960E	dsp	CBS::ConfigAfeChain	G	from SensorDma_ConfigAll; 0x103F0858/0x1041F698/0x1041F872
+0x103F9AE2	dsp	CBS::ProgramSensor	L	from PrepareExposure; SetupSensorDma, 0x103F054A, DspStatus
+0x103F9B6C	dsp	CBS::PrepareFrontEnd	G	from Capture_Expose; 0x105389E8
+0x103F9C04	dsp	CBS::m_103F9C04	L	called with this=CBS object in shoot trace (1 calls); capture-only
+0x103F9C30	dsp	CBS::StartReadout	L	from Capture_Expose 0x103F721A at 337.74M; SensorDma_SetAddress 0x105313CC (raw 0xCACA1E00)
+0x103F9D04	dsp	CBS::SetupReadoutInterrupts	G	from Capture_Expose; ImageIntAggregator 0x103EB4FE/0x103EBB52
+0x103F9DD0	dsp	CBS::m_103F9DD0	L	called with this=CBS object in shoot trace (1 calls); capture-only
+0x103F9DE2	dsp	CBS::ReadObStats	C	reads front-end statistics 0x40003018..3E after the frame, posts 0xD00005 (release note)
+0x103FA9F4	dsp	CBS::SetRawAddress	L	12-byte setter, arg 0xCACA1E00
+0x103FABC0	dsp	CBS::m_103FABC0	L	called with this=CBS object in shoot trace (1 calls)
+0x103FAC94	dsp	CBS::ReleaseLines	L	from CBS::Run at 342.06M; GPIO pin set/clear 0x1051C1BA/0x1051C1FE
+0x103FB104	dsp	CBS::m_103FB104	L	called with this=CBS object in shoot trace (1 calls); capture-only
+0x103FE51C	dsp	CaptureProcess::CaptureProcess	C	ctor: stores vt 0x105EAD0C (+0x14 105EAD64, +0x18 105EAD7C, +0x1C 105EAD94, +0x24 105EADB4)
+0x103FF0B4	dsp	CaptureProcess::~CaptureProcess	C	vt 0x105EAD0C slot 0x08 (deleting dtor)
+0x103FF362	dsp	CaptureProcess::Start	L	vt slot 0x10 (Task::Spawn)
+0x103FF438	dsp	CaptureProcess::IsReady	L	vt 0x105EAD0C slot 0x18; class: tags "(CaptureProcess)", task 41
+0x103FF43C	dsp	CaptureProcess::Nop	L	vt 0x105EAD0C slot 0x20; class: tags "(CaptureProcess)", task 41
+0x103FF43E	dsp	CaptureProcess::OnEvent	C	iface +0x18 slot 0x10; switch on 0xD000xx: D00002->0x10402220, D00003->0x10402264, D00005->0x10402294; trace: D00002 from CBS::OnEvent
+0x103FFBD4	dsp	CaptureProcess::Execute	L	vt 0x105EAD0C slot 0x30; class: tags "(CaptureProcess)", task 41
+0x103FFBD8	dsp	CaptureProcess::OnEvent2	L	iface +0x1C slot 0x18; event switch incl. 0x1110001
+0x103FFE48	dsp	CaptureProcess::v40	L	vt 0x105EAD0C slot 0x40; class: tags "(CaptureProcess)", task 41
+0x103FFE60	dsp	CaptureProcess::RequestRelease	L	called by App::OnKeyInfo 0x1024D50A on SW-R edge (trace 300.07M, 330.06M); calls 0x10400000
+0x10400000	dsp	CaptureProcess::PostReleaseFlag	L	sets capture flag bit 0x10000 (release note); reached from 0x103FFE60 and two fn-ptr tables 0x105D8964/0x105ED3C2
+0x10400196	dsp	CaptureProcess::v48	L	vt 0x105EAD0C slot 0x48; class: tags "(CaptureProcess)", task 41
+0x10400312	dsp	CaptureProcess::m_10400312	L	called with this=CaptureProcess object in shoot trace (3 calls)
+0x104014C6	dsp	CaptureProcess::m_104014C6	L	called with this=CaptureProcess object in shoot trace (1 calls); capture-only
+0x10401EA4	dsp	CaptureProcess::UpdateStatus	G	from Step/PrepareNextFrame; flag mask 0xDFFFFFFF
+0x10402220	dsp	CaptureProcess::OnExposureStart	C	D00002 case of OnEvent (INT0 rising edge chain); 332.718M
+0x10402264	dsp	CaptureProcess::OnD00003	L	D00003 case of OnEvent (336.81M, between INT0 low and INT3)
+0x10402294	dsp	CaptureProcess::OnReadoutDone	C	D00005 case (CBS posts after write-DMA done + OB stats); -> 0x1040232A
+0x1040232A	dsp	CaptureProcess::SubmitToBackEnd	C	-> CaptureRequest 0x103DA9C6, then BackEndService::Submit 0x103E350C (345.00M)
+0x10402BFE	dsp	CaptureProcess::LatchShootingParams	G	called first by CaptureFrame; reads 0x10380E86/0x10380F5C (class 0x105DCBE8) and DspStatus fields
+0x10402CBC	dsp	CaptureProcess::CollectSettings	L	called by CaptureFrame; reads ~25 settings, Dpc 0x103A8872, CaptureRequest 0x103DE908
+0x104030EA	dsp	CaptureProcess::ArmRelease	C	-> CBS::ArmRelease 0x103F70AE -> ReleaseSync::SetReady (0x5A7.7 low + INT0 enable); trace 330.716M
+0x1040331C	dsp	CaptureProcess::IsReleaseArmed	G	10-byte getter used by Run before CaptureFrame
+0x10403326	dsp	CaptureProcess::AfterCapture	L	from Run right after the shot (345.006M); settings + 0x10407DEE
+0x10403562	dsp	CaptureProcess::WaitTick	G	dly_tsk_ms + event flag, 25x
+0x1040358A	dsp	CaptureProcess::Step	L	main state step called from CaptureProcess::Run 0x10400DD2: PrepareNextFrame, ArmRelease, store init
+0x10403C9E	dsp	CaptureProcess::ArmReleaseIfReady	L	calls 0x1040818C then ArmRelease; from Run, 10x per shot run
+0x10403D2E	dsp	CaptureProcess::IdlePoll	G	from Run 40x; flag word edits (0xFFF7FFFF/0xFFFFFBFF)
+0x104040B0	dsp	CaptureProcess::InitStore	L	boot (301.10M): -> BackEndService 0x103E3A6A (posts 0x800004 to StoreImage)
+0x10404148	dsp	CaptureProcess::m_10404148	L	called with this=CaptureProcess object in shoot trace (1 calls); capture-only
+0x1040424A	dsp	CaptureProcess::OnBackEndDone	L	from Step at 348.39M (after stage 0x16 F00005); 0x103E3650, 0x10408B84
+0x104042A6	dsp	CaptureProcess::m_104042A6	L	called with this=CaptureProcess object in shoot trace (1 calls)
+0x104042C2	dsp	CaptureProcess::m_104042C2	L	called with this=CaptureProcess object in shoot trace (1 calls)
+0x10407D9C	dsp	CaptureProcess::SetExposing	G	14-byte setter called only by OnExposureStart
+0x10407DAA	dsp	CaptureProcess::m_10407DAA	L	called with this=CaptureProcess object in shoot trace (1 calls); capture-only
+0x10407DEE	dsp	CaptureProcess::m_10407DEE	L	called with this=CaptureProcess object in shoot trace (1 calls); capture-only
+0x1040818C	dsp	CaptureProcess::m_1040818C	L	called with this=CaptureProcess object in shoot trace (10 calls)
+0x10408226	dsp	CaptureProcess::SetupRequestFlags	L	from CaptureFrame; CaptureRequest 0x103D981E x4 + settings 0x10378806
+0x10408B84	dsp	CaptureProcess::m_10408B84	L	called with this=CaptureProcess object in shoot trace (1 calls); capture-only
+0x10409DD6	dsp	CaptureProcess::SetupRequestMisc	G	from CaptureFrame; 0x1040AC2C, CaptureRequest 0x103D981E
+0x1040A0F0	dsp	CaptureProcess::SetupRequestLens	G	from CaptureFrame; class 0x105DCD98 getters
+0x1041E502	dsp	ReleaseSync::ReleaseSync	C	ctor: vt 0x105EBDF0 (+4 105EBE38, +8 105EBE58, +0xC 105EBE70); object 0x80606DE4
+0x1041E5B6	dsp	ReleaseSync::~ReleaseSync	C	vt slot 0x08
+0x1041E640	dsp	ReleaseSync::Start	L	vt slot 0x10
+0x1041E6B0	dsp	ReleaseSync::IsReady	L	vt 0x105EBDF0 slot 0x18; class: body exposure handshake object 0x80606DE4
+0x1041E6B4	dsp	ReleaseSync::Nop	L	vt 0x105EBDF0 slot 0x20; class: body exposure handshake object 0x80606DE4
+0x1041E6B6	dsp	ReleaseSync::OnEvent	L	vt 0x105EBDF0 slot 0x28; class: body exposure handshake object 0x80606DE4
+0x1041E6BA	dsp	ReleaseSync::Execute	L	vt 0x105EBDF0 slot 0x30, ran in shot; class: body exposure handshake object 0x80606DE4
+0x1041E6BE	dsp	ReleaseSync::OnEvent	C	iface +4 slot 0x18; 0x40001 from GpioIntLine (INT0 rising) -> 0x80001 to CBS::OnEvent; also Ae/Strobe CPUCOM events (0x1038399A..)
+0x1041E7F2	dsp	ReleaseSync::v40	L	vt 0x105EBDF0 slot 0x40; class: body exposure handshake object 0x80606DE4
+0x1041E80C	dsp	ReleaseSync::SetReady	C	drives 0x5A7 bit 7 low through pin objects A/B of 0x8062AA00 and enables INT0 (330.716M; release note step 3)
+0x1041E84E	dsp	ReleaseSync::SetReadyA	G	-> 0x1051BB9E
+0x1041E860	dsp	ReleaseSync::PulseReady	G	-> 0x1051BC52, 0x1051BB9E
+0x1041E884	dsp	ReleaseSync::EnableBodyInt	L	-> GpioIntLine 0x1051BCE6 (ELVR/ENIR) / 0x1051BCCA
+0x1041E8A8	dsp	ReleaseSync::WaitAeMessage	C	event flag bit 1 (43 Ae message, event 0xA0001), 1000 ms (release note step b)
+0x1041E8FC	dsp	ReleaseSync::WaitBodyFlag	L	same shape as WaitAeMessage (event flag wait); from Capture_Expose at 344.83M (release note step h path)
+0x1041E998	dsp	ReleaseSync::ClearReadyB	G	-> 0x1051BBCE (pin clear)
+0x1041E9AA	dsp	ReleaseSync::WaitInt0Low	C	-> GpioIntLine::WaitLevelLow (1 ms polls, 5 s) (step c)
+0x1041E9D6	dsp	ReleaseSync::WaitInt0High	C	-> GpioIntLine::WaitLevelHigh (5 s) (step e)
+0x1041EA02	dsp	ReleaseSync::ClearReadyB2	G	-> 0x1051BBCE
+0x1041EA14	dsp	ReleaseSync::WaitInt0Low2	L	second level-low wait from Capture_Expose (341.05M)
+0x10487CC6	dsp	CaptureCommand::CaptureCommand	L	ctor vt 0x105F2914 (+0x20 105F29C4 = task 51 vt)
+0x10487D98	dsp	CaptureCommand::~CaptureCommand	L	vt slot 0x08
+0x10487E4A	dsp	CaptureCommand::Start	L	vt 0x105F2914 slot 0x10; class: "(CaptureCommand)" tags in Dispatch cases, task 51
+0x10487E98	dsp	CaptureCommand::IsReady	L	vt 0x105F2914 slot 0x18; class: "(CaptureCommand)" tags in Dispatch cases, task 51
+0x10487E9C	dsp	CaptureCommand::Nop	L	vt 0x105F2914 slot 0x20; class: "(CaptureCommand)" tags in Dispatch cases, task 51
+0x10487E9E	dsp	CaptureCommand::OnEvent	L	vt 0x105F2914 slot 0x28; class: "(CaptureCommand)" tags in Dispatch cases, task 51
+0x10487F04	dsp	CaptureCommand::Execute	L	vt 0x105F2914 slot 0x30; class: "(CaptureCommand)" tags in Dispatch cases, task 51
+0x10487F08	dsp	CaptureCommand::v38	L	vt 0x105F2914 slot 0x38; class: "(CaptureCommand)" tags in Dispatch cases, task 51
+0x10487F0C	dsp	CaptureCommand::v40	L	vt 0x105F2914 slot 0x40; class: "(CaptureCommand)" tags in Dispatch cases, task 51
+0x10487F10	dsp	CaptureCommand::Dispatch	L	iface +0xC slot 0x18; packet +0x858 type==2, opcode +0x859 < 0x1B via table 0x105F2B50; cases 0x10489E7A/0x10489F0C carry "(CaptureCommand)" alloc tags; not run in any scenario
+0x10489E7A	dsp	CaptureCommand::AllocBuffer	L	"(CaptureCommand)" alloc/free; case of Dispatch
+0x10489F0C	dsp	CaptureCommand::FreeBuffer	L	"(CaptureCommand)" free; case of Dispatch
+0x1051B8A4	dsp	GpioIntLine::GpioIntLine	L	ctor of vt 0x10646DE8; object 0x8062AA00 (port 0x5A7 pins + external INT0)
+0x1051B958	dsp	GpioIntLine::~GpioIntLine	C	vt 0x10646DE8 slot 0x08
+0x1051B9E2	dsp	GpioIntLine::Start	L	vt slot 0x10; registers with interrupt chain
+0x1051BA5E	dsp	GpioIntLine::IsReady	L	vt 0x10646DE8 slot 0x18; class: pin + external-interrupt line object 0x8062AA00
+0x1051BA62	dsp	GpioIntLine::Nop	L	vt 0x10646DE8 slot 0x20; class: pin + external-interrupt line object 0x8062AA00
+0x1051BA64	dsp	GpioIntLine::OnInterrupt	C	iface +4 slot 0x10 from CInterruptMultipleChainBase::Notify; INT0 edge -> NotifyListener(0x40001) (332.718M)
+0x1051BAAA	dsp	GpioIntLine::Execute	L	vt 0x10646DE8 slot 0x30; class: pin + external-interrupt line object 0x8062AA00
+0x1051BAAE	dsp	GpioIntLine::v38	L	vt 0x10646DE8 slot 0x38; class: pin + external-interrupt line object 0x8062AA00
+0x1051BB9E	dsp	GpioIntLine::SetPinA	G	lock; 0x1051C1BA; unlock
+0x1051BBCE	dsp	GpioIntLine::ClearPinB	G	lock; 0x1051C1FE; unlock
+0x1051BC22	dsp	GpioIntLine::SetPinA2	G	lock; 0x1051C1BA; unlock
+0x1051BC52	dsp	GpioIntLine::ClearPinB2	G	lock; 0x1051C1FE; unlock
+0x1051BCCA	dsp	GpioIntLine::DisableInterrupt	G	single vcall
+0x1051BCE6	dsp	GpioIntLine::EnableInterrupt	L	edge select + enable (ENIR/ELVR) through vcalls
+0x1051BD7C	dsp	GpioIntLine::WaitLevelHigh	C	1 ms dly_tsk polls of pin level, timeout
+0x1051BDC8	dsp	GpioIntLine::WaitLevelLow	C	1 ms dly_tsk polls of pin level, timeout
+0x1051BFC0	dsp	GpioIntLine::v40	L	vt 0x10646DE8 slot 0x40; class: pin + external-interrupt line object 0x8062AA00
+0x1051BFD8	dsp	GpioIntLine::m_1051BFD8	L	called with this=GpioIntLine object in shoot trace (3 calls)
+0x1051C000	dsp	GpioIntLine::m_1051C000	L	called with this=GpioIntLine object in shoot trace (3 calls)
+0x1051C024	dsp	GpioIntLine::m_1051C024	L	called with this=GpioIntLine object in shoot trace (95 calls)
+0x1051C032	dsp	GpioIntLine::m_1051C032	L	called with this=GpioIntLine object in shoot trace (3 calls)
+0x1051C03A	dsp	GpioIntLine::m_1051C03A	L	called with this=GpioIntLine object in shoot trace (3 calls)
+0x1051C046	dsp	GpioIntLine::NotifyListener	C	listener vcall, r5=0x40001 -> ReleaseSync::OnEvent
+0x105E8A64	dsp	str_BackEndService_tag	C	"(BackEndService)" allocation tag
+0x105E8A78	dsp	tbl_BackEndService_stage_switch	C	31 case addresses for stage codes 0x03..0x21 (0x0F/0x10/0x17/0x20 = default 0x103E32FE)
+0x105E8AF4	dsp	tbl_BackEndService_stage_switch2	L	second case table: 0x103E3F4C (store 0x800001), 0x103E3F50, 0x103E3F54, 0x103E3F5E, 0x103E442A..
+0x105F2B50	dsp	tbl_CaptureCommand_dispatch	L	27-entry jump table of CaptureCommand::Dispatch
+0x805D9754	dsp	g_CaptureRequest0	C	first CaptureRequest (+8 message header used for every stage post: msg+8 id, +0xC job, +0 reply-to)
+0x805FBA34	dsp	g_App	C	Capture Application Base object (vt 0x1059E4E8, task 52)
+0x80600944	dsp	g_CBS	C	CBS object (vt 0x105EA138); +0xA40 VD count, +0xA58 flags, +0xA2C expected DMA channels, +0xF3C INT3 flag
+0x80606DE4	dsp	g_ReleaseSync	C	ReleaseSync object (vt 0x105EBDF0)
+0x80607ADC	dsp	g_BackEndService	C	BackEndService object (vt 0x105E8844); +0x78 PreStageService ptr; +0x30C/+0x304 sync objects
+0x80607DFC	dsp	g_BackEndBrowser	L	request manager at BackEndService+0x320 (no vtable)
+0x8060CAF0	dsp	g_StoreImage	C	StoreImage object (vt 0x105E0C38); port 0x8060CAF8
+0x8062AA00	dsp	g_BodyIntLine	C	GpioIntLine object for 0x5A7 pins + INT0 (vt 0x10646DE8)
+0xC0056F08	dsp	g_BackEndContractor	L	object (vt 0x105E7E34); task info 0xC0056F10

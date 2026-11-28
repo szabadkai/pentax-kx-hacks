@@ -1,0 +1,27 @@
+# XPan selected, then live view: two framelines at the crop edges (rows 93-94 and 329-330 of the 424-row image).
+key MENU
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key RIGHT
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key OK
+wait 30M
+key MENU
+wait 60M
+key LV
+wait 250M
+shot lv_xpan lcd
+expect-nonblank lcd

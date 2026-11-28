@@ -1,0 +1,27 @@
+# Launch Doom, quit with MENU held, launch again in the same power cycle (stage 1's guard: same build = cached again).
+at 450M shot before lcd
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 900M
+shot run1 lcd
+press MENU
+wait 125M
+release MENU
+wait 150M
+shot back1 lcd
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 900M
+shot run2 lcd
+press MENU
+wait 125M
+release MENU
+wait 150M
+shot back2 lcd
+end

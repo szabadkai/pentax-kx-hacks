@@ -1,0 +1,3 @@
+# cold boot from the saved flash with lens A on the body; idle until 400M
+at 400M shot status
+end

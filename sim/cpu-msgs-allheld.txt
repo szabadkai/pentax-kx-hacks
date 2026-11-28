@@ -1,0 +1,12 @@
+# Messages the fake body CPU sends to the DSP (hex). Formats:
+#   CMD DATA...           queued at start, sent when the DSP is ready (INT2 request or piggybacked)
+#   on CC: CMD DATA...    reply with this message whenever the DSP sends command CC
+#   after CC: CMD DATA... queue this message once the DSP has sent command CC
+# Sizes must match the DSP's table at 0x105DB9E0 (see README). Data meanings are unknown; zeros are accepted.
+58 00 00 00                         # PowerOn (3)
+40 00 00 00 00 00 00                # State (6)
+42 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   # Mode (19)
+41 00 00 00 00 00 00 00 00 00 00    # CpuSwitch (10)
+5C 00 00 00 00                      # CameraSpec (4)
+4E 00 00 00 00 00 00 00             # Version (7)
+on 01: 40 00 00 00 00 00 00         # the DSP's 01 status poll needs a State reply, otherwise it retries forever

@@ -1,0 +1,29 @@
+addr	chip	name	conf	evidence
+0x103D22FC	dsp	GetImageSize(this,id,u16*w,u16*h)	C	decomp; bound cmp 0x29, jump table 0x105E76E0
+0x103DF2D8	dsp	BackEndReq_SetOutputSize	C	reads store id 0x4F -> GetImageSize -> req+0x25C/25E; sets req+0x49 resize flag, +0x4C/+0xAC buffer
+0x10378806	dsp	SettingsStore_GetByte(store,id)	C	ldub store+0xB2+id
+0x103787FC	dsp	SettingsStore_SetByte(store,id,v)	C	stb
+0x10379FFA	dsp	BackEndReq_CopyCameraSettings	C	loops ids, 0x10379C8E -> 0x103787FC (watch of id 0x4F)
+0x10379C8E	dsp	CameraSettings_Get(db,id,mode)	C	byte at db+0x14+0x158+0x2D0+mode*0x430+id (0x103750B2)
+0x103D253E	dsp	EstimateJpegBytes(quality,sizeId)	L	tables 0x105E779C/0x105E77AC; smallest ids 10,20,21,30,31,39,40 special
+0x103D2702	dsp	EstimateJpegBytes2	L	same shape, tables 0x105E77C0/0x105E77D0
+0x103DDB04	dsp	BackEndReq_SetupResizeJob	C	uses +0x49/+0x4C/+0x25C/+0x260
+0x103E050C	dsp	BackEndReq_SetupJpegJobs	C	main W/H = req+0x25C/25E, screennail +0x8E0, thumb +0x8E4
+0x103D99F8	dsp	BackEndReq_InitGeometry	C	develop size +0x184/186, +0x260/262 from shooting params
+0x103A53F6	dsp	ResizeService_Run	C	calls crop helper, programs resizer B per plane
+0x103C8272	dsp	CalcCenterCropRows(src,dst,&top,&h)	C	s=dstW*256/srcW; h=(dstH*256/s)&~1; top=(srcH-h)/2 even
+0x1040F144	dsp	LiveViewService_TaskLoop	C	task 39; waits this+0x37A8 bit 0x10 (10 s timeout)
+0x1040EFCC	dsp	LiveViewService_OnDmaEvent	C	src 0x8000000D & status 0x1000 -> flag 0x10
+0x1040F0FC	dsp	LiveViewService_OnVD	C	src 0x8000000B -> flag 0x08
+0x10413D1C	dsp	LiveViewService_EnableIrqs	C	0x103EB4FE(0x8000000D,0x9000), (0x1B,0x28), (0x13,1)
+0x103F6530	dsp	CaptureObj_OnEvent	C	forwards to this+0x58 when this+0xA3C (LV flag) != 0
+0x103F8316	dsp	CaptureObj_StartLiveView	C	sets +0xA3C=1 at LV start (424 M)
+0x103ED392	dsp	IrqDispatch_Post(src,status)	C	calls every listener registered for src
+0x103EB4FE	dsp	IrqSource_Enable(src,mask)	L	
+0x103EBB52	dsp	IrqSource_Disable(src,mask)	L	
+0x102DB2FA	dsp	LvOverlay_LayoutGrid	C	6 line widgets ids 0x15D0001..6: x=W/4*k-1 (2x424), y=105/211/317 (640x2)
+0x102D0E96	dsp	LvOverlay_Update	L	calls grid layout 0x102DB2FA
+0x101B595C	dsp	Widget_SetPos	C	watch/probe
+0x101B7410	dsp	LineWidget_SetSize	C	probe
+0x10399CFE	dsp	Disp_DrawVLine	L	vertical grid lines, colour idx r6=0x10, width r7=2
+0x103B714E	dsp	GfxService_FillRect	C	task 24, GFX fill engine, event 0x3050001 done

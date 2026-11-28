@@ -1,0 +1,8 @@
+# Configured camera at idle (state/idle420_configured_card.kxs + fresh card): press LV, look at the LCD.
+shot before lcd
+key LV
+wait 60M
+shot lv60 lcd
+wait 120M
+shot lv180 lcd
+expect-nonblank lcd

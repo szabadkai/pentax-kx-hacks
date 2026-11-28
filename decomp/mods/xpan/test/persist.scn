@@ -1,0 +1,28 @@
+# Cold boot (configured flash): select XPan in the menu, then power off (body 70 00) so the settings are saved.
+at 400M key MENU
+wait 40M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key RIGHT
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key OK
+wait 30M
+shot row_xpan lcd
+key MENU
+wait 40M
+log POWER-OFF
+send 70 00
+wait 60M
+shot off lcd

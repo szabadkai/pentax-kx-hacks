@@ -1,0 +1,50 @@
+addr	chip	name	conf	evidence
+0x100F9E80	dsp	os_cre_mpl	L	INT #0x40 service used by CDynamicMemoryPool::Create 0x10422032 (packet attr/size/addr)
+0x100FDD1C	dsp	os_pget_mpl	L	non-blocking get from variable pool; 0x101AEB58 returns 0 on failure, probes show NULL when pool 0 is full
+0x100FAE84	dsp	os_rel_mpl	L	called by 0x101AEBA0 / 0x104220DC with pool id; frees seen in probes
+0x100FAC24	dsp	os_ref_mpl	G	used only by 0x104220F8 (returns packet word -8); not used by the capture path
+0x100FA69C	dsp	os_del_mpl	G	0x10422092 deletes pool and sets id -1
+0x101AF08E	dsp	dly_tsk_ms	L	called with 10 in every buffer-wait loop (0x1040169E, 0x10402B52); 10 ms retry period ~1.5M steps
+0x10422032	dsp	CDynamicMemoryPool_Create	C	references "CDynamicMemoryPool::Create Error/AlreadyExistID" strings
+0x104220BE	dsp	CDynamicMemoryPool_Get	L	pget_mpl wrapper
+0x104220DC	dsp	CDynamicMemoryPool_Release	L	rel_mpl wrapper
+0x104220F8	dsp	CDynamicMemoryPool_Ref	G	ref_mpl wrapper
+0x101AEB26	dsp	MemPoolTable_Instance	C	singleton at 0xC0009C6C, init flag 0xC0009CE8
+0x101AEB58	dsp	MemPoolTable_Alloc	C	(tbl,size,poolIdx 0..5) -> pget_mpl on pool id tbl[idx*0x14+0xC]; probed: all capture buffers
+0x101AEBA0	dsp	MemPoolTable_Free	C	finds pool by address range, rel_mpl
+0xC0009C6C	dsp	g_MemPoolTable	C	6 x 0x14 {used,start,end,id,size}: pool0 C0900000-CFFFFFFF 0x0F700000 (image pool), pool1 80700000 2MB, pool2 80300000 4MB, pool3 80200000 1MB, pool4/5 SRAM 6A015800 6KB / 6A017000 100KB
+0x104E0B48	dsp	CaptureMem_Instance	C	singleton 0xC006362C (flag 0xC0063630)
+0x104E0B80	dsp	CaptureMem_Alloc	C	(this,size,pool=0,tag "(CaptureProcess)") -> MemPoolTable_Alloc(pool 0)
+0x104E0BA6	dsp	CaptureMem_Free	C	-> MemPoolTable_Free
+0x805FDCE4	dsp	g_CaptureProcess	C	CaptureProcess object (task 41, pri 9); +0x30 request pool, +0x350 next request, +0x390 shots remaining, +0x39C estimated file bytes, +0x368 throttle sub-object, +0x61C alt mode (remaining forced 9999), +0x628 copy of remaining
+0x104015E6	dsp	CaptureProcess_PrepareNextFrame	L	recompute remaining (0x10401A04), send to body (0x10401E00), 0x10401EA4, then buffer gate 0x1040163C
+0x1040163C	dsp	CaptureProcess_BufferGate	C	if reservation fails: dly_tsk(10) and report not ready; caller loops; ready line 0x5A7.7 only after success
+0x104016B0	dsp	CaptureProcess_ReserveFrameBuffers	C	gets request (0x103E13FA), sizes (vslot+0x98=0x103D9E38), allocs req+0x94 raw region then req+0xA8 worst-case output; frees raw if second fails
+0x104017C8	dsp	CaptureProcess_ReserveFrameBuffersAlt	G	used when this+0x61C==1
+0x10401A04	dsp	CaptureProcess_UpdateRemainingShots	C	writes this+0x390/0x628 via BackEndService estimator 0x103E3824
+0x10401E00	dsp	CaptureProcess_SendRemaining	C	packs (remaining<<16)|remaining, id 0x17 -> 0x103D204A -> body 03 frame
+0x103D204A	dsp	CpuInfo_SetField	L	table at 0xC0056E8C (28 ids); id 0x17: high half capped at 200 (0xC8) -> second value of DSP->body 03 04 frame
+0x103E3824	dsp	BackEndService_EstimateRemaining	C	(svc 0x80607ADC,..,estimated bytes) -> 586 for 4 GB card at 7,121,503 B (JPEG L***)
+0x1040235E	dsp	CaptureProcess_CaptureFrame	C	frees the reservation, allocs raw region (0x10402686) + exact output block (0x104026AA), readout set-up via 0x103F721A, post-readout allocations
+0x10403184	dsp	CaptureProcess_AllocExtraAC	L	if req+0x4C: alloc req+0xAC, blocking 10 ms loop
+0x104031DA	dsp	CaptureProcess_AllocExtraB4	L	if req+0x52: alloc req+0xB4 (47,210,496 B workspace), blocking loop
+0x10403230	dsp	CaptureProcess_AllocPrivateYcc	L	if req+0x56: alloc req+0xA0 (YCC set size), blocking loop
+0x10403286	dsp	CaptureProcess_AllocRawFileBuffer	C	if req+0x45 (RAW/RAW+): alloc req+0x94 (18,822,400) as req+0x70, blocking 10 ms loop; seen in PEF, DNG, RAW+
+0x103D9E38	dsp	CaptureRequest_ComputeBufferSizes	C	vtable 0x105E825C slot; +0x94 raw region, +0xA0 YCC set, +0xA4/+0xA8 output exact/worst, +0xB0, +0xB4
+0x103DF814	dsp	CaptureRequest_ComputeOutputSize	C	+0xA4 = main JPEG(+0x268) + screennail(+0x8EC) + thumb(+0x8F4) [+ RAW preview +0x8FC] + 0xC0 + header(+0x900) by req+0x40 (JPEG on) / +0x41 (RAW on)
+0x103D9856	dsp	CaptureRequest_SetRawBuffer	C	writes req+0x68 and derived +0xE8 (raw data = +0x600), +0xF0/+0xF4 (OB tail)
+0x103D991C	dsp	CaptureRequest_SetYccBuffer	C	req+0x74
+0x103D9944	dsp	CaptureRequest_SetOutputBuffer	C	req+0x78
+0x103E0DEE	dsp	CaptureRequest_LayoutOutput	C	thumb +0, screennail +0x2000, +0xC000, main JPEG +0x1A100 inside output block
+0x103E0B46	dsp	CaptureRequest_LayoutYcc	C	Y/Cb/Cr, out2, screennail/thumb planes inside YCC set
+0x103E13FA	dsp	BackEnd_GetRequest	L	returns a free request object (~0x4200 B, in pool 2) for CaptureProcess
+0x103E48B6	dsp	BackEndService_AssignBuffer	C	kind 1 raw / 2 YCC set / 3 output; YCC sets from table 0xC0607BF0
+0x103E4406	dsp	BackEndService_ReleaseStage	L	frees raw region after development (0x103E45CC)
+0x103E4F7A	dsp	BackEndService_AllocYccSets	C	boot: two 26,899,712 B sets at 0xCD83E800 / 0xCBE97000 (from 0x104013DC)
+0xC0607BF0	dsp	g_YccSetTable	C	{busy,addr,size} x2 = CD83E800 / CBE97000, 0x019A7500
+0x103E2D10	dsp	BackEndService_Handler	L	task 33 (pri 12); posts 0xF00001/0xF00002, assigns buffers, releases stages
+0x103F721A	dsp	Capture_ReadoutSetup	C	calls 0x103F8EC8 per channel; stack of the 0x4000C248 write
+0x103F8EC8	dsp	SensorDma_ConfigAll	C	six channel set-ups via vtable
+0x105313CC	dsp	SensorDma_SetAddress	C	writes 0x4000C248 (raw destination)
+0x10529DE6	dsp	YccDma_SetInputAddress	C	writes 0x40128104
+0x10533782	dsp	HuffCodec40090_Start	L	start of 0x40090000 job; once per RAW frame in PEF mode (KxDevices model rejects it: n=13 tables, size 0)

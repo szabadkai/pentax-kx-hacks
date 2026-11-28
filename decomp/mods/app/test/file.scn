@@ -1,0 +1,15 @@
+# Cold boot with a card; at 450M (status screen) start the app, let it read C:\APP\HELLO.TXT, exit.  SIMULATION ONLY.
+at 450M shot before lcd
+expect-crc lcd F73192C9
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 60M
+shot app lcd
+key MENU
+wait 40M
+shot after lcd
+expect-crc lcd F73192C9
+end

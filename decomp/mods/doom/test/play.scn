@@ -1,0 +1,56 @@
+# M3: cold boot with a Doom card, Av + MENU -> Doom; OK opens the menu, OK x3 = New Game / Knee-Deep / Hurt me plenty;
+# UP walks, LEFT turns, the shutter fires, INFO toggles the automap; MENU held 1.5 s quits; the camera's status screen is back.
+# ~83 M steps = 1 emulated second; Doom polls the 4-way pad once per tic (~2.4 M), so pad presses are held 12 M.
+at 450M shot before lcd
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 1000M
+shot title lcd
+press OK
+wait 12M
+release OK
+wait 60M
+shot menu lcd
+press OK
+wait 12M
+release OK
+wait 60M
+shot episode lcd
+press OK
+wait 12M
+release OK
+wait 60M
+shot skill lcd
+press OK
+wait 12M
+release OK
+wait 250M
+shot start lcd
+press UP
+wait 150M
+release UP
+wait 10M
+shot walk lcd
+press LEFT
+wait 40M
+release LEFT
+wait 10M
+press SHUTTER
+wait 60M
+release SHUTTER
+wait 30M
+shot fire lcd
+key INFO
+wait 40M
+shot automap lcd
+key INFO
+wait 20M
+press MENU
+wait 125M
+release MENU
+wait 150M
+shot after lcd
+end

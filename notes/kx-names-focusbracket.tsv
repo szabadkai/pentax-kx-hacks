@@ -1,0 +1,48 @@
+addr	chip	name	conf	evidence
+0x104EEEDA	dsp	ContrastAf_DriveLens(self,dir,pulses,speed,flag)	C	sends E0 01 pp pp ss ss ff via 0x10384C48; negates pulses if dir; self+0x960 pulses, +0x94D dir, +0x95C pending
+0x104EEF44	dsp	ContrastAf_SendE0_02	C	wrapper of 0x10384D5A
+0x104EEF5E	dsp	ContrastAf_SendE0_03(self,u16,u8)	C	wrapper of 0x10384E44
+0x104EEF2A	dsp	ContrastAf_SendE0_04	C	wrapper of 0x10384F48
+0x104EEF7E	dsp	ContrastAf_SendE0_05	C	wrapper of 0x10385032
+0x104EEFD2	dsp	ContrastAf_SendE0_06	C	wrapper of 0x103850E6
+0x104EEF98	dsp	ContrastAf_SendE0_07	C	wrapper of 0x103851D0
+0x104EEFB2	dsp	ContrastAf_SendE0_08(self,dirbit)	C	wrapper of 0x103852BA
+0x10384C48	dsp	CpuCom_SendE0_01_LensDrive(obj,sender,pulses,speed,flag)	C	payload table 0x105DD4B2 = {01,05}; cmd E0
+0x10384D5A	dsp	CpuCom_SendE0_02	C	table 0x105DD4B4 = {02,00}
+0x10384E44	dsp	CpuCom_SendE0_03	C	table 0x105DD4B6 = {03,03}
+0x10384F48	dsp	CpuCom_SendE0_04	C	table 0x105DD4B8 = {04,00}
+0x10385032	dsp	CpuCom_SendE0_05	C	table 0x105DD4BA = {05,00}
+0x103850E6	dsp	CpuCom_SendE0_06	C	table 0x105DD4BC = {06,00}
+0x103851D0	dsp	CpuCom_SendE0_07	C	table 0x105DD4BE = {07,00}
+0x103852BA	dsp	CpuCom_SendE0_08	C	table 0x105DD4C0 = {08,01}
+0x000D4D28	body	E0_SubDispatch	C	called from follow-up 0xC8038 on cmd E0; switch on 0x34324 via table 0xE7138
+0x000D4D64	body	E0_01_StoreLensDrive	C	pulses -> 0x345D8, speed -> 0x37808, flag -> 0x34E7F bit 2; sets 0x34E7E bit 0
+0x000D4948	body	Lv_ExecLensDrive	C	runs the E0 01 move: direction, speed clamp 600..7000, drive, travelled pulses into the E0 reply
+0x000D4BB2	body	Lv_ExecLensDriveDir	L	runs the E0 08 request (0x34E7E bit 7), direction from 0x34E7F bit 3
+0x000D4C4C	body	Lv_LensDrivePosPath	G	needs 0x34E7E bit 0 + 0x34128 bit 6; position-based; called from 0xC4204
+0x000D4E3C	body	E0_SendReply01	C	TX[0]=1, sends E0 size 3 (bytes 1-2 = pulses moved or FFFF)
+0x000B840E	body	Lv_ServiceE0Requests(arg)	C	services 0x34E7E bits; callers 0xB7C0E, 0xB7FB2, 0xB7FDE (LV state machine only)
+0x00034E7E	body	g_e0Requests	C	bit n-1 = E0 sub n pending
+0x000345D8	body	g_e0DrivePulses	C	s16 from E0 01
+0x00037808	body	g_e0DriveSpeed	C	u16 from E0 01, clamped 600..7000
+0x1038888A	dsp	DspStatus01_SetField(obj,field,value)	C	field table 0x105DDC38 {byte,mask,shift}; field 18 = byte 5 bit 0 (readout in progress)
+0x103D225A	dsp	DspStatus01_SetReadoutBusy(obj,on)	C	sets 01 field 18; callers Capture_ReadoutSetup, Capture_BulbSegmented (on), task40_capture_Run, 0x103F716A (off)
+0x10388B30	dsp	CpuCom_Send01_Status	C	table 0x105DDC34 = {01,08}; copies the 8 status bytes and sends
+0x000A1A08	body	Charge_Step	L	charge controller (flash capacitor [L]); returns 0x341D3 bit 7 = charging; stops on 0x34555 bit 0 or reg2 bit 1
+0x000A1EBE	body	Charge_Start	L	sets 0x341D3 bit 7
+0x000A1E6E	body	Charge_Stop	L	clears 0x341D3 bit 7
+0x00082052	body	HalfPress_ChargeLoop	L	loops while Charge_Step returns 1; release 0xB8FF8 is called from inside; returns 0 -> LV E0 service loop
+0x000C40F6	body	Seq_Ch5Isr	C	output-compare ch5 handler (vector 38 via 0xCD108): switch scan, AF, release 0xB8FF8 at 0xC4172, LV lens drive 0xD4C4C
+0x000CA012	body	Oc_ArmCh4Ch5	C	ch4 = counter + 30000, ch5 = counter + 234
+0x000CA0F2	body	Oc_RearmCh4	C	loop-period timer: compare = counter + 30000, flag cleared
+0x000CA09A	body	Oc_Ch4Elapsed	C	reads ch4 match flag (0x258 bit 6)
+0x000B8FF8	body	Release_Try	C	callers 0x81F58, 0x820E2, 0x82158, 0xB858A, 0xC4172
+0x000B7BB6	body	Lv_Send0C_WaitDsp	C	LV full press: sends 0C 01 (0xC7620), waits 0x34014+0x93, services E0 with arg 0 meanwhile
+0x1024B614	dsp	App_Handle0CRequest	C	body 0C value at self+0x308; value 1: posts 0x1120037 (stop LV for release) and answers 0C 01 when it returns
+0x10410DD8	dsp	LiveView_RequestStopAndWait	C	sets lv+0xD35, waits flag 4 of lv+0x37A8
+0x10554018	dsp	FaceDet_StartAndWait	C	writes 0xB1000000 to 0x40170000, waits flag bit 1 (no timeout)
+0x10554046	dsp	FaceDet_IsrBody	C	status 0x40170008 bit 24 -> ack, 0x40170000 = 0, set flag
+0x103ED286	dsp	ImageIntAggregator_Bit23_FaceDet	C	Notify(0x8000002B, 1)
+0x000B80C6	body	Lv_ReleaseDecision	C	returns 1 = ask the DSP (0C 01) and release; taken on SW-R or 0x342E2 bit 1 (DSP 79) / bit 2 (7A)
+0x10383704	dsp	CpuCom_Send79	C	sends 79 00; keeps the lock at obj+0x1C until the body answers 79
+0x101AD310	dsp	Mutex_Unlock	L	used to release the CPUCOM lock after Send79 in the bracket PoC

@@ -1,0 +1,44 @@
+# Launch from the status screen, 4-way + OK, MENU exit, normal MENU, launch again from the menu, exit.  SIMULATION ONLY.
+# From state/idle420_configured_card.kxs with -DloadStateKeepRom=true -Dfw=<mod image>.
+shot before lcd
+expect-crc lcd F73192C9
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 40M
+shot app0 lcd
+press RIGHT
+wait 40M
+release RIGHT
+wait 20M
+shot app1 lcd
+press OK
+wait 30M
+shot app_ok lcd
+release OK
+wait 20M
+edial 2
+wait 30M
+shot app_dial lcd
+key MENU
+wait 40M
+shot after lcd
+expect-crc lcd F73192C9
+key MENU
+wait 40M
+shot menu lcd
+expect-crc lcd A8E62134
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 40M
+shot app2 lcd
+key MENU
+wait 40M
+shot after2 lcd
+expect-crc lcd A8E62134
+end

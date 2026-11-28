@@ -1,0 +1,383 @@
+addr	chip	name	conf	evidence
+0x1050C96C	dsp	DigitalFilterMiniature::ctor	C	stores vtable 0x10644578; built at DigitalFilterService+0x40 by 0x103AA3CA; filter id 12; 
+0x10644578	dsp	vtbl_DigitalFilterMiniature	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x40
+0x1050C9BA	dsp	DigitalFilterMiniature::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x1050C9EE	dsp	DigitalFilterMiniature::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x1050C9F2	dsp	DigitalFilterMiniature::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x1050C9F6	dsp	DigitalFilterMiniature::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x1050C9F8	dsp	DigitalFilterMiniature::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x1050E320	dsp	DigitalFilterMiniature::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x1050467C	dsp	DigitalFilterServiceBase::ctor	C	stores vtable 0x10642F64; built at DigitalFilterService+0x84 by 0x103AA3CA; 
+0x10642F64	dsp	vtbl_DigitalFilterServiceBase	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x84
+0x105046E2	dsp	DigitalFilterServiceBase::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x10504716	dsp	DigitalFilterServiceBase::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x1050471A	dsp	DigitalFilterServiceBase::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x1050471E	dsp	DigitalFilterServiceBase::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x1050625E	dsp	DigitalFilterServiceBase::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x105068E8	dsp	DigitalFilterServiceBase::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x104FBBF6	dsp	DigitalFilterNull::ctor	C	stores vtable 0x10641154; built at DigitalFilterService+0xB0 by 0x103AA3CA; 
+0x10641154	dsp	vtbl_DigitalFilterNull	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0xB0
+0x104FBC2A	dsp	DigitalFilterNull::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x104FBC5E	dsp	DigitalFilterNull::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x104FBC62	dsp	DigitalFilterNull::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x104FBC66	dsp	DigitalFilterNull::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x104FBC68	dsp	DigitalFilterNull::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x104FBC6A	dsp	DigitalFilterNull::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x104FBC6C	dsp	DigitalFilterAfterCare::ctor	C	stores vtable 0x1064118C; built at DigitalFilterService+0xDC by 0x103AA3CA; filter id 16; 
+0x1064118C	dsp	vtbl_DigitalFilterAfterCare	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0xDC
+0x104FBCD0	dsp	DigitalFilterAfterCare::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x104FBD04	dsp	DigitalFilterAfterCare::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x104FBD08	dsp	DigitalFilterAfterCare::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x104FBD0C	dsp	DigitalFilterAfterCare::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x104FBD0E	dsp	DigitalFilterAfterCare::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x104FBFC0	dsp	DigitalFilterAfterCare::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x104FC072	dsp	DigitalFilterBaseMake::ctor	C	stores vtable 0x10641270; built at DigitalFilterService+0x128 by 0x103AA3CA; filter id 14; 
+0x10641270	dsp	vtbl_DigitalFilterBaseMake	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x128
+0x104FC0BC	dsp	DigitalFilterBaseMake::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x104FC0F0	dsp	DigitalFilterBaseMake::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x104FC0F4	dsp	DigitalFilterBaseMake::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x104FC0F8	dsp	DigitalFilterBaseMake::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x104FC0FA	dsp	DigitalFilterBaseMake::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x104FD2E2	dsp	DigitalFilterBaseMake::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x104FD3B6	dsp	DigitalFilterCross::ctor	C	stores vtable 0x106418B0; built at DigitalFilterService+0x168 by 0x103AA3CA; filter id 7; 
+0x106418B0	dsp	vtbl_DigitalFilterCross	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x168
+0x104FD414	dsp	DigitalFilterCross::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x104FD448	dsp	DigitalFilterCross::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x104FD44C	dsp	DigitalFilterCross::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x104FD450	dsp	DigitalFilterCross::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x104FD452	dsp	DigitalFilterCross::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x104FF1FA	dsp	DigitalFilterCross::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x104FF356	dsp	DigitalFilterCustom::ctor	C	stores vtable 0x1094C2F4; built at DigitalFilterService+0x1BC by 0x103AA3CA; filter id 11,15; 
+0x1094C2F4	dsp	vtbl_DigitalFilterCustom	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x1BC
+0x104FF3B4	dsp	DigitalFilterCustom::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x104FF3E8	dsp	DigitalFilterCustom::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x104FF3EC	dsp	DigitalFilterCustom::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x104FF3F0	dsp	DigitalFilterCustom::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x104FF3F2	dsp	DigitalFilterCustom::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10501D8E	dsp	DigitalFilterCustom::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x10501FA8	dsp	DigitalFilterExtractColor::ctor	C	stores vtable 0x10642144; built at DigitalFilterService+0x210 by 0x103AA3CA; filter id 6; 
+0x10642144	dsp	vtbl_DigitalFilterExtractColor	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x210
+0x10501FE2	dsp	DigitalFilterExtractColor::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x10502016	dsp	DigitalFilterExtractColor::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x1050201A	dsp	DigitalFilterExtractColor::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x1050201E	dsp	DigitalFilterExtractColor::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x10502020	dsp	DigitalFilterExtractColor::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x105024CA	dsp	DigitalFilterExtractColor::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x10502516	dsp	DigitalFilterHdr::ctor	C	stores vtable 0x106423BC; built at DigitalFilterService+0x240 by 0x103AA3CA; filter id 13; 
+0x106423BC	dsp	vtbl_DigitalFilterHdr	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x240
+0x10502558	dsp	DigitalFilterHdr::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x1050258C	dsp	DigitalFilterHdr::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x10502590	dsp	DigitalFilterHdr::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x10502594	dsp	DigitalFilterHdr::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x10502596	dsp	DigitalFilterHdr::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10502DDE	dsp	DigitalFilterHdr::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x10502E90	dsp	DigitalFilterMonotone::ctor	C	stores vtable 0x106424B8; built at DigitalFilterService+0x27C by 0x103AA3CA; filter id 1; 
+0x106424B8	dsp	vtbl_DigitalFilterMonotone	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x27C
+0x10502ED6	dsp	DigitalFilterMonotone::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x10502F0A	dsp	DigitalFilterMonotone::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x10502F0E	dsp	DigitalFilterMonotone::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x10502F12	dsp	DigitalFilterMonotone::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x10502F14	dsp	DigitalFilterMonotone::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x105032A0	dsp	DigitalFilterMonotone::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x10503352	dsp	DigitalFilterPastel::ctor	C	stores vtable 0x10642640; built at DigitalFilterService+0x2B8 by 0x103AA3CA; filter id 10; 
+0x10642640	dsp	vtbl_DigitalFilterPastel	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x2B8
+0x10503394	dsp	DigitalFilterPastel::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x105033C8	dsp	DigitalFilterPastel::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x105033CC	dsp	DigitalFilterPastel::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x105033D0	dsp	DigitalFilterPastel::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x105033D2	dsp	DigitalFilterPastel::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10503A9E	dsp	DigitalFilterPastel::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x10503B16	dsp	DigitalFilterRetro::ctor	C	stores vtable 0x1064271C; built at DigitalFilterService+0x2F0 by 0x103AA3CA; filter id 2; 
+0x1064271C	dsp	vtbl_DigitalFilterRetro	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x2F0
+0x10503B6E	dsp	DigitalFilterRetro::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x10503BA2	dsp	DigitalFilterRetro::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x10503BA6	dsp	DigitalFilterRetro::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x10503BAA	dsp	DigitalFilterRetro::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x10503BAC	dsp	DigitalFilterRetro::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x105045EC	dsp	DigitalFilterRetro::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x10506A7E	dsp	DigitalFilterWaterColor::ctor	C	stores vtable 0x10643064; built at DigitalFilterService+0x330 by 0x103AA3CA; filter id 8; 
+0x10643064	dsp	vtbl_DigitalFilterWaterColor	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x330
+0x10506AC8	dsp	DigitalFilterWaterColor::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x10506AFC	dsp	DigitalFilterWaterColor::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x10506B00	dsp	DigitalFilterWaterColor::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x10506B04	dsp	DigitalFilterWaterColor::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x10506B06	dsp	DigitalFilterWaterColor::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x105074A2	dsp	DigitalFilterWaterColor::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x1050E416	dsp	FilterDustAlart::ctor	C	stores vtable 0x1064474C; built at DigitalFilterService+0x370 by 0x103AA3CA; 
+0x1064474C	dsp	vtbl_FilterDustAlart	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x370
+0x1050E464	dsp	FilterDustAlart::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x1050E498	dsp	FilterDustAlart::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x1050E49C	dsp	FilterDustAlart::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x1050E4A0	dsp	FilterDustAlart::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x1050E4A2	dsp	FilterDustAlart::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10510682	dsp	FilterDustAlart::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x1051541E	dsp	DigitalFilterFreeRectRotation::ctor	C	stores vtable 0x1064529C; built at DigitalFilterService+0x3B4 by 0x103AA3CA; filter id 20; 
+0x1064529C	dsp	vtbl_DigitalFilterFreeRectRotation	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x3B4
+0x10515452	dsp	DigitalFilterFreeRectRotation::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x10515486	dsp	DigitalFilterFreeRectRotation::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x1051548A	dsp	DigitalFilterFreeRectRotation::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x1051548E	dsp	DigitalFilterFreeRectRotation::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x10515490	dsp	DigitalFilterFreeRectRotation::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10515880	dsp	DigitalFilterFreeRectRotation::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x10515DB6	dsp	DigitalFilterBubble::ctor	C	stores vtable 0x106455C4; built at DigitalFilterService+0x3E0 by 0x103AA3CA; filter id 21; 
+0x106455C4	dsp	vtbl_DigitalFilterBubble	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x3E0
+0x10515DEA	dsp	DigitalFilterBubble::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x10515E1E	dsp	DigitalFilterBubble::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x10515E22	dsp	DigitalFilterBubble::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x10515E26	dsp	DigitalFilterBubble::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x10515E28	dsp	DigitalFilterBubble::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10516468	dsp	DigitalFilterBubble::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x1051788A	dsp	DigitalFilterToyCamera::ctor	C	stores vtable 0x10645A88; built at DigitalFilterService+0x40C by 0x103AA3CA; filter id 0; 
+0x10645A88	dsp	vtbl_DigitalFilterToyCamera	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x40C
+0x105178CC	dsp	DigitalFilterToyCamera::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x10517900	dsp	DigitalFilterToyCamera::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x10517904	dsp	DigitalFilterToyCamera::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x10517908	dsp	DigitalFilterToyCamera::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x1051790A	dsp	DigitalFilterToyCamera::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10517B00	dsp	DigitalFilterToyCamera::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x10541468	dsp	DigitalFilterSoftFocus::ctor	C	stores vtable 0x1064ACC4; built at DigitalFilterService+0x444 by 0x103AA3CA; filter id 5; 
+0x1064ACC4	dsp	vtbl_DigitalFilterSoftFocus	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x444
+0x105414A6	dsp	DigitalFilterSoftFocus::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x105414DA	dsp	DigitalFilterSoftFocus::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x105414DE	dsp	DigitalFilterSoftFocus::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x105414E2	dsp	DigitalFilterSoftFocus::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x105414E4	dsp	DigitalFilterSoftFocus::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10541622	dsp	DigitalFilterSoftFocus::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x10541AB2	dsp	DigitalFilterHighContrast::ctor	C	stores vtable 0x1064AE34; built at DigitalFilterService+0x478 by 0x103AA3CA; filter id 4; 
+0x1064AE34	dsp	vtbl_DigitalFilterHighContrast	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x478
+0x10541AF0	dsp	DigitalFilterHighContrast::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x10541B24	dsp	DigitalFilterHighContrast::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x10541B28	dsp	DigitalFilterHighContrast::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x10541B2C	dsp	DigitalFilterHighContrast::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x10541B2E	dsp	DigitalFilterHighContrast::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10541C7E	dsp	DigitalFilterHighContrast::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x1054166E	dsp	DigitalFilterColor::ctor	C	stores vtable 0x1064AD44; built at DigitalFilterService+0x4AC by 0x103AA3CA; filter id 3; 
+0x1064AD44	dsp	vtbl_DigitalFilterColor	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x4AC
+0x105416AC	dsp	DigitalFilterColor::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x105416E0	dsp	DigitalFilterColor::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x105416E4	dsp	DigitalFilterColor::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x105416E8	dsp	DigitalFilterColor::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x105416EA	dsp	DigitalFilterColor::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10541828	dsp	DigitalFilterColor::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x10541874	dsp	DigitalFilterFishEye::ctor	C	stores vtable 0x1064ADBC; built at DigitalFilterService+0x4E0 by 0x103AA3CA; filter id 9; 
+0x1064ADBC	dsp	vtbl_DigitalFilterFishEye	C	cfront vtable, 6 slots; owner object at DigitalFilterService+0x4E0
+0x105418B2	dsp	DigitalFilterFishEye::dtor	C	slot1 (dtor), resets vptr, calls base dtor
+0x105418E6	dsp	DigitalFilterFishEye::Init	L	slot2, called for every filter by DigitalFilterService::Init 0x103AA7BC
+0x105418EA	dsp	DigitalFilterFishEye::Start	L	slot3, called for every filter by DigitalFilterService::Start 0x103AA93C
+0x105418EE	dsp	DigitalFilterFishEye::Stop	L	slot4, called for every filter by DigitalFilterService::Stop 0x103AAF92
+0x105418F0	dsp	DigitalFilterFishEye::Execute	C	slot5, called by DigitalFilterService::OnMessage 0x103AB204 with (req,msg) on msg 0x1100001
+0x10541A66	dsp	DigitalFilterFishEye::Release	L	slot6, frees work buffers (0x104E0BA6) with the class tag string
+0x103AA3CA	dsp	DigitalFilterService::ctor	C	0x588-byte object; builds all filter objects as members (+0x40 Miniature … +0x4E0 FishEye, +0x514 CombineHighDynamicRangeImage); vtables 0x105E0614/064C/0664; called from 0x103A3B16 at boot (all scenarios)
+0x103AA5C0	dsp	DigitalFilterService::dtor	C	vtable 0x105E0614 slot1; destroys members in reverse
+0x105E0614	dsp	vtbl_DigitalFilterService	C	slots dtor,Init 0x103AA7BC,Start 0x103AA93C,Stop 0x103AAF92,OnCancelMsg 0x103AB0A2,OnMessage 0x103AB204
+0x103AA7BC	dsp	DigitalFilterService::Init	C	calls slot2 of every member filter; runs at boot (coverage: all scenarios)
+0x103AA93C	dsp	DigitalFilterService::Start	C	calls slot3 of every member filter; runs at boot (coverage: all scenarios)
+0x103AAF92	dsp	DigitalFilterService::Stop	L	calls slot4 of every member filter
+0x103AB0A2	dsp	DigitalFilterService::OnCancelMsg	L	msg 0x110000E and 0x3020001-8/0x3050001-5/0x3070001-6/0x20B0001 -> SetCancel 0x103AB52A
+0x103AB204	dsp	DigitalFilterService::OnMessage	C	msg 0x1100001: req=msg+4, req+0 = filter id -> jump table 0x105E0684 -> member; ids 0x12/0x13 -> FilterDustAlart; replies 0x1100004 (started) / 0x1100001 (done); msg 0x1100003 -> CombineHighDynamicRangeImage 0x10517B8A; after the filter runs AfterCare (0x104FBF86, slot5)
+0x105E0684	dsp	tbl_DigitalFilterService_id_jump	C	22 entries, filter id -> member: 0 ToyCamera,1 Monotone,2 Retro,3 Color,4 HighContrast,5 SoftFocus,6 ExtractColor,7 Cross,8 WaterColor,9 FishEye,10 Pastel,11/15 Custom,12 Miniature,13 Hdr,14 BaseMake,16 AfterCare,20 FreeRectRotation,21 Bubble,17-19 base
+0x103AB4CC	dsp	DigitalFilterService::ResetScales	L	Retro+0x38 = 0x100, AfterCare+0x3C = 0x100 (called when req+0xC==1)
+0x103AB4FC	dsp	DigitalFilterService::IsCancelled	C	reads +0x57C under lock 0x101AEE1E/0x101AEE32
+0x103AB52A	dsp	DigitalFilterService::SetCancel	C	writes +0x57C under lock
+0x10646044	dsp	vtbl_CombineHighDynamicRangeImage	C	at DigitalFilterService+0x514; slots dtor 0x10517B4C, 0x10517B80, 0x10517B84, 0x10517B88, Execute 0x1050625E(base), Release 0x1051913E
+0x10517B8A	dsp	CombineHighDynamicRangeImage::Execute	C	called directly by DigitalFilterService::OnMessage on msg 0x1100003 (this+0x514, req, msg); tag string at 0x10517B8A
+0x10517B4C	dsp	CombineHighDynamicRangeImage::dtor	C	vtable 0x10646044 slot1
+0x1051913E	dsp	CombineHighDynamicRangeImage::Release	L	vtable 0x10646044 slot6, tagged
+0x10504720	dsp	DigitalFilterServiceBase::Req400D_10E0002	L	sends msg 0x10E0002 (svc at this+0x10, engine block 0x400D0000 via 0x103A6B9A) and waits on this+0x20/0x24; used by WaterColor
+0x10504818	dsp	DigitalFilterServiceBase::ReqImgProc_10E8002b	G	msg 0x10E8002 to this+0x0C (0x40060000 image processor, handler 0x103B6E96); no static callers
+0x105049BC	dsp	DigitalFilterServiceBase::ReqImgProc_10E8002	L	msg 0x10E8002 to this+0x0C (0x40060000 image processor service 0x103B6E96)
+0x10504A6A	dsp	DigitalFilterServiceBase::ReqImgProc_10E8001	L	msg 0x10E8001 (0x40060000 image processor, probably blit/copy)
+0x10504B50	dsp	DigitalFilterServiceBase::FillYCbCr	L	msg 0x10E8003 three times with plane addresses from 0x103A3732/374E/37AA (Y/Cb/Cr of image desc)
+0x10504D0C	dsp	DigitalFilterServiceBase::FillChroma	C	(this,img,cb,cr): msg 0x10E8003 (fill) on the Cb plane (0x103A374E) with cb and the Cr plane (0x103A37AA) with cr; Monotone toning uses it
+0x10504E46	dsp	DigitalFilterServiceBase::ReqResizer_708002	L	msg 0x708002 to this+0x08 (a resizer service: 0x103ABAFA or map-play's ResizerService 0x103B0FC6; block 0x400F0000); used by Miniature, Cross, Hdr, Pastel, Bubble, SoftFocus engine
+0x10504F04	dsp	DigitalFilterServiceBase::ReqResizer_708003	L	msg 0x708003 to resizer service; used by WaterColor
+0x10504FFC	dsp	DigitalFilterServiceBase::ResizerYccToRgbLut	C	msg 0x708004 to resizer service: built-in YCbCr->RGB matrix (0x100,0,0x167 / 0x100,-0x58,-0xB7 / 0x100,0x1C6,0; 1/256) plus up to 3 per-channel LUT pointers (stack args; flag byte per non-null LUT); used by Retro, Miniature, Custom steps
+0x105051C8	dsp	DigitalFilterServiceBase::ResizerRgbToYccLut	C	msg 0x708004: BT.601 RGB->YCbCr (0x4C,0x96,0x1D / -0x2B,-0x55,0x80 / 0x80,-0x6B,-0x15) plus optional per-channel LUTs; pairs with 0x10504FFC
+0x10505362	dsp	DigitalFilterServiceBase::ResizerMatrix	L	msg 0x708004 with a caller-supplied 3x3 matrix block (DigitalFilterColor via 0x105003CC)
+0x105054B8	dsp	DigitalFilterServiceBase::CopyImage	C	(this,src,dst): msg 0x708005 with scale 0x100/0x100 (1:1) to the resizer service; every filter copies its input to a work buffer and back with it
+0x1050555C	dsp	DigitalFilterServiceBase::RemapImage	L	tagged "(DigitalFilterServiceBase)"; allocs work buffers, calls 0x105075F6/0x105075CE (distortion map) and 0x1050572A (msg 0x708001); used by Custom distortion and Bubble
+0x1050572A	dsp	DigitalFilterServiceBase::ReqResizer_708001a	L	msg 0x708001 to resizer service
+0x1050582C	dsp	DigitalFilterServiceBase::ReqResizer_708001b	L	msg 0x708001; used by Cross and FreeRectRotation
+0x10505920	dsp	DigitalFilterServiceBase::ReqResizer_708001c	L	msg 0x708001; used by Miniature, Hdr, SoftFocus engine
+0x10505A0E	dsp	dfb_median3x3_u8	G	CPU loop over 3x3 neighbourhood of an 8-bit plane, sorts with 0x1050621E
+0x10505AF8	dsp	dfb_plane_filter_a	G	CPU filter with switch (jump table at 0x10505B28); used by Pastel
+0x10505CF8	dsp	dfb_plane_filter_b	G	CPU filter, 1318 B, switch tables; used by Pastel
+0x1050621E	dsp	dfb_sort_u8	C	insertion sort of n bytes in place
+0x10506260	dsp	DigitalFilterServiceBase::Req400D_10E0003a	G	msg 0x10E0003 to this+0x10; no static callers
+0x10506356	dsp	DigitalFilterServiceBase::Req400D_10E0003b	G	msg 0x10E0003; no static callers
+0x10506446	dsp	DigitalFilterServiceBase::ReqImgProc_10E8001_buf1	G	msg 0x10E8001 with temp alloc 0x105069C6/0x10506A4A; no static callers
+0x10506582	dsp	DigitalFilterServiceBase::ReqImgProc_10E8001_buf2	G	same pattern
+0x105066CA	dsp	DigitalFilterServiceBase::ReqImgProc_10E8001_buf3	G	same pattern
+0x105067DC	dsp	DigitalFilterServiceBase::ReqImgProc_10E8001_buf4	G	same pattern
+0x105068EA	dsp	DigitalFilterServiceBase::ReportProgress	C	(this,percent,msg): 10..80 % -> msg 0x1100006..0x110000D sent via the requester's vtable
+0x10506984	dsp	DigitalFilterServiceBase::CheckCancel	C	returns 1 if msg is 0x1100002 or DigitalFilterService::IsCancelled; clears +0x29; called between every step
+0x105069C6	dsp	dfb_alloc	L	wrapper of operator new 0x101AEEBC
+0x10506A4A	dsp	dfb_free	L	wrapper of operator delete 0x101AEEDC
+0x103A3732	dsp	imgdesc_Y_addr	L	image descriptor -> Y plane address (used with 0x103A374E/37AA by fill helpers) [seen elsewhere]
+0x103A374E	dsp	imgdesc_Cb_addr	L	image descriptor -> Cb plane address
+0x103A37AA	dsp	imgdesc_Cr_addr	L	image descriptor -> Cr plane address
+0x103ABAFA	dsp	ResizerServiceA::Execute	C	second resizer-type service (map-play names ResizerService 0x103B0E4C, Execute 0x103B0FC6); handles msgs 0x708001..0x708006 (sub-handlers 0x103AD828/0x103ACFEE/0x103AD056/0x103AD0BE/0x103AD126/0x103AC382), driver 0x103F2B1C, IRQ source 0x80000001 = block 0x400F0000 [seen elsewhere]
+0x103B6E96	dsp	ImgProcService::OnMessage	C	handles msgs 0x10E8001..5 -> 0x103B7010/70DA/714E, driver 0x103F3CAC (block 0x40060000) [seen elsewhere]
+0x103A6B9A	dsp	Blk400DService::OnMessage	L	handles msgs 0x10E0001..8, driver 0x103EA39E (IRQ source 0x80000003 = block 0x400D0000) [seen elsewhere]
+0x103AD0BE	dsp	ResizerServiceA::Cmd4_MatrixLut	C	msg 0x708004 -> driver 0x103F1FEA then start 0x103F2ABE
+0x103F1FEA	dsp	resizer_setup_matrix_lut	L	builds the 0x400F0000 job for msg 0x708004 (matrix + LUTs)
+0x10501C44	dsp	DigitalFilterCustom::StepInvertColor	L	Custom Execute step 1 (before 20 %); runs only if req+0x31 != 0; two tagged buffers
+0x1050192E	dsp	DigitalFilterCustom::StepHighContrast	L	step 2 (30 %); reads req+0x25; also the whole of DigitalFilterHighContrast::Execute; uses ResizerYccToRgbLut/RgbToYccLut; jump table 0x1064211C
+0x105004F8	dsp	DigitalFilterCustom::StepSoftFocus	L	step 3 (50 %); reads req+0x26; also called by DigitalFilterSoftFocus::Execute; blur via 0x10505920/0x10504E46 (resizer)
+0x1050144C	dsp	DigitalFilterCustom::StepToneBreak	L	step 4 (60 %); reads req+0x1E; table 0x1094C1F4; also called by DigitalFilterToyCamera::Execute
+0x104FF612	dsp	DigitalFilterCustom::StepShading	L	step 5 (70 %); reads req+0x1C/+0x1D (type/level); vignette tables 0x10947FF4/0x109497F4/0x10949DF4/0x1094A3F4/0x1094BBF4, jump tables 0x106420AC/0x106420C8; also called by ToyCamera
+0x1050163A	dsp	DigitalFilterCustom::StepDistortion	L	step 6 (90 %); reads req+0x2F/+0x30; constructs distortion-map objects (vtables 0x1064384C/0x10643A88/0x10643AB8) and remaps with 0x1050555C; also called by FishEye
+0x105003CC	dsp	DigitalFilterCustom::ApplyColorMatrix	L	called by DigitalFilterColor::Execute on the Custom object (Color+0x30); picks a 3x3 via jump table 0x106420E4 and calls ResizerMatrix 0x10505362
+0x10501F0C	dsp	CustomSubObj::ctor	G	vtable 0x10641BB8; built 3x by StepDistortion
+0x10502F9E	dsp	DigitalFilterMonotone::MakeMono	L	Monotone step 1 (fn split at 0x10502FA0 is the same function): allocs 2 tagged buffers, builds luma rows (0x4C,0x96,0x1E) and calls ResizerYccToRgbLut
+0x105031AE	dsp	DigitalFilterMonotone::ApplyToning	C	step 2: req+0x20 = tint -3..+3 (0xFD..0x03); per-step Cb/Cr offsets on the stack (Cb 0x24,0x1B,0x12,9,0,-10,-20.., Cr -12,-9,-6,-3,0,8,16,24,32), then FillChroma(0x80+cb, 0x80+cr)
+0x10504076	dsp	DigitalFilterRetro::ApplyCurves	L	tagged Retro step; Retro curves 0x106428AC/0x106429AC (u16x128) and 0x10642BAC/CAC/DAC (u8x256), ramp 0x106427AC
+0x1050739E	dsp	DigitalFilterWaterColor::Step	L	WaterColor step; WaterColor curves 0x106430AC/0x106431AC/0x106432AC
+0x104FC420	dsp	DigitalFilterBaseMake::Step1	G	BaseMake step (scale table 0x106412FC: 0x80..0x200)
+0x104FC63C	dsp	DigitalFilterBaseMake::Step2	G	3238-byte step, also used by WaterColor
+0x104FC22C	dsp	DigitalFilterBaseMake::Step3	G	also used by ToyCamera
+0x104FBF92	dsp	DigitalFilterAfterCare::Apply	L	AfterCare::Execute -> Apply(this, req+0x18 image desc)
+0x104FBF86	dsp	DigitalFilterAfterCare::SetParam	L	called by DigitalFilterService::OnMessage with req+0x3A before AfterCare runs
+0x105157E8	dsp	dfr_floor_to_int	L	soft-float: __itod/__muld then floor 0x105777E2 and __dtoi; used by Cross (star burst) and FreeRectRotation
+0x10515834	dsp	dfr_ceil_to_int	L	soft-float: __itod/__muld then ceil 0x10576A40 and __dtoi; used by Cross and FreeRectRotation
+0x10516488	dsp	DigitalFilterBubble::SubObj_ctor	L	vtable 0x106455AC, built by Bubble::Execute
+0x10507554	dsp	DistortMapBase::ctor	L	vtable 0x10643518; base of the distortion-map classes
+0x1050758E	dsp	DistortMap_init	G	refs 0x10643508; used by StepDistortion and Bubble
+0x105075F6	dsp	DistortMap_coord	G	372 B, called by the three Compute functions and RemapImage
+0x10507A90	dsp	DistortMapA::ctor	L	vtable 0x1064384C; Compute 0x10507AC6, second slot 0x10507FD2
+0x1050820A	dsp	DistortMapB::ctor	L	vtable 0x10643A88; Compute 0x10508240, second slot 0x1050874C; also used by Bubble
+0x105088FA	dsp	DistortMapC::ctor	L	vtable 0x10643AB8; Compute 0x10508930, second slot 0x10508E3C
+0x10507AC6	dsp	DistortMapA::Compute	G	1292 B per-pixel map, calls DistortMap_coord
+0x10508240	dsp	DistortMapB::Compute	G	same shape
+0x10508930	dsp	DistortMapC::Compute	G	same shape
+0x10519238	dsp	CombineHighDynamicRangeImage::Step_10E8002	G	HDR combine helper, calls ReqImgProc_10E8002
+0x105192CE	dsp	CombineHighDynamicRangeImage::Step2	G	called by Execute
+0x105193A8	dsp	CombineHighDynamicRangeImage::Step3	G	called by Execute
+0x1051945A	dsp	CombineHighDynamicRangeImage::Step4	G	called by Execute
+0x1051951C	dsp	CombineHighDynamicRangeImage::Step5	G	called by Execute
+0x1064608C	dsp	tbl_hdr_combine_curves	C	7 x u8x256 curves at +n*0x100, referenced only by CombineHighDynamicRangeImage::Execute, which applies them through ResizerYccToRgbLut/RgbToYccLut
+0x10642BAC	dsp	tbl_retro_curve_r	L	u8x256, peak 247; with 0x10642CAC (233) and 0x10642DAC (219); used by Retro
+0x10947FF4	dsp	tbl_custom_shading_maps	L	u8 gain ramps from 0x80 downward; 5 tables (0x10947FF4, 0x109497F4, 0x10949DF4, 0x1094A3F4, 0x1094BBF4)
+0x1094C1F4	dsp	tbl_custom_tonebreak	G	u8 ramp table used by StepToneBreak
+0x1064217C	dsp	tbl_extractcolor_params	G	6 x 0x50 records (pairs of s32 1/0x400…); used by ExtractColor
+0x103C05F4	dsp	CColorStageFront::ctor	C	called by CImageTuning::ctor 0x103C310C; decomp CColorStage_103C05F4; stage member of the image tuning object
+0x103C063C	dsp	CColorStageFront::dtor	C	called by CImageTuning::dtor 0x103C32A2; decomp CColorStage_103C05F4; stage member of the image tuning object
+0x103C067A	dsp	CColorStageFront::Init	C	called by CImageTuning::Init 0x103C33AA; decomp CColorStage_103C05F4; stage member of the image tuning object
+0x103C068A	dsp	CColorStageFront::Prepare	C	called by CImageTuning::Prepare 0x103C3462; decomp CColorStage_103C05F4; stage member of the image tuning object
+0x103C068E	dsp	CColorStageFront::Finish	C	called by CImageTuning::Finish 0x103C356C; decomp CColorStage_103C05F4; stage member of the image tuning object
+0x103C0690	dsp	CColorStageFront::Run	G	called by CImageTuning::Run 0x103C360E; decomp CColorStage_103C05F4; Run programs 0x40100000 and 0x40100180..0x196 (tune note: 0x180 = 0502 0000 000B 041F)
+0x103C092A	dsp	CColorStageE00::ctor	C	called by CImageTuning::ctor 0x103C310C; decomp CColorStage_103C092A; stage member of the image tuning object
+0x103C0968	dsp	CColorStageE00::dtor	C	called by CImageTuning::dtor 0x103C32A2; decomp CColorStage_103C092A; stage member of the image tuning object
+0x103C09A6	dsp	CColorStageE00::Init	C	called by CImageTuning::Init 0x103C33AA; decomp CColorStage_103C092A; stage member of the image tuning object
+0x103C09B6	dsp	CColorStageE00::Prepare	C	called by CImageTuning::Prepare 0x103C3462; decomp CColorStage_103C092A; stage member of the image tuning object
+0x103C09BA	dsp	CColorStageE00::Finish	C	called by CImageTuning::Finish 0x103C356C; decomp CColorStage_103C092A; stage member of the image tuning object
+0x103C09BC	dsp	CColorStageE00::Run	G	called by CImageTuning::Run 0x103C360E; decomp CColorStage_103C092A; Run loads level entries of u8/u16 tables + a 256-byte table: 0x40100E00.., 0x40106000
+0x103C0B5C	dsp	CColorStage900::ctor	C	called by CImageTuning::ctor 0x103C310C; decomp CColorStage_103C0B5C; stage member of the image tuning object
+0x103C0B9A	dsp	CColorStage900::dtor	C	called by CImageTuning::dtor 0x103C32A2; decomp CColorStage_103C0B5C; stage member of the image tuning object
+0x103C0BD8	dsp	CColorStage900::Init	C	called by CImageTuning::Init 0x103C33AA; decomp CColorStage_103C0B5C; stage member of the image tuning object
+0x103C0BE8	dsp	CColorStage900::Prepare	C	called by CImageTuning::Prepare 0x103C3462; decomp CColorStage_103C0B5C; stage member of the image tuning object
+0x103C0BEC	dsp	CColorStage900::Finish	C	called by CImageTuning::Finish 0x103C356C; decomp CColorStage_103C0B5C; stage member of the image tuning object
+0x103C0BEE	dsp	CColorStage900::Run	G	called by CImageTuning::Run 0x103C360E; decomp CColorStage_103C0B5C; Run loads two u8 tables and a 6 x u16 set (0x40100900/0xB00 group)
+0x103C0CE4	dsp	CColorStageMatrix::ctor	C	called by CImageTuning::ctor 0x103C310C; decomp CColorStage_103C0CE4; stage member of the image tuning object
+0x103C0D6C	dsp	CColorStageMatrix::dtor	C	called by CImageTuning::dtor 0x103C32A2; decomp CColorStage_103C0CE4; stage member of the image tuning object
+0x103C0DAA	dsp	CColorStageMatrix::Init	C	called by CImageTuning::Init 0x103C33AA; decomp CColorStage_103C0CE4; stage member of the image tuning object
+0x103C0DBA	dsp	CColorStageMatrix::Prepare	C	called by CImageTuning::Prepare 0x103C3462; decomp CColorStage_103C0CE4; stage member of the image tuning object
+0x103C0DBE	dsp	CColorStageMatrix::Finish	C	called by CImageTuning::Finish 0x103C356C; decomp CColorStage_103C0CE4; stage member of the image tuning object
+0x103C0DC0	dsp	CColorStageMatrix::Run	C	called by CImageTuning::Run 0x103C360E; decomp CColorStage_103C0CE4; Run 0x103C0DC0: base x look x saturation x hue matrices (0x103C1180) -> 0x40100402.. and RGB->YCbCr 0x40100B02.. (hue rotates chroma rows)
+0x103C154C	dsp	CColorStageSharpness::ctor	C	called by CImageTuning::ctor 0x103C310C; decomp CColorStage_103C154C; stage member of the image tuning object
+0x103C158A	dsp	CColorStageSharpness::dtor	C	called by CImageTuning::dtor 0x103C32A2; decomp CColorStage_103C154C; stage member of the image tuning object
+0x103C15C8	dsp	CColorStageSharpness::Init	C	called by CImageTuning::Init 0x103C33AA; decomp CColorStage_103C154C; stage member of the image tuning object
+0x103C15D8	dsp	CColorStageSharpness::Prepare	C	called by CImageTuning::Prepare 0x103C3462; decomp CColorStage_103C154C; stage member of the image tuning object
+0x103C15DC	dsp	CColorStageSharpness::Finish	C	called by CImageTuning::Finish 0x103C356C; decomp CColorStage_103C154C; stage member of the image tuning object
+0x103C15DE	dsp	CColorStageSharpness::Run	L	called by CImageTuning::Run 0x103C360E; decomp CColorStage_103C154C; Run programs 0x40100800 group and LUTs 0x40103000/4000/5000; tune note: sharpness changes only 0x40105000/0x40105800
+0x103C4390	dsp	CColorStage300::ctor	C	called by CImageTuning::ctor 0x103C310C; decomp CColorStage_103C4390; stage member of the image tuning object
+0x103C43CE	dsp	CColorStage300::dtor	C	called by CImageTuning::dtor 0x103C32A2; decomp CColorStage_103C4390; stage member of the image tuning object
+0x103C440C	dsp	CColorStage300::Init	C	called by CImageTuning::Init 0x103C33AA; decomp CColorStage_103C4390; stage member of the image tuning object
+0x103C441C	dsp	CColorStage300::Prepare	C	called by CImageTuning::Prepare 0x103C3462; decomp CColorStage_103C4390; stage member of the image tuning object
+0x103C4420	dsp	CColorStage300::Finish	C	called by CImageTuning::Finish 0x103C356C; decomp CColorStage_103C4390; stage member of the image tuning object
+0x103C4422	dsp	CColorStage300::Run	G	called by CImageTuning::Run 0x103C360E; decomp CColorStage_103C4390; Run loads three u16 tables: 0x40100300 group (0880 0808 0FFF 4004)
+0x103C450E	dsp	CColorStage700::ctor	C	called by CImageTuning::ctor 0x103C310C; decomp CColorStage_103C450E; stage member of the image tuning object
+0x103C454C	dsp	CColorStage700::dtor	C	called by CImageTuning::dtor 0x103C32A2; decomp CColorStage_103C450E; stage member of the image tuning object
+0x103C458A	dsp	CColorStage700::Init	C	called by CImageTuning::Init 0x103C33AA; decomp CColorStage_103C450E; stage member of the image tuning object
+0x103C459A	dsp	CColorStage700::Prepare	C	called by CImageTuning::Prepare 0x103C3462; decomp CColorStage_103C450E; stage member of the image tuning object
+0x103C459E	dsp	CColorStage700::Finish	C	called by CImageTuning::Finish 0x103C356C; decomp CColorStage_103C450E; stage member of the image tuning object
+0x103C45A0	dsp	CColorStage700::Run	G	called by CImageTuning::Run 0x103C360E; decomp CColorStage_103C450E; Run programs 0x40100700/0x902 groups
+0x103C46F8	dsp	CColorStageNull::ctor	C	called by CImageTuning::ctor 0x103C310C; decomp CColorStage_103C46F8; stage member of the image tuning object
+0x103C4736	dsp	CColorStageNull::dtor	C	called by CImageTuning::dtor 0x103C32A2; decomp CColorStage_103C46F8; stage member of the image tuning object
+0x103C4774	dsp	CColorStageNull::Init	C	called by CImageTuning::Init 0x103C33AA; decomp CColorStage_103C46F8; stage member of the image tuning object
+0x103C4784	dsp	CColorStageNull::Prepare	C	called by CImageTuning::Prepare 0x103C3462; decomp CColorStage_103C46F8; stage member of the image tuning object
+0x103C4788	dsp	CColorStageNull::Finish	C	called by CImageTuning::Finish 0x103C356C; decomp CColorStage_103C46F8; stage member of the image tuning object
+0x103C478A	dsp	CColorStageNull::Run	C	vtable slot; decomp CColorStage_103C46F8; Run 0x103C478A is empty
+0x103C47AA	dsp	CColorStageTone::ctor	C	called by CImageTuning::ctor 0x103C310C; decomp CColorStage_103C47AA; stage member of the image tuning object
+0x103C4808	dsp	CColorStageTone::dtor	C	called by CImageTuning::dtor 0x103C32A2; decomp CColorStage_103C47AA; stage member of the image tuning object
+0x103C4846	dsp	CColorStageTone::Init	C	called by CImageTuning::Init 0x103C33AA; decomp CColorStage_103C47AA; stage member of the image tuning object
+0x103C4856	dsp	CColorStageTone::Prepare	C	called by CImageTuning::Prepare 0x103C3462; decomp CColorStage_103C47AA; stage member of the image tuning object
+0x103C485A	dsp	CColorStageTone::Finish	C	called by CImageTuning::Finish 0x103C356C; decomp CColorStage_103C47AA; stage member of the image tuning object
+0x103C485C	dsp	CColorStageTone::Run	C	called by CImageTuning::Run 0x103C360E; decomp CColorStage_103C47AA; Run 0x103C485C builds tone LUT 0x4010C000 (0x103C4CA4), roll-off 0x4010A000 (0x103C4BD6) and Cross Processing LUTs 0x4010D000/E000/F000
+0x103C310C	dsp	CImageTuning::ctor	C	constructs the 9 colour stages (ctors 0x103C05F4…0x103C47AA); called by 0x103C7832; runs at boot in all scenarios
+0x105E4A5C	dsp	vtbl_CImageTuning	C	slots dtor 0x103C32A2, Init 0x103C33AA, Prepare 0x103C3462, Finish 0x103C356C, Run 0x103C360E (+0x28, called by the YCC service 0x103A7726 when job+0x81)
+0x103C32A2	dsp	CImageTuning::dtor	C	calls every stage dtor
+0x103C33AA	dsp	CImageTuning::Init	C	calls every stage Init; all scenarios
+0x103C3462	dsp	CImageTuning::Prepare	C	calls every stage Prepare; all scenarios
+0x103C356C	dsp	CImageTuning::Finish	C	calls every stage Finish
+0x103C360E	dsp	CImageTuning::Run	C	(this, T tuning struct, req+0x1B98, job+0x8C, job+0xA0): reads T+0x04 sharp, +0x08 contrast, +0x0C sat, +0x10 hue, +0x14/+0x18 (level index = T18+(sharp-4)*2+(T14-2)*4), +0x3C tone idx, +0x78, +0x7C key, +0x80, +0x94 cross process; change flags 0xC00061DC..; runs every stage Run; per shot in shoot_three/cp3/mono
+0x103C411A	dsp	CImageTuning::SelectColorDesc	C	calls 0x103C41FE(tone idx) and stores the descriptor for CColorStageMatrix::Run; RAM descriptor tables 0xC00636C4…0xC0063A68, jump table 0x105E4B00
+0x103C41FE	dsp	colormath_select_desc	C	decomp name; tone index -> RAM colour descriptor 0xC0063824+n*0x24 (index 5 -> descriptor 7)
+0x103C4246	dsp	CImageTuning::SelectLevelParams	L	level = sum of CColorLevels (arg+0x26..) - 16, clamped 0..0x6F; reads six u16 tables 0x105E3524+n*0x380 (4 banks x 0x70 levels, bank from arg+0x64 via jump tables 0x105E4B2C/0x105E4B3C); probably ISO-dependent NR/edge parameters
+0x103C1180	dsp	colormath_mat3_mul	C	decomp name; 3x3 Q13 multiply, rounded
+0x103C1228	dsp	colormath_mat3_mul_u	C	decomp name; 3x3 multiply /8192 truncating
+0x103C1406	dsp	CColorStageMatrix::BuildYccMatrix	L	called by Run 0x103C0DC0 (8 hits per scenario); result goes to 0x40100B02.. (tune note: hue rotates chroma rows)
+0x103C4CA4	dsp	CColorStageTone::BuildToneLut	C	6112 B; builds 0x4010C000 from the contrast step: 80-knot x axis 0x105E4D70, curve pointer tables 0x105E5414/0x105E5448 (13 entries: B,D,A,C 80-knot curves 0x1062B2C2/B362/B402/B4A2), weights 0x105E547C, gammas 0x106252C2/0x106262C2/0x106272C2/0x106292C2
+0x103C4BD6	dsp	CColorStageTone::BuildRolloffLut	C	picks one of 9 u16x4096 roll-off tables 0x1062B542+n*0x2000 for 0x4010A000
+0x103C4BBE	dsp	CColorStageTone::SetParam10	C	decomp: setters for +0x10..+0x1C (0x103C4BBE/C4/CA/D0)
+0x104FB9C8	dsp	lut_xor_scramble	C	(obj{key,+4,+8}, src, dst, key): copies w*h/… words XORing with key and a counter stepping 0x15E6B7; CImageTuning::Run calls it twice around the 4096-byte LUT at this+0x2364 with key T+0x5C (obj at this+0x358)
+0x103C1952	dsp	CColorDb::Instance	C	singleton at 0xC005688C, built once by 0x103C215A (guard 0xC0056B00)
+0x103C215A	dsp	CColorDb::ctor	C	29 entries -> RAM records 0xC005673C+11n (11-byte Image Tone/Custom Image defaults) and 0xC005687B/80/85 (5-byte)
+0x103C1998	dsp	CColorDb::GetSaturation	C	record byte 1 -> store k1 (0x103E5FA4)
+0x103C19AE	dsp	CColorDb::GetHue	C	record byte 2 -> store k2
+0x103C19C4	dsp	CColorDb::GetSharpness	C	record byte 3 -> store k4
+0x103C19F0	dsp	CColorDb::GetParam5	C	record byte 4 -> store k5 (T+0x78)
+0x103C19DA	dsp	CColorDb::GetContrast	C	record byte 5 -> store k3
+0x103C1A06	dsp	CColorDb::GetKey	C	record byte 6 -> store k8 (T+0x7C)
+0x103C1A1C	dsp	CColorDb::GetParam9	L	record byte 7 -> store k9 (T+0x80)
+0x103C1A32	dsp	CColorDb::GetToneIndex	C	record byte 8 -> store k0 (T+0x3C), 0..6 = Natural, Bright, Portrait, Landscape, Vibrant, Muted, Monochrome
+0x103C1A48	dsp	CColorDb::GetParam6	C	record byte 9 -> store k6
+0x103C1A5E	dsp	CColorDb::GetParam7	C	record byte 10 -> store k7
+0x103C1984	dsp	CColorDb::GetByte0	C	record byte 0, no callers
+0x103C1A74	dsp	CColorDb::GetAux	L	second (5-byte) record getter; used by 0x104E16B2
+0xC005673C	dsp	g_ColorDb_records	C	RAM (initialised data): 29 x 11 bytes; rec 0..6 = tones 0..6 (Natural sharp3; Bright sharp5 con5; Portrait all 4; Landscape sharp5 con5; Vibrant all 4; Muted sharp2 p5=8 con1; Monochrome filter0), rec 7..28 per scene mode with tone index in byte 8 (dumped from the simulator at boot)
+0x103E5FA4	dsp	store_load_tone_defaults	C	(?, req): copies CColorDb entry 1 (Bright = factory default) bytes into store params k0..k9 via 0x103787B0; called by BackEndContractor 0x103D507A and 0x103E54FC
+0x103DFEA4	dsp	BackEnd_fill_tuning_struct	C	fills T = req+0x1AF8 from the settings store (tune agent's map): k0->T+3C, k1->T+0C, k2->T+10, k3->T+08, k4->T+04, k5->T+78, k8->T+7C, k9->T+80, setting 0x9E->T+94 (Cross Processing), 0xAD->T+14, 0x50->T+0, 0x64->T+1C
+0x103787C6	dsp	store_get_tone_param	C	(store,k) -> byte store+0x9C+k (tune agent)
+0x103787B0	dsp	store_set_tone_param	L	(store,k,v) used by store_load_tone_defaults
+0x10378806	dsp	store_get_setting	C	(store,id) -> byte store+0xB2+id (tune agent)
+0x103C1AE8	dsp	CImageTuning_PreviewColor	G	called by 0x103CD542 only in tonecheck/configured_* (Custom Image screen); calls CColorStageMatrix::Run 0x103C0DC0 and 0x103C1FF0 with its own parameters
+0x103C1FF0	dsp	CImageTuning_PreviewColor_sub	G	12 hits per Custom Image screen visit (tonecheck)
+0x103C1D8C	dsp	colordb_matrix_for_exif	G	called 48x per shot by 0x1044A67C (Exif/MakerNote area); CColorDb + colormath_select_desc + colormath_mat3_mul
+0x103C2894	dsp	colordb_static_init	C	1998 B of stb immediates; writes the 29 CColorDb records 0xC005673C+11n at boot (sim -Dwatch: pc 0x103C2A32..0x103C2A54 write rec 4 at step 2.14M); the defaults per tone/scene are code immediates here, not ROM data
+0x1054AE0E	dsp	GetCrossProcess	C	decomp name; singleton 0xC00640FC, constructs CCrossProcess on first use; called by CImageTuning::Run and CColorStageTone::Run (cp3_play, menu_then_shoot)
+0x1054AE46	dsp	CCrossProcess::Select	C	(obj, mode, T): mode 0 random (rand + Box-Muller 0x1054B6D0, curve order jump 0x1064C290 by 0xC0008CEC), 1..3 presets obj+0x9C/+0xB4/+0xCC; writes T+0x3C/0C/10/78/08/04; jump table 0x1064C280; ran in cp3_play
+0x1054B6A8	dsp	xp_get_curves	C	decomp name; copies current recipe R/G/B curve pointers, clears dirty flag; called by CColorStageTone::Run
+0x1054B6D0	dsp	xp_gauss_pair	C	decomp: Box-Muller, two N(0,1) samples for Random mode
+0x1054B7B2	dsp	CCrossProcess::ctor	C	decomp; 8 preset recipes as ldi:8/stb immediates (film-sim mod hooks 0x1054BA64)
+0x1054BAF4	dsp	CCrossProcess::dtor	C	decomp; vtable 0x1064C1E4
+0x1054BB52	dsp	CCrossProcessRecipe::dtor	C	decomp; vtable 0x1064C1D4
+0x1054BB72	dsp	CCrossProcessThird::dtor	C	decomp; vtable 0x1064C1F4, never constructed
+0x1064BED4	dsp	tbl_xp_curveX	C	u8x256 strong S-curve
+0x1064BFD4	dsp	tbl_xp_curveY	C	u8x256 faded highlights (peak 210)
+0x1064C0D4	dsp	tbl_xp_curveZ	C	u8x256 lifted shadows
+0x1064C280	dsp	tbl_xp_mode_jump	C	CCrossProcess::Select mode switch
+0x1064C290	dsp	tbl_xp_random_curve_order	C	Random mode R/G/B curve permutation switch
+0x105E4AAC	dsp	tbl_xp_setting_to_mode	L	setting 0x9E (T+0x94): 0 off, 1 random, 2..4 preset 1..3 (tune agent)
+0x10621B38	dsp	tbl_cam_matrix_base	C	3x3 s16 Q13 base camera matrix (fw-tables note)
+0x10621B5C	dsp	tbl_look_matrices	C	look matrices by tone index, 0x12 apart (0x10621B5C…0x10621BDA), Q13 rows sum 8192
+0x10621BEC	dsp	tbl_saturation_ladder	C	9 x 3x3 Q13, -4..+4 (identity at 0x10621C34)
+0x105E3290	dsp	g_ColRgb2Ycc	C	decomp name; BT.601 RGB->YCbCr Q8
+0x105E32A2	dsp	g_ColYcc2Rgb	C	decomp name; BT.601 YCbCr->RGB Q8
+0x105E4D70	dsp	tbl_tone_knots_x	C	80 u16 knot x-positions 0..0xFFC (log-spaced), shared by the 80-knot curves
+0x105E5414	dsp	tbl_tone_curveA_ptrs	L	13 pointers to 80-knot curves (B,D,A,C 0x1062B2C2/B362/B402/B4A2) indexed by a contrast step; pair table 0x105E5448, weights 0x105E547C (20,19,17,16,14,13,12,11,10,9,8,8,7)
+0x1062B2C2	dsp	tbl_tone_curve80_A	C	u16 x 80, 0..4095 (also B 0x1062B362, C 0x1062B402, D 0x1062B4A2)
+0x106292C2	dsp	tbl_gamma_base	L	u16 x 4096 (fw-tables); BuildToneLut also refs 0x106252C2, 0x106262C2, 0x106272C2
+0x1062B542	dsp	tbl_rolloff_luts	C	9 x u16x4096 at +n*0x2000 picked by BuildRolloffLut
+0x105E3524	dsp	tbl_level_params	L	six u16 tables 0x105E3524+n*0x380, 4 banks x 0x70 levels; read by CImageTuning::SelectLevelParams
+0x105E340C	dsp	tbl_sharp_gain_steps	G	u16 log steps 0x20..0x100 used by CColorStageSharpness::Run

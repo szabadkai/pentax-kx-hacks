@@ -1,0 +1,16 @@
+# Stock cold boot with a card: one shot, wait for the review to end, then the Playback key: the picture is shown
+# (p1: screennail 640x480, p2/p3: the main image decoded and resized).
+at 300M shoot
+expect-file /DCIM/100_0101/IMGP0001.JPG size>500000
+wait 100M
+shot p0_before_play
+key PLAY
+wait 30M
+shot p1_play_30M
+wait 60M
+shot p2_play_90M
+wait 120M
+shot p3_play_210M
+# the playback decoded the screennail and the main image (KxJpeg decode model)
+expect-decoded 640x480
+expect-decoded 4288x2848

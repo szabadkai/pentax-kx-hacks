@@ -1,0 +1,32 @@
+# Configured camera: Digital Filter (Rec menu 2, row 2) = Toy Camera (RIGHT x2 on the strip as in cov-menu v_rec2_digital_filter_c01, OK, OK), then shoot (v2 regression).
+# The setting is not kept across power-off (K-x "Memory" default), so no reboot in between.
+at 400M key MENU
+wait 40M
+key RIGHT
+wait 40M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key RIGHT
+wait 60M
+shot df_open
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+shot df_sel
+key OK
+wait 40M
+shot df_ok1
+key OK
+wait 40M
+shot df_set
+key MENU
+wait 40M
+shot status
+# workaround (shoot agent): OK opens Select AF Point, from where the release works
+key OK
+wait 40M
+shoot 200M
+expect-files 1

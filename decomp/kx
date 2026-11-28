@@ -1,0 +1,47 @@
+#!/bin/bash
+# K-x decomp driver (run on the Mac). Builds on the Bazzite box under Wine + Softune.
+#   ./kx build           sync sources, rebuild the whole image, compare with the original
+#   ./kx infer NAME      propose externs of src/NAME.* from the firmware, add them to symbols.txt
+#   ./kx fw              build, then produce build/FWDC206B.BIN (encrypted update file) and compare
+#   ./kx progress        bytes of code that come from C
+set -e
+cd "$(dirname "$0")"
+BOX=${BOX:-kxbox}; KEY=${KEY:-$HOME/.ssh/id_ed25519}
+R="ssh -i $KEY $BOX"; RS="rsync -az -e 'ssh -i $KEY'"
+sync_up() {
+  eval $RS --delete src/ $BOX:kxdecomp/src/
+  eval $RS tools/ $BOX:kxdecomp/tools/
+  eval $RS box/ symbols.txt raw.txt $BOX:kxdecomp/
+  eval $RS analysis/insns.txt analysis/functions.txt $BOX:kxdecomp/analysis/
+}
+pull_raw() { eval $RS $BOX:kxdecomp/raw.txt raw.txt; }
+case "${1:-build}" in
+  build) sync_up; $R 'cd kxdecomp && ./inbox.sh ~/kxdecomp/build.sh'; pull_raw ;;
+  infer) eval $RS --delete src/ $BOX:kxdecomp/src/; eval $RS tools/ $BOX:kxdecomp/tools/; eval $RS box/ symbols.txt $BOX:kxdecomp/
+         $R "cd kxdecomp && ./inbox.sh 'python3 tools/cbuild.py --only $2 >/dev/null; python3 tools/infersyms.py $2'" | tee build/infer_$2.txt
+         # append only new symbols, locally (atomic small appends: safe with parallel match loops)
+         awk -v n="$2" '$NF=="new" {printf "%s %s  # inferred from %s\n", $1, $2, n}' build/infer_$2.txt | while read -r l; do
+           grep -q "^${l%% *} " symbols.txt || echo "$l" >> symbols.txt; done; rm -f build/infer_$2.txt ;;
+  fw)    sync_up; $R 'cd kxdecomp && ./inbox.sh ~/kxdecomp/build.sh' | tail -4
+         mkdir -p build; eval $RS $BOX:kxdecomp/build/kx_main.bin build/
+         python3 -c "d=open('../fw/kx103_dec.bin','rb').read(); r=open('build/kx_main.bin','rb').read(); open('build/kx_dec.bin','wb').write(r+d[0xA00000:])"
+         python3 -I ../tools/kx_fw.py encrypt build/kx_dec.bin build/FWDC206B.BIN
+         cmp build/FWDC206B.BIN "${FW_SRC:-$HOME/Downloads/KX_E103M/FWDC206B.BIN}" && echo "FWDC206B.BIN byte-identical to the Pentax release" ;;
+  progress) $R 'cat kxdecomp/build/c/holes.txt' > build/holes.txt; python3 - <<'PY'
+fs = [tuple(int(x, 16) for x in l.split()[:2]) for l in open('analysis/functions.txt')]
+hs = [(int(l.split()[0], 16), int(l.split()[0], 16) + int(l.split()[1], 16)) for l in open('build/holes.txt') if ' F_' in l]
+inside = lambda f: any(a <= f[0] and f[1] <= b for a, b in hs)
+done = [f for f in fs if inside(f)]
+tot = sum(b - a for a, b in fs)
+print('functions from C: %d of %d; bytes %d of %d (%.3f%%)' % (len(done), len(fs), sum(b - a for a, b in done), tot, 100.0 * sum(b - a for a, b in done) / tot))
+PY
+;;
+  split) python3 tools/fsplit.py ../fw/kx103_main.bin analysis/fr_ops.txt analysis/functions.txt --report | head -3
+         python3 tools/insntext.py ../fw/kx103_main.bin analysis/functions.txt.starts analysis/insns.txt ;;
+  match) eval $RS --delete src/ $BOX:kxdecomp/src/; eval $RS tools/ $BOX:kxdecomp/tools/; eval $RS box/ symbols.txt $BOX:kxdecomp/
+         $R "cd kxdecomp && ./inbox.sh '~/kxdecomp/match.sh $2'" | grep -v '^$'
+         mkdir -p build/m/$2; eval $RS "$BOX:kxdecomp/build/m/$2/$2_F_*.bin" build/m/$2/ 2>/dev/null || exit 1
+         for f in build/m/$2/$2_F_*.bin; do a=${f##*_F_}; python3 tools/mdiff.py "$f" 0x${a%.bin}; done ;;
+  fn)    A=$(printf "%08X" $(( $2 ))); $R "cd kxdecomp/asm && awk -v A='fn_$A' '/^; ==== fn_/{on=(\$3==A)} on' C_*.asm" ;;
+  *) sed -n 2,10p "$0" ;;
+esac

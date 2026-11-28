@@ -1,0 +1,5 @@
+# Continuous drive: FULL held, the body re-fires at -DshootFps (4.7) while the DSP signals ready again.
+burst 6
+expect-files 6
+burst 2                           # a second held press
+expect-files 8

@@ -1,0 +1,15 @@
+# cold boot (0x45 = FF in flash for the AUTO case), status screen, dial M, open ISO, OK
+at 420M shot a_boot
+lens kit18-55
+dial M
+wait 100M
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+wait 30M
+shot b_status
+key RIGHT
+wait 40M
+shot c_open
+key OK
+wait 40M
+shot d_closed
+end

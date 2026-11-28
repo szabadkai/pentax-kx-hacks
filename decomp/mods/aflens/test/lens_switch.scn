@@ -1,0 +1,9 @@
+# aflens lens switching (run by test/lens_switch.sh; flash: param[2] = +15 um, 7/222 = +40 um, 7/223 = -60 um).
+# Boot with lens A (msgs-lens.txt), then B, an unknown lens, no lens, A again, then a zoom (46) frame.
+at 300M lens 87 30 00 df 52 28 d6 15 f9 74 65 92 21 a8 89 60 30 01 3f 69 3b ff ff ff de 21 74 65 91 00 78 08 00 00 00 00 00 df ff de 80 00 02 00 00 00 00 00 00 00 00 02 a0 20 ee cf 68 24 54 29 f7 02 80 fe fb 09 03
+at 350M lens 87 30 01 23 52 28 d6 15 f9 74 65 92 21 a8 89 60 30 01 3f 69 3b ff ff ff de 21 74 65 91 00 78 08 00 00 00 00 00 df ff de 80 00 02 00 00 00 00 00 00 00 00 02 a0 20 ee cf 68 24 54 29 f7 02 80 fe fb 09 03
+at 400M lens none
+at 450M lens kit18-55
+at 500M send 46 87 30 00 de 52 15 b0 89 30 01 3f 69 ff 00 00 00 00
+at 600M log done
+end

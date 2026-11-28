@@ -1,0 +1,4 @@
+# Stock reference for dial.scn: the same dial change at the same step, the screen at the same step.  SIMULATION ONLY.
+at 520M dial AV
+at 622M shot after lcd
+end

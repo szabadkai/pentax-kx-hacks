@@ -1,0 +1,474 @@
+addr	chip	name	conf	evidence
+0x1038DA3A	dsp	SdHost::SetSdmaAddress	C	st r5 -> reg+0x00
+0x1038DA42	dsp	SdHost::ReturnZero_stub	G	returns 0
+0x1038DA46	dsp	SdHost::SetDmaBufferBoundary	C	BlockSize bits 14:12
+0x1038DA62	dsp	SdHost::SetBlockSize	C	BlockSize bits 11:0
+0x1038DA7E	dsp	SdHost::GetDmaBufferBoundary	C	reg 0x04 &0x7000
+0x1038DA90	dsp	SdHost::GetBlockSize	C	reg 0x04 &0xFFF
+0x1038DAA2	dsp	SdHost::SetBlockCount	C	reg 0x06
+0x1038DAAC	dsp	SdHost::GetBlockCount	C	reg 0x06
+0x1038DAB6	dsp	SdHost::SetArgument	C	reg 0x08
+0x1038DABE	dsp	SdHost::GetArgument	C	reg 0x08
+0x1038DAC6	dsp	SdHost::SetTransferMode	C	reg 0x0C &0x37
+0x1038DAD4	dsp	SdHost::GetTransferMode	C	reg 0x0C
+0x1038DAE4	dsp	SdHost::SetCommand(index,flags)	C	reg 0x0E = idx<<8|flags
+0x1038DAF8	dsp	SdHost::WriteCommandReg	C	reg 0x0E; sim log: every CMD issued at pc 1038DB00
+0x1038DB02	dsp	SdHost::GetCommandIndex	C	reg 0x0E >>8
+0x1038DB10	dsp	SdHost::GetCommandFlags	C	reg 0x0E &0xF
+0x1038DB1E	dsp	SdHost::IsRespTypeNot48Busy	G	pure test on flags (r5&3==3)
+0x1038DB36	dsp	SdHost::GetResponse0	C	reg 0x10
+0x1038DB40	dsp	SdHost::GetResponse1	C	reg 0x14
+0x1038DB4A	dsp	SdHost::GetResponse2	C	reg 0x18
+0x1038DB54	dsp	SdHost::GetResponse3	C	reg 0x1C
+0x1038DB5E	dsp	SdHost::GetBufferDataPortAddr	C	base+0x20 (DMAC source/dest)
+0x1038DB68	dsp	SdHost::IsCmdLineHigh	C	PresentState bit24
+0x1038DB7E	dsp	SdHost::IsDatLinesHigh	C	PresentState bits 23:20
+0x1038DB94	dsp	SdHost::IsDat3High	C	PresentState bit23
+0x1038DBAA	dsp	SdHost::IsDat2High	C	PresentState bit22
+0x1038DBC0	dsp	SdHost::IsDat1High	C	PresentState bit21
+0x1038DBD6	dsp	SdHost::IsDat0High	C	PresentState bit20
+0x1038DBEC	dsp	SdHost::IsCardDetectPinLevel	C	PresentState bit18
+0x1038DC02	dsp	SdHost::IsCardStateStable	C	PresentState bit17
+0x1038DC18	dsp	SdHost::IsWriteProtectPinLow	C	PresentState bit19 (inverted)
+0x1038DC2E	dsp	SdHost::IsCardInserted	C	PresentState bit16
+0x1038DC44	dsp	SdHost::IsBufferReadEnable	C	PresentState bit11
+0x1038DC5A	dsp	SdHost::IsBufferWriteEnable	C	PresentState bit10
+0x1038DC70	dsp	SdHost::IsReadTransferActive	C	PresentState bit9
+0x1038DC86	dsp	SdHost::IsWriteTransferActive	C	PresentState bit8
+0x1038DC9C	dsp	SdHost::IsDatLineActive	C	PresentState bit2
+0x1038DCB0	dsp	SdHost::IsDatInhibitClear	C	PresentState bit1 (inverted)
+0x1038DCC4	dsp	SdHost::IsCmdInhibitClear	C	PresentState bit0 (inverted)
+0x1038DCD8	dsp	SdHost::GetPresentState	C	reg 0x24 &0x1FF0F07
+0x1038DCEA	dsp	SdHost::SetHighSpeedEnable(on)	C	HostControl bit2, under lock
+0x1038DD2E	dsp	SdHost::SetDataWidth4(on)	C	HostControl bit1
+0x1038DD66	dsp	SdHost::SetLed(on)	C	HostControl bit0
+0x1038DDAA	dsp	SdHost::IsHighSpeedEnabled	C	HostControl bit2
+0x1038DDD8	dsp	SdHost::IsDataWidth4	C	HostControl bit1
+0x1038DE06	dsp	SdHost::IsLedOn	C	HostControl bit0
+0x1038DE34	dsp	SdHost::SetBusVoltage	C	PowerControl bits 3:1
+0x1038DE4E	dsp	SdHost::GetBusVoltage	C	PowerControl bits 3:1
+0x1038DE5C	dsp	SdHost::SetBusPower(on)	C	PowerControl bit0
+0x1038DE82	dsp	SdHost::IsBusPowerOn	C	PowerControl bit0
+0x1038DE96	dsp	SdHost::SetIntAtBlockGap(on)	C	BlockGapControl bit3
+0x1038DEBC	dsp	SdHost::IsIntAtBlockGap	C	BlockGapControl bit3
+0x1038DED2	dsp	SdHost::SetReadWaitControl(on)	C	BlockGapControl bit2
+0x1038DEF8	dsp	SdHost::IsReadWaitControl	C	BlockGapControl bit2
+0x1038DF0E	dsp	SdHost::StopAtBlockGapRequest	C	BlockGapControl |=1
+0x1038DF1E	dsp	SdHost::ContinueRequest	C	BlockGapControl |=2
+0x1038DF2E	dsp	SdHost::SetWakeupOnRemoval(on)	C	WakeupControl bit2
+0x1038DF54	dsp	SdHost::IsWakeupOnRemoval	C	WakeupControl bit2
+0x1038DF68	dsp	SdHost::SetWakeupOnInsertion(on)	C	WakeupControl bit1
+0x1038DF8E	dsp	SdHost::IsWakeupOnInsertion	C	WakeupControl bit1
+0x1038DFA2	dsp	SdHost::SetWakeupOnCardInt(on)	C	WakeupControl bit0
+0x1038DFC8	dsp	SdHost::IsWakeupOnCardInt	C	WakeupControl bit0
+0x1038DFDC	dsp	SdHost::SetSdclkDivider	C	ClockControl bits 15:8
+0x1038DFEE	dsp	SdHost::GetSdclkDivider	C	ClockControl >>8
+0x1038DFFC	dsp	SdHost::SetSdClockEnable(on)	C	ClockControl bit2
+0x1038E022	dsp	SdHost::IsSdClockEnabled	C	ClockControl bit2
+0x1038E036	dsp	SdHost::IsInternalClockStable	C	ClockControl bit1
+0x1038E04A	dsp	SdHost::SetInternalClockEnable(on)	C	ClockControl bit0
+0x1038E070	dsp	SdHost::IsInternalClockEnabled	C	ClockControl bit0
+0x1038E084	dsp	SdHost::SetDataTimeoutCounter	C	reg 0x2E &0xF
+0x1038E092	dsp	SdHost::GetDataTimeoutCounter	C	reg 0x2E
+0x1038E0A0	dsp	SdHost::SetResetDat(on)	C	SoftwareReset bit2
+0x1038E0C6	dsp	SdHost::IsResetDatPending	C	SoftwareReset bit2
+0x1038E0DA	dsp	SdHost::SetResetCmd(on)	C	SoftwareReset bit1
+0x1038E100	dsp	SdHost::IsResetCmdPending	C	SoftwareReset bit1
+0x1038E114	dsp	SdHost::SetResetAll(on)	C	SoftwareReset bit0
+0x1038E13A	dsp	SdHost::IsResetAllPending	C	SoftwareReset bit0
+0x1038E14E	dsp	SdHost::GetNormalIntStatus	C	reg 0x30 &0x81FF
+0x1038E160	dsp	SdHost::ClearNormalIntStatus	C	reg 0x30 W1C
+0x1038E170	dsp	SdHost::IsErrorInterrupt	C	NormalIntStatus bit15
+0x1038E186	dsp	SdHost::GetErrorIntStatus	C	reg 0x32 &0x1FF
+0x1038E198	dsp	SdHost::ClearErrorIntStatus	C	reg 0x32 W1C
+0x1038E1A8	dsp	SdHost::EnableNormalIntStatus(mask)	C	reg 0x34 |=
+0x1038E1BC	dsp	SdHost::DisableNormalIntStatus(mask)	C	reg 0x34 &=~
+0x1038E1D6	dsp	SdHost::GetNormalIntStatusEnable	C	reg 0x34
+0x1038E1E8	dsp	SdHost::EnableNormalIntSignal(mask)	C	reg 0x38 |=
+0x1038E1FC	dsp	SdHost::DisableNormalIntSignal(mask)	C	reg 0x38 &=~
+0x1038E216	dsp	SdHost::GetNormalIntSignalEnable	C	reg 0x38
+0x1038E228	dsp	SdHost::EnableErrorIntStatus(mask)	C	reg 0x36 |=
+0x1038E23C	dsp	SdHost::DisableErrorIntStatus(mask)	C	reg 0x36 &=~
+0x1038E256	dsp	SdHost::GetErrorIntStatusEnable	C	reg 0x36
+0x1038E268	dsp	SdHost::EnableErrorIntSignal(mask)	C	reg 0x3A |=
+0x1038E27C	dsp	SdHost::DisableErrorIntSignal(mask)	C	reg 0x3A &=~
+0x1038E296	dsp	SdHost::GetErrorIntSignalEnable	C	reg 0x3A
+0x1038E2A8	dsp	SdHost::GetAutoCmd12ErrStatus	C	reg 0x3C &0x9F
+0x1038E2B6	dsp	SdHost::GetBaseClockFreq	C	Capabilities bits 13:8
+0x1038E2CA	dsp	SdHost::IsTimeoutClockUnitMHz	C	Capabilities bit7
+0x1038E2DE	dsp	SdHost::GetTimeoutClockFreq	C	Capabilities bits 5:0
+0x1038E2EC	dsp	SdHost::Supports1V8	C	Capabilities bit26
+0x1038E302	dsp	SdHost::Supports3V0	C	Capabilities bit25
+0x1038E318	dsp	SdHost::Supports3V3	C	Capabilities bit24
+0x1038E32E	dsp	SdHost::SupportsSuspendResume	C	Capabilities bit23
+0x1038E342	dsp	SdHost::SupportsSdma	C	Capabilities bit22
+0x1038E356	dsp	SdHost::SupportsHighSpeed	C	Capabilities bit21
+0x1038E36A	dsp	SdHost::GetMaxBlockLength	C	Capabilities bits 17:16
+0x1038D9C8	dsp	SdHost::SdHost(ctor)	L	new(0x24) if this==0
+0x1038DA10	dsp	SdHost::~SdHost	L	delete if flag&2
+0x1038AD08	dsp	SdCard::Cmd0_GoIdleState	C	sd_send_cmd r5=0x0000; log CMD0
+0x1038AD16	dsp	SdCard::Cmd2_AllSendCid	C	r5=0x0209; log CMD2
+0x1038AD6C	dsp	SdCard::Cmd3_SendRelativeAddr	C	r5=0x031A
+0x1038AD7C	dsp	SdCard::Cmd6_SwitchFunc	C	r5=0x063A (data, PIO)
+0x1038ADE2	dsp	SdCard::Cmd7_SelectDeselect	C	r5=0x071B
+0x1038AE2A	dsp	SdCard::Cmd8_SendIfCond	C	r5=0x0802
+0x1038AE72	dsp	SdCard::Cmd9_SendCsd	C	r5=0x0909
+0x1038AEC4	dsp	SdCard::Cmd12_StopTransmission	C	r5=0x0CDB
+0x1038AEF8	dsp	SdCard::Cmd13_SendStatus	C	r5=0x0D1A
+0x1038AF2E	dsp	SdCard::Cmd16_SetBlockLen	C	r5=0x101A
+0x1038AF62	dsp	SdCard::Cmd17_ReadSingleBlock	C	r5=0x113A
+0x1038AFA6	dsp	SdCard::Cmd18_ReadMultipleBlock	C	r5=0x123A
+0x1038AFF6	dsp	SdCard::Cmd24_WriteBlock	C	r5=0x183A
+0x1038B034	dsp	SdCard::Cmd25_WriteMultipleBlock	C	r5=0x193A
+0x1038B084	dsp	SdCard::Cmd36_data	G	r5=0x243A; never runs; vendor/legacy?
+0x1038B0E8	dsp	SdCard::Cmd37(arg 1/2)	G	r5=0x251A; never runs
+0x1038B0FE	dsp	SdCard::Cmd42_LockUnlock	C	r5=0x2A3A
+0x1038B188	dsp	SdCard::Cmd55_AppCmd	C	r5=0x371A
+0x1038B19A	dsp	SdCard::Acmd6_SetBusWidth	C	CMD6 after CMD55; log ACMD6 arg=2
+0x1038B1CE	dsp	SdCard::Acmd13_SdStatus	C	r5=0x0D3A after CMD55
+0x1038B23E	dsp	SdCard::Acmd41_SdSendOpCond	C	r5=0x2902
+0x1038B28A	dsp	SdCard::Acmd42_SetClrCardDetect	C	r5=0x2A1A
+0x1038B2C2	dsp	SdCard::Acmd51_SendScr	C	r5=0x333A
+0x1038B332	dsp	MmcCard::Cmd1_SendOpCond	L	r5=0x0102 (MMC)
+0x1038B362	dsp	MmcCard::Cmd3_SetRelativeAddr	L	r5=0x031A
+0x1038B374	dsp	MmcCard::Cmd6_Switch	L	r5=0x061B (R1b)
+0x1038B3AE	dsp	MmcCard::Cmd8_SendExtCsd	L	r5=0x083A
+0x1038B426	dsp	MmcCard::Cmd14_BusTestR	L	r5=0x0E3A
+0x1038B4C4	dsp	MmcCard::Cmd19_BusTestW	L	r5=0x133A
+0x1038B55E	dsp	SdCard::Cmd23_SetBlockCount	L	r5=0x170A
+0x1038AC12	dsp	SdCard::SendCommand(cmdreg,arg,?)	C	all CMDn wrappers call it; writes Argument/TransferMode/Command
+0x1038ACC2	dsp	SdHost::WaitCmdDatInhibitClear	L	polls PresentState bits0/1
+0x1038B5C2	dsp	SdCard::ReadResponse	L	reads Resp0..3 after command
+0x1038B61A	dsp	SdCard::StoreR2Response	G	called by CMD2/CMD9 wrappers
+0x1038B67C	dsp	SdHost::SetupInterrupts	L	clears+enables int status/signal
+0x1038B6FC	dsp	SdHost::WaitCommandComplete	L	polls NormalIntStatus, 1038ABF2 timeout
+0x1038B768	dsp	SdHost::WaitTransferComplete	L	polls NormalIntStatus/IsErrorInterrupt
+0x1038B7DA	dsp	SdHost::WaitPresentStateIdle	G	polls PresentState (MMC switch)
+0x1038B836	dsp	SdHost::RecoverError	L	reads ErrorIntStatus, resets CMD/DAT
+0x1038B8EE	dsp	SdHost::RecoverError_RetryClock	G	from RecoverError
+0x1038ABF2	dsp	SdHost::TimeoutTick	G	20k hits; called from wait loops
+0x1038AB78	dsp	SdDrv::Sleep(ms)	G	calls 10389E42; used in init loops
+0x10389E42	dsp	SdDrv::GetTickOrDelay	G	8 bytes, wait-loop helper
+0x10389E4A	dsp	SdDriver::SdDriver(ctor)	L	888 B, once at boot from 1038F592; new() + CID/CSD/SCR sub-objects
+0x1038A1C2	dsp	SdDriver::~SdDriver	G	mirror of ctor (deletes same sub-objects)
+0x1038A32E	dsp	SdCard::Mount	L	called by FS 1054FD4E/1055248C; SdHost::Initialize + Identify
+0x1038A402	dsp	SdHost::InterruptHandler	C	FR int 47 handler (KxSd doc); acks NormalInt/ErrorInt
+0x1038A484	dsp	SdCard::WaitInsertEvent	G	sleep + event-flag calls 1051C1BA/1051C1FE
+0x1038A4B4	dsp	SdCard::Unmount	L	from 10552636; host init + clear card info
+0x1038A4DE	dsp	SdCard::Remount	G	never runs; same calls as Mount
+0x1038A54A	dsp	SdCard::ReadBlocks	C	from FS block driver read 1054FC68; CMD17/18 (sim log)
+0x1038A634	dsp	SdCard::WriteBlocks	C	from FS write 1054FB76; CMD24/25
+0x1038A6F2	dsp	SdCard::IsPresent	L	CardStateStable && CardInserted
+0x1038A730	dsp	SdCard::IsWriteProtected	L	CardStateStable && WP pin
+0x1038A78C	dsp	SdCard::IsBusy	G	18 B flag getter, called by write path
+0x1038A79E	dsp	SdHost::EnableCardDetectIrq(on)	L	Normal int signal enable/disable bits
+0x1038A80E	dsp	SdCard::WaitWriteDone	L	after write: clock on + CMD13 poll (1038D93C)
+0x1038A8C4	dsp	SdCard::LockUnlock	G	CMD42 + CMD16 + CMD13; never runs
+0x1038A9DA	dsp	SdCard::Cmd36Op	G	never runs
+0x1038AA24	dsp	MmcCard::InitSequence	G	never runs; MMC bus-width/HS
+0x1038AA88	dsp	SdCard::WaitCardChange	G	never runs; sleep + event flag
+0x1038B9C6	dsp	SdCard::WriteSingleBlock	L	-> PIO/DMA variant, CMD24
+0x1038B9FA	dsp	SdCard::WriteSingleBlock_PIO	L	CMD24 + PioWriteData
+0x1038BA6A	dsp	SdCard::WriteSingleBlock_DMA	C	CMD24 + DmaWriteData; ran in shoot_three
+0x1038BB60	dsp	SdCard::WriteMultiBlockChunked	L	loops 1038BACC
+0x1038BACC	dsp	SdCard::WriteMultiBlock	L	dispatch to 4 variants
+0x1038BBAC	dsp	SdCard::WriteMulti_PIO	L	CMD25+CMD12
+0x1038BC64	dsp	SdCard::WriteMulti_DMA	C	CMD25+DMA+CMD12; ran in shoot_three
+0x1038BD0A	dsp	SdCard::WriteMulti_PIO_SetCount	L	CMD23+CMD25 PIO
+0x1038BDBA	dsp	SdCard::WriteMulti_DMA_SetCount	L	CMD23+CMD25 DMA
+0x1038BE5C	dsp	SdHost::PioWriteData	L	writes BufferData port
+0x1038BF42	dsp	SdHost::DmaWriteData	L	DMAC from RAM to port 0x20
+0x1038BF88	dsp	SdHost::PioWriteSmall	G	MMC bus-test write
+0x1038C030	dsp	SdCard::WriteChunkSize	G	helper of WriteMultiBlock
+0x1038C06A	dsp	SdCard::ReadBlocksAlt	G	never runs
+0x1038C0AC	dsp	SdCard::ReadSingleBlock	L	CMD13 + PIO/DMA CMD17
+0x1038C10E	dsp	SdCard::ReadSingleBlock_PIO	L	CMD17 + PioReadData
+0x1038C184	dsp	SdCard::ReadSingleBlock_DMA	C	CMD17 + DmaReadData; ran
+0x1038C1FE	dsp	SdCard::ReadMultiBlock	L	dispatch to 4 variants
+0x1038C292	dsp	SdCard::ReadMultiBlockChunked	L	loops 1038C1FE
+0x1038C2D8	dsp	SdCard::ReadMulti_PIO	L	CMD18+CMD12
+0x1038C396	dsp	SdCard::ReadMulti_DMA	C	CMD18+DMA+CMD12; ran
+0x1038C442	dsp	SdCard::ReadMulti_PIO_SetCount	L	CMD23+CMD18
+0x1038C4FE	dsp	SdCard::ReadMulti_DMA_SetCount	L	CMD23+CMD18 DMA
+0x1038C5AA	dsp	SdHost::PioReadData	L	reads BufferData port
+0x1038C6A2	dsp	SdHost::DmaReadData	L	DMAC port->RAM
+0x1038C6E8	dsp	SdHost::PioReadRegisterData	L	ACMD51/CMD6/ACMD13 data by PIO (KxSd doc)
+0x1038C786	dsp	SdCard::ReadChunkSize	G	helper
+0x1038C7B6	dsp	SdCard::WriteChunkLimit	G	helper
+0x1038C7F8	dsp	SdCard::ReadChunkLimit	G	helper
+0x1038C83A	dsp	SdCard::UseDma	G	14 B flag getter
+0x1038C848	dsp	SdHost::ResetCmdLine	L	SetResetCmd + wait
+0x1038C888	dsp	SdHost::ResetDatLine	L	SetResetDat + wait
+0x1038C8C8	dsp	SdHost::ResetAll	L	SetResetAll + wait
+0x1038C908	dsp	SdHost::SetClock(freq)	L	divider + SD clock enable
+0x1038C960	dsp	SdHost::ComputeDivider	G	from SetClock
+0x1038C986	dsp	SdHost::StartInternalClock	L	set bit0, wait bit1 stable
+0x1038C9D8	dsp	SdHost::ClockOn	L	StartInternalClock + SDCLK enable; before every transfer
+0x1038CA02	dsp	SdHost::PowerOn	L	voltage by caps + bus power
+0x1038CAA6	dsp	SdHost::SetDataTimeout	L	from timeout clock caps
+0x1038CBE8	dsp	SdHost::Initialize	L	reset all, ints, clock, power, timeout
+0x1038CC40	dsp	SdCard::ClearCardInfo	G	resets CID/CSD/SCR helper objects
+0x1038CCE0	dsp	SdCard::Identify	L	CMD0, CMD8, ACMD41 loop, then InitSequence (log order)
+0x1038CD38	dsp	SdCard::SendIfCond	L	CMD8 wrapper
+0x1038CD96	dsp	SdCard::InitSequence	L	CID,RCA,CSD,SCR,CMD6,ACMD42/13/6 order as in sim log
+0x1038CDF2	dsp	SdCard::SendOpCondLoop_alt	G	never runs; ACMD41 loop
+0x1038CE98	dsp	SdCard::SendOpCondLoop	L	CMD55+ACMD41 until ready
+0x1038CF78	dsp	SdCard::GetCid	L	CMD2 + parse 1038D1F2
+0x1038CF9A	dsp	SdCard::GetRca	L	CMD3
+0x1038CFC6	dsp	SdCard::GetCsd	L	CMD9 + parse 1038D1C0
+0x1038CFEC	dsp	SdCard::GetScr	L	ACMD51
+0x1038D02C	dsp	SdCard::DisconnectDat3Pullup	L	ACMD42
+0x1038D060	dsp	SdCard::GetSdStatus	L	ACMD13 + parse
+0x1038D0E6	dsp	SdCard::SetBusWidth4	L	ACMD6 + HostControl width
+0x1038D182	dsp	SdCard::TrySwitchHighSpeed	L	CMD6 check/switch (log: CMD6 x3)
+0x1038D1C0	dsp	SdCard::ParseCsd	G	CSD fields
+0x1038D1F2	dsp	SdCard::ParseCid	G	CID fields
+0x1038D222	dsp	SdCard::Reselect	L	CMD7 deselect, CMD9, CMD7 (log)
+0x1038D25C	dsp	SdCard::IsSdhc	G	from Identify
+0x1038D2B8	dsp	MmcCard::SendOpCondLoop	G	CMD1 loop
+0x1038D330	dsp	MmcCard::GetCid	G	CMD2
+0x1038D352	dsp	MmcCard::SetRca	G	CMD3
+0x1038D37C	dsp	MmcCard::GetCsd	G	CMD9
+0x1038D40E	dsp	MmcCard::GetExtCsd	G	CMD8
+0x1038D46E	dsp	MmcCard::SwitchHighSpeed	G	CMD6
+0x1038D4FC	dsp	MmcCard::SetBusWidth	G	CMD6 + HostControl
+0x1038D58E	dsp	SdCard::Select	L	CMD7
+0x1038D5E0	dsp	SdCard::SetBlockLen512	L	CMD16 + SetBlockSize (log CMD16 arg=200)
+0x1038D614	dsp	SdCard::ApplyBusSpeed	G	SetClock + HighSpeed enable
+0x1038D652	dsp	SdCard::SwitchHighSpeed	L	CMD6 switch + Reselect
+0x1038D93C	dsp	SdCard::WaitReadyForData	L	CMD13 poll
+0x1038D980	dsp	SdCard::PostTransferWait	G	after multi read/write
+0x10551966	dsp	FileSys::FileSys(ctor)	C	sets vptrs 1064E34C/1064E3AC/1064E3EC, size 0x2C, mutex at +0x20
+0x105519EA	dsp	FileSys::~FileSys	L	vtable slot 1 of 1064E34C
+0x10552890	dsp	FileSys::Instance	C	singleton C006423C, guard C006425C, registers dtor; 14 callers
+0x10551A5C	dsp	FileSys::Init	L	called once at boot (2.49M) from 10552AAA
+0x10551ADC	dsp	FileSys::IsReady_stub	G	returns 1
+0x10551AE0	dsp	FileSys::WaitDrive	G	vtable slot; 101AEF1E on +0x1C
+0x10551AF2	dsp	FileSys::Open(path,mode,&fd)	C	probe: "C:\DCIM\100_1105\IMGP0001.JPG"; -> drive slot 0x20 -> po_open
+0x10551BAA	dsp	FileSys::Close(fd)	C	drive slot 0x28 -> po_close; after JPEG write
+0x10551C28	dsp	FileSys::Read(fd,buf,len)	C	slot 0x30 -> po_read; playback reads 12/2/0x11F2.. bytes
+0x10551CA4	dsp	FileSys::Write(fd,buf,len)	C	slot 0x38; probe: 0xEF80 header, then 0x503273 main = file size 5317107
+0x10551D20	dsp	FileSys::Seek(fd,off,whence)	C	slot 0x40 -> po_lseek; offsets 0, 0xEF80
+0x10551D9C	dsp	FileSys::GetFileSize(fd,&size)	L	FileInfo local + FStat, returns field -20
+0x10551DE6	dsp	FileSys::Delete(path)	L	slot 0x48 -> 1056CDCC pc_unlink; PTP DeleteObject caller 104ACB46
+0x10551E5A	dsp	FileSys::MkDir(path)	C	slot 0x50 -> pc_mkdir; probe "C:\DCIM", "C:\DCIM\100_1105"
+0x10551ECE	dsp	FileSys::RmDir(path)	L	slot 0x58 -> 1056B2E6
+0x1055203A	dsp	FileSys::Rename(old,new)	L	slot 0x60 -> 1056BBC0 (two paths)
+0x10551F42	dsp	FileSys::GetAttributes(path,&attr)	L	slot 0x68 -> 10566AE8(path,&u8)
+0x10551FCE	dsp	FileSys::SetAttributes(path,attr)	L	slot 0x70 -> 1056C834(path,u8)
+0x105520A6	dsp	FileSys::Stat(path,FileInfo*)	C	slot 0x78; probes "C:\KB492B.BIN","C:\KB492.BIN","C:\KB492C.BIN","C:\MODSET.492","C:\MISC\AUTPRINT.MRK"
+0x10552112	dsp	FileSys::FStat(fd,FileInfo*)	L	slot 0x80 -> pc_fstat
+0x10552184	dsp	FileSys::GetFreeSpace(drive,info)	C	slot 0x88 -> pc_free("C:"); called before each shot
+0x10552220	dsp	FileSys::FindFirst(dir,pattern,find)	C	slot 0x90; probe ("C:\DCIM","????????"), ("...\100_1105","????????.???")
+0x105522A8	dsp	FileSys::FindNext(find)	C	slot 0x98
+0x10552312	dsp	FileSys::FindClose(find)	C	slot 0xA0
+0x1055236E	dsp	FileSys::FindFileByPattern(dir,pattern,...)	C	slot 0xA8; playback: ("C:\DCIM\100_1105","????0001.JPG") then opens IMGP0001.JPG
+0x10552420	dsp	FileSys::SetFileTime(path,time)	G	slot 0xB0 -> 10568120/105681F8 with DateTime->DOS 1054E3C8
+0x1055248C	dsp	FileSys::Mount(drive)	C	slot 0x10 -> FatDrive::Mount -> SdCard::Mount; "C" at boot
+0x10552590	dsp	FileSys::Unmount(drive)	L	slot 0x18 -> pc_diskflush+pc_diskclose("C:",1); boot after KB492*.BIN checks
+0x10552636	dsp	FileSys::DriveOp30(drive,-1)	G	slot 0x30 on drive object; once at boot before remount
+0x10552680	dsp	FileSys::DriveOp38(drive)	G	slot 0x38 on drive object
+0x105526CA	dsp	FileSys::DriveOp58(drive,flag)	G	before Mount at boot
+0x105526F6	dsp	FileSys::DriveOp60(drive,flag)	G	after Mount at boot
+0x10552722	dsp	FileSys::DriveOp68	G	slot 0x68
+0x1055221A	dsp	FileSys::GetLastError	L	returns +0x28
+0x10552746	dsp	FileSys::GetDriveName(idx)	L	&table[idx].name
+0x10552756	dsp	FileSys::thunk_dtor	G	secondary-base thunk
+0x10552766	dsp	FileSys::CurrentDriveIndex	L	every path method calls it
+0x10552778	dsp	FileSys::GetDrive(idx)	C	returns this->drives[idx] (+0x1C)
+0x10552784	dsp	FreeSpaceInfo::FreeSpaceInfo	L	12-byte object around GetFreeSpace
+0x105527A8	dsp	FreeSpaceInfo::~FreeSpaceInfo	L	pair of 10552784
+0x105527BE	dsp	FreeSpaceInfo::TotalKB	L	(f0>>9)*f4/2
+0x105527CE	dsp	FreeSpaceInfo::FreeKB	L	(f0>>9)*f8/2
+0x105527DE	dsp	FatDrive::BuildFindPattern	L	probe: "????????", "????0001.JPG"
+0x105514A6	dsp	FileInfo::FileInfo	C	ctor (new 0x24 if null), vtable 1064E254, DateTime member 1036CAC8; ~50 callers
+0x10551510	dsp	FileInfo::~FileInfo	C	vtable 1064E254 slot 1, delete if flags&2
+0x10551548	dsp	FileInfo::SetName	G	strlen copy; called from find/stat helpers
+0x1054F0D4	dsp	FatDrive::FatDrive(ctor)	C	vptrs 1064DF78 + 1064E050 (iface 1064E28C, 22 pure virtuals)
+0x1054F124	dsp	FatDrive::~FatDrive	L	slot 1
+0x1054F22A	dsp	FatDrive::Mount(drive)	C	slot 0x10; probe "C"; -> 1054FD4E
+0x1054F238	dsp	FatDrive::Unmount(drive)	L	builds "C:", pc_diskflush + pc_diskclose(,1)
+0x1054F270	dsp	FatDrive::Open	C	-> po_open(path, 0x102=PO_RDWR|PO_CREAT, 0x80=PS_IWRITE) for write; 2 for read
+0x1054F2EC	dsp	FatDrive::Close	L	-> 1056D670 po_close
+0x1054F332	dsp	FatDrive::Read	C	-> 1056D596 po_read
+0x1054F398	dsp	FatDrive::Write	C	-> 1056D4B0 po_write
+0x1054F3FE	dsp	FatDrive::Seek	C	-> 1056D640 po_lseek
+0x1054F46E	dsp	FatDrive::Delete	L	-> pc_unlink
+0x1054F4BE	dsp	FatDrive::MkDir	C	-> pc_mkdir
+0x1054F514	dsp	FatDrive::RmDir	L	-> pc_rmdir
+0x1054F564	dsp	FatDrive::Rename	L	-> pc_mv
+0x1054F59C	dsp	FatDrive::GetAttributes	L	-> pc_get_attributes
+0x1054F5FE	dsp	FatDrive::SetAttributes	L	-> pc_set_attributes
+0x1054F654	dsp	FatDrive::Stat	C	-> 105501BC -> pc_stat
+0x1054F724	dsp	FatDrive::FStat	L	-> 10550220 -> pc_fstat
+0x1054F7DC	dsp	FatDrive::GetFreeSpace	C	-> pc_free("C:")
+0x1054F868	dsp	FatDrive::FindFirst	C	-> BuildFindPattern + 1055006A
+0x1054F8B2	dsp	FatDrive::FindNext	C	-> 10550140
+0x1054F8CE	dsp	FatDrive::FindClose	C	-> 10550044
+0x1054F8F8	dsp	FatDrive::FindFileByPattern	C	FindFirst + Open(found)
+0x1054F9F0	dsp	FatDrive::SetFileTime	G	DateTime->DOS, 10568120/105681F8
+0x1054FA4A	dsp	FatDrive::GetLastError	L	slot 0xB8 -> 1054FE64 (errno map)
+0x1054FE64	dsp	FatDrive::MapErrno	L	170 B, after every op
+0x1054FE3C	dsp	FatDrive::ModeToFlags	G	used by Open
+0x1054FF0E	dsp	FatDrive::CheckMediaPresent	L	SdCard::IsPresent; else error 0x32
+0x105501BC	dsp	FatDrive::StatImpl	L	pc_stat + strcpy name
+0x10550220	dsp	FatDrive::FStatImpl	L	pc_fstat
+0x1055006A	dsp	FatDrive::FindFirstImpl	L	memset/strcat path, DOS date conv
+0x10550140	dsp	FatDrive::FindNextImpl	L	
+0x10550044	dsp	FatDrive::FindCloseImpl	L	CheckMediaPresent + 10567FBA (pc_gdone?)
+0x1054EF6A	dsp	FatDrive::DeviceIo(drive,sector,buf,count,reading)	C	ERTFS device io callback; -> ReadSectors/WriteSectors
+0x1054FC68	dsp	FatDrive::ReadSectors	C	-> SdCard::ReadBlocks
+0x1054FB76	dsp	FatDrive::WriteSectors	C	-> SdCard::WriteBlocks (shoot only)
+0x1054FD4E	dsp	FatDrive::MountMedia	L	alloc + SdCard::Mount + 105668DE
+0x1054FD24	dsp	FatDrive::IsMediaPresent	L	ioctl path, 169 hits in shoot
+0x1054F014	dsp	FatDrive::DeviceIoctl	G	ERTFS ioctl callback (refs 1064E154)
+0x1054E2E6	dsp	FsClock::Instance	G	singleton; used for file timestamps
+0x1054E34C	dsp	FsClock::DosToDateTime	G	1036CBxx date calls; in stat/fstat/find
+0x1054E3C8	dsp	FsClock::DateTimeToDos	G	in SetFileTime path
+0x1056DAB0	dsp	rtfs_devio_xfer	L	ERTFS raw block io -> device callback
+0x1056D548	dsp	po_open	C	(path, flags 0x102, mode 0x80) = ERTFS PO_CREAT|PO_RDWR, PS_IWRITE
+0x1056D670	dsp	po_close	L	from FatDrive::Close
+0x1056D596	dsp	po_read	L	
+0x1056D4B0	dsp	po_write	L	
+0x1056D640	dsp	po_lseek	L	
+0x1056CDCC	dsp	pc_unlink	L	
+0x1056B17C	dsp	pc_mkdir	C	probe "C:\DCIM\100_1105"
+0x1056B2E6	dsp	pc_rmdir	L	
+0x1056BBC0	dsp	pc_mv	L	two paths
+0x10566AE8	dsp	pc_get_attributes	L	(path,&u8)
+0x1056C834	dsp	pc_set_attributes	L	(path,u8)
+0x1056CB8A	dsp	pc_stat	L	
+0x1056D694	dsp	pc_fstat	L	
+0x105664A6	dsp	pc_free	C	probe r4="C:"
+0x10566418	dsp	pc_diskflush	L	check_drive_name_mount, flush, release
+0x1056635E	dsp	pc_diskclose	L	(drive, clear_init=1)
+0x10565E50	dsp	rtfs_clear_errno	L	at start of every API
+0x10565E5E	dsp	rtfs_set_errno	L	(code)
+0x10565E70	dsp	get_errno	L	after failed op
+0x1056D6DA	dsp	check_drive_name_mount	L	path -> driveno, API prologue
+0x1056DB60	dsp	release_drive_mount	L	API epilogue
+0x105675AE	dsp	pc_drno2dr	G	driveno -> DDRIVE*
+0x10567582	dsp	pc_drno_to_drive_struct	G	
+0x1056C048	dsp	pc_path_to_driveno	G	
+0x1056DEB8	dsp	rtfs_port_claim_mutex	L	pair with 1056DEC6, 411/901 hits
+0x1056DEC6	dsp	rtfs_port_release_mutex	L	
+0x105668DE	dsp	pc_ertfs_mount_drive	G	from FatDrive::MountMedia
+0x10565EA0	dsp	rtfs_critical_error_handler	L	"Type A to abort R to Retry"; CRERR_* strings 1064F3A4
+0x1054DD10	dsp	pcexfat_print_format_params	L	"exFat Format Parameters", FATOffset...
+0x1044F8A4	dsp	FileService::Execute	L	= map-os task04_service_Execute; dispatch table 0x105EFEB0
+0x105EFEB0	dsp	tbl_FileService_msg	C	30 entries {u32 msg bit, u32 reply 0x10000.., s16 delta, s16 -1, fn}
+0x1044EB8E	dsp	FileService::FileService(ctor)	G	vtbl 0x105F01DC (map-os)
+0x1044F972	dsp	FileService::OnCreateImageFile	C	msg 1; probe: runs at file creation, -> Dcf::CreateImageFile
+0x1044FA6C	dsp	FileService::OnFindImageFile	L	msg 2; playback BuildFileList path; FindFileByPattern
+0x1044FACC	dsp	FileService::OnCloseImageFile	C	msg 4; after JPEG write -> Dcf::CloseImageFile
+0x1044FB7C	dsp	FileService::OnSetFileTime	G	msg 8; FStat + SetFileTime + date calls
+0x1044FD34	dsp	FileService::OnScan10	G	msg 0x10; Find* ; playback
+0x1044FDA8	dsp	FileService::OnScan20	G	msg 0x20; Find*
+0x1044FDEA	dsp	FileService::OnScan40	G	msg 0x40; Find*
+0x1044FE30	dsp	FileService::OnMsg80	G	msg 0x80
+0x104500CE	dsp	FileService::OnProtect	L	msg 0x100; SetAttributes (read-only flag)
+0x1044FF58	dsp	FileService::OnDeleteFile	L	msg 0x200; Delete/RmDir/Stat
+0x1044FFF2	dsp	FileService::OnDeleteFiles	L	msg 0x400; Delete/RmDir + progress
+0x1044FE74	dsp	FileService::OnLocate800	G	msg 0x800; FindFileByPattern
+0x1044FEE6	dsp	FileService::OnLocate1000	G	msg 0x1000; FindFileByPattern
+0x10450130	dsp	FileService::OnScan2000	G	msg 0x2000; playback
+0x104501E4	dsp	FileService::OnMsg4000	G	msg 0x4000; Delete+MkDir+GetFreeSpace
+0x10450282	dsp	FileService::OnMsg8000	G	msg 0x8000
+0x104502C0	dsp	FileService::OnMsg10000	G	msg 0x10000; delete/mkdir/free-space (bulk op)
+0x10450670	dsp	FileService::OnUpdateRemaining	C	msg 0x20000; GetFreeSpace + Dcf next number; runs before every shot
+0x104507F8	dsp	FileService::OnNewFolder	L	msg 0x40000; MkDir via Dcf
+0x104508F6	dsp	FileService::OnMsg80000	G	msg 0x80000; Find*
+0x10450974	dsp	FileService::OnMsg100000	G	msg 0x100000
+0x104509D0	dsp	FileService::OnMsg200000	G	msg 0x200000
+0x10450A56	dsp	FileService::OnMsg400000	G	msg 0x400000; signals semaphore (sync request)
+0x10450B0E	dsp	FileService::OnMountCard	C	msg 0x800000; boot: Mount "C", MkDir "C:\DCIM", scan folders (probe)
+0x10450B28	dsp	FileService::OnUnmountCard	L	msg 0x1000000; Unmount
+0x10450B42	dsp	FileService::OnRemountCard	L	msg 0x2000000; Unmount+Mount
+0x10450B66	dsp	FileService::OnNop	G	msg 0x8000000; empty, runs 6-8 times
+0x10450B88	dsp	FileService::OnGetFreeSpace	L	msg 0x4000000
+0x10450BC4	dsp	FileService::OnDriveOp38	G	msg 0x10000000
+0x10450BDE	dsp	FileService::OnDriveOp30	G	msg 0x20000000; once at boot
+0x10450BF8	dsp	FileService::MountCard	C	DriveOp58, Mount, MkDir("C:\DCIM") (probe 49.88M), DriveOp60
+0x10450DEC	dsp	FileService::UnmountCard	L	
+0x10450E78	dsp	FileService::RemountCard	L	
+0x10451882	dsp	FileService::QueryFreeSpace	C	FreeSpaceInfo + GetFreeSpace("C")
+0x10422DF2	dsp	Dcf::CreateImageFile	C	probe: folder check, scan, next number, name IMGP0001.JPG, FileSys::Open
+0x10423356	dsp	Dcf::PrepareFolder	C	decides/creates current folder (100_MMDD)
+0x1042341C	dsp	Dcf::SelectFolder	L	
+0x10423614	dsp	Dcf::CreateFolderIfNeeded	C	MakeFolderName + FileSys::MkDir
+0x10423680	dsp	Dcf::AllocNextFileNumber	L	after folder scan
+0x10426192	dsp	Dcf::ScanFolder	C	probe r6="C:\DCIM\100_1105\        .   "; FindFirst "????????.???"
+0x104271A6	dsp	Dcf::FindMaxFileNumber	C	FindFirst/FindNext/FindClose loop
+0x10427852	dsp	Dcf::MakeFolderName	C	probe -> "100_1105" (number + MMDD date)
+0x10427A54	dsp	DcfPath::SetFileName	C	strlen==12, IsValidFileName, copies at path+0x11; probe "IMGP0001.JPG"
+0x10427E6A	dsp	DcfPath::GetFullPath	C	probe -> "C:\DCIM\100_1105\IMGP0001.JPG"
+0x10427DB2	dsp	DcfPath::SetFolderName	L	
+0x10422F3A	dsp	Dcf::CloseImageFile	C	FStat + name; msg 4
+0x10422FB6	dsp	Dcf::UpdateNextNumber	L	from OnUpdateRemaining; checks folder 101
+0x10422D5C	dsp	Dcf::InitAtMount	L	boot via 1042834E
+0x10426180	dsp	Dcf::ScanAtMount	G	boot via 10428396
+0x1042442C	dsp	Dcf::FindImageFile	L	msg 2 path; FindFileByPattern (= map-play Dcf_FindImageFile)
+0x104245EC	dsp	Dcf::SetFileTime	G	msg 8 path
+0x10428CCA	dsp	DcfNameChecker::Instance	C	singleton C00572E8 (guard C00572EC)
+0x10428CFC	dsp	DcfNameChecker::IsValidFolderName	L	3 digits + 5 chars, ctype table 0x1064F5B8
+0x10428DA4	dsp	DcfNameChecker::IsValidFileName	L	12 chars, ctype table
+0x10428E80	dsp	ctype_is	G	lookup in 0x1064F5B8
+0x10428F4C	dsp	DcfLock::Unlock	G	C00572F0
+0x10428F68	dsp	DcfLock::Lock	G	C00572F0
+0x105EC580	dsp	g_DcfPathTemplate	C	" :\DCIM\        \        .   " copied to Dcf object +0x14
+0x105EC570	dsp	str_DcfAnyFile	C	"????????.???" FindFirst pattern
+0x10428194	dsp	FileService::Dcf_CreateImageFile	L	thin wrapper msg 1
+0x104281C4	dsp	FileService::Dcf_FindImageFile	L	thin wrapper msg 2 -> 0x1042442C
+0x104281F2	dsp	FileService::Dcf_CloseImageFile	L	thin wrapper msg 4
+0x10428320	dsp	FileService::Dcf_UpdateNextNumber	L	thin wrapper msg 0x20000
+0x10369628	dsp	Firmware_GetFilePrefix_sRGB	L	returns header string "IMGP" (0x1000008E)
+0x10369630	dsp	Firmware_GetFilePrefix_AdobeRGB	L	returns header string "_IGP" (0x10000093)
+0x1036960E	dsp	Firmware_GetDscModelName	G	returns "DSC_K-x"
+0x1044CDC2	dsp	ExifWriter::BuildHeader	L	called from StoreImage path 0x103B4B18 at file creation (529.6M); -> 1044CE3A
+0x10446BA2	dsp	ExifWriter::BuildIfdTree	L	shot trace: 104445FC, 104470EA (IFD0/Exif/Interop), 10447402, 10447482, 10447502, 10447532
+0x104470EA	dsp	ExifWriter::BuildMainIfds	G	calls 104401B6, 104471B6, 10447242, 104472CE, 10447364
+0x104401B6	dsp	ExifWriter::AddIfd0ExifInteropEntries	L	refs tags 0x8769 ExifIFD, 0x927C MakerNote, 0xA005 Interop; calls 1042E4D8 x221
+0x1042E41E	dsp	ExifTagTable::Instance	C	singleton 0xC0057364 (guard 0xC005736C)
+0x1042E45A	dsp	ExifIfd::AddEntry(tag,...)	L	virtual checks +0x28/+0x30 -> sub-IFD 10430E68, MakerNote 104315F8, plain 1042F272
+0x1042E4D8	dsp	ExifIfd::AddDefaultEntry(tag)	C	switch on tag range 0x0xxx/0x8xxx/0x9xxx/0xAxxx -> 1042E582/1042E5BC/1042E648/1042E90A
+0x1042E582	dsp	ExifIfd::AddDefault_0xxx	L	tag < 0x1000
+0x1042E5BC	dsp	ExifIfd::AddDefault_8xxx	C	829A type5 n1, 829D type5, 8822 type3, 8824 type2, 8827 type3, 8828 type7
+0x1042E648	dsp	ExifIfd::AddDefault_9xxx	L	ExifVersion, DateTimeOriginal, ShutterSpeedValue..., MakerNote, UserComment
+0x1042E90A	dsp	ExifIfd::AddDefault_Axxx	L	FlashpixVersion, ColorSpace, PixelX/YDimension, Interop, SensingMethod..SubjectDistanceRange
+0x1042F272	dsp	IfdEntry::Create(tag,type,count)	L	909 calls during one header build
+0x10430E68	dsp	ExifIfd::AddSubIfd	G	from AddEntry
+0x104315F8	dsp	ExifIfd::AddMakerNoteEntry	G	from AddEntry when +0x30 test true
+0x104408DE	dsp	ExifWriter::FillExifIfdValues_A	G	28 Exif tags; once per shot
+0x10440CB8	dsp	ExifWriter::FillExifIfdValues_B	G	28 Exif tags; once per shot
+0x10441224	dsp	ExifWriter::FillIfd1Thumbnail	G	JPEGInterchangeFormat; 2.9 KB; calls 1042FC6C x445
+0x10446C10	dsp	ExifWriter::WriteApp1Header	L	-> 104422AC ("Exif")
+0x104422AC	dsp	ExifWriter::PutExifSignature	L	refs "Exif" 0x105EE40A
+0x1044034A	dsp	ExifWriter::Serialize	L	runs in task 1044690E before write: TIFF header 1044C894, IFD loop 1042EF78, MakerNote 104448A6
+0x1044C894	dsp	TiffWriter::PutHeader	L	refs "MMII" (byte order), 0x105EE424
+0x1042EF78	dsp	TiffWriter::WriteIfds	L	loops IFDs -> 10441FF0/104420A6/1042F516
+0x104448A6	dsp	MakerNoteWriter::WriteEntries	L	26 tag constants, 30 calls per shot; writer counterpart of MakerNoteReader::DispatchTag 0x10438DE8
+0x1044466A	dsp	MakerNoteWriter::PutPrintIM	L	refs "PrintIM"
+0x1042FA06	dsp	MakerNoteWriter::PutAOCHeader	G	refs "MMII","AOC" (Pentax MakerNote signature)
+0x104453DC	dsp	ExifWriter::PutInteropIndex	L	refs "R98","R03"
+0x1044690E	dsp	ImageFileWriter::Execute	G	ActiveObject handler: serialize then 104422E8 -> 1044231A FileSys::Write
+0x1044231A	dsp	ImageFileWriter::WriteToFile	C	probe stack of FileSys::Write (0xEF80 header, then main JPEG)
+0x104AF404	dsp	PtpFileService::StatObject	G	FileInfo+Stat; CaptureMem tag "(PtpFileService)"
+0x104B91E4	dsp	PtpFileService::Release	G	CaptureMem_Free with tag "(PtpFileService)"
+0x104B8B18	dsp	CPtpOperationFactory::Build	L	1042 B; new+ctor of ~25 operation/handler objects, CaptureMem_Alloc tag "(CPtpOperationFactory)"
+0x104BE89E	dsp	CUsbDeviceProtocolFactory::Create	L	tag string; -> 104C1590
+0x104BEC64	dsp	CUsbDeviceProtocolFactory::Release	G	CaptureMem_Free with tag
+0x104BBF64	dsp	UsbTask::Run	G	= map-os task57_usb_Run
+0x104BAD58	dsp	MTPClassDriver::Name	G	refs "MTPClassDriver"
+0x104B1E46	dsp	PtpObjectInfo::FormatDate	L	"%04d%02d%02dT%02d%02d%02d" (PTP date string)
+0x104B216A	dsp	PtpObjectInfo::FormatDate2	L	same format
+0x104B15A0	dsp	PtpDeviceInfo::FormatVersion	G	"%1d.%02d"
+0x104AC974	dsp	PtpFileService::GetStorageFreeSpace	L	FreeSpaceInfo + FileSys::GetFreeSpace
+0x104ACB46	dsp	PtpFileService::DeleteObjectFile	L	FileSys::Delete
+0x104ACC9A	dsp	PtpFileService::GetSetProtection	L	FileSys::Get/SetAttributes
+0x104AD52A	dsp	PtpFileService::IsValidFolderName	L	DcfNameChecker wrapper
+0x104AD54C	dsp	PtpFileService::IsValidFileName	L	DcfNameChecker wrapper
+0x104ADDAA	dsp	PtpFileService::BuildObjectPath	G	11 callers; MakeFolderName/SetFileName/FindFirst
+0x104AEEBA	dsp	PtpFileService::EnsureDcimFolder	L	refs "DCIM", Stat/MkDir
+0x104D6554	dsp	DpsFile_GetName	G	PictBridge DPS file names table 0x1061590C (DDISCVRY.DPS..HRSPONSE.DPS)
+0x104C2E5C	dsp	Autorun_OpenScript	G	"C:\AUTORUN.%03d", "C:\CHKDAT.%03d"
+0x104C2ADA	dsp	Autorun_ErrorText	G	"Command Error".."Script is Finished"

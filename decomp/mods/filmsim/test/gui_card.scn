@@ -1,0 +1,7 @@
+at 450M shot card_status
+key PLAY
+wait 60M
+shot card_play
+key PLAY
+wait 30M
+end

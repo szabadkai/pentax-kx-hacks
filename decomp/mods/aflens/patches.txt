@@ -1,0 +1,6 @@
+# aflens byte patches, applied to the linked image by finish.py.   ADDR OLDHEX NEWHEX  # comment
+# NEWHEX may be {_symbol}: the symbol's 4-byte address from the linker map (build/kx.map).
+# Four sectors only: 0x102F0000, 0x104A0000, 0x10660000 (code), 0x107F0000 (checksum).
+0x104A11A8 101ae6bc {_afl_evt}           # lens event 0xA0009 (each 48): SetEventFlag call in 0x104A115E -> afl_evt (stock call, then A6)
+0x104A459A 10387582 {_afl_boot}          # boot A6 send in 0x104A448E: LDI:32 #CpuCom_SendA6 -> LDI:32 #afl_boot (same args)
+0x102F7D86 105bb8a0 {_g_afl_s4_vt}       # Setup tab 4 page ctor: vtable 0x105BB8A0 -> g_afl_s4_vt (copy with 5 overrides)

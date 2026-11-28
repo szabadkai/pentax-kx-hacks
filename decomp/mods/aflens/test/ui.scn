@@ -1,0 +1,96 @@
+# aflens UI (run by test/ui_persist.sh): configured camera, lens A (7/222) on the body, empty table.
+# MENU -> Setup tab 4 -> UP (the tab bar wraps up to the new 6th row) -> RIGHT opens the AF Fine Adjustment screen.
+at 400M key MENU
+wait 40M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 40M
+shot s4
+expect-crc lcd 0E3A5416
+key UP
+wait 30M
+shot s4row
+expect-crc lcd 34A9C35B
+key RIGHT
+wait 50M
+shot afl_0
+expect-crc lcd 3266D04D
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key LEFT
+wait 30M
+shot afl_p40
+expect-crc lcd BF954264
+key GREEN
+wait 30M
+shot afl_reset
+expect-crc lcd 3266D04D
+key LEFT
+wait 30M
+key LEFT
+wait 30M
+shot afl_m20
+expect-crc lcd 81302123
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+shot afl_p40b
+expect-crc lcd BF954264
+log OK-PRESS
+key OK
+wait 50M
+shot back_row
+expect-crc lcd 34A9C35B
+# open again, change, cancel with MENU: nothing is stored or sent
+key RIGHT
+wait 50M
+shot afl_again
+expect-crc lcd BF954264
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+shot afl_p60
+expect-crc lcd 59DB1DD4
+log MENU-PRESS
+key MENU
+wait 50M
+shot back_cancel
+expect-crc lcd 34A9C35B
+key MENU
+wait 50M
+shot after_menu   # stock also leaves the LCD unchanged here (screen 0x1A)
+log POWER-OFF
+send 70 00
+wait 60M
+shot off

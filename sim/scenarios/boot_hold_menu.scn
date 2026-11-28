@@ -1,0 +1,14 @@
+# Power on with MENU held: the firmware's 5 s version-service wait, then the Language menu
+# (the same screen as the old 41 23 00... boot; region CRC was 1C464A97 before the 2026-11-06 display fixes, see notes/kx-display.md).
+hold-at-boot MENU
+at 420M shot hold_menu_language
+expect-crc region 6F5A1FDF
+release MENU
+wait 20M
+key DOWN
+wait 30M
+key OK
+wait 40M
+shot hold_menu_after_ok
+expect-nonblank lcd
+expect-crc lcd 23E23C70            # Initial Setting after choosing the second language

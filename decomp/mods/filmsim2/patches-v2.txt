@@ -1,0 +1,11 @@
+# film-sim v2, hand-written (looks.py gen does not touch this file). ADDR OLDHEX NEWHEX  # comment
+# Stock Cross Processing (setting 0x9E != 0) overrides the white balance twice; v2 keeps both overrides only for
+# Random (0x9E = 1), so Preset 1-3 (2-4) are shot with the camera's WB like Off.
+#
+# 1. CAwb::Estimate 0x104E16B2: "if (in+0x94 != 0) in+0x20 = 0x10" (WB mode 16 = CTE). Now only when in+0x94 == 1.
+0x104E16F4 a80ce203 a81ce303  # cmp #0,r12 / beq 0x104E16FE -> cmp #1,r12 / bne 0x104E16FE
+# 2. BackEnd 0x103E54FC (per-shot settings copy), still-capture path: "if (0x9E != 0) { r0 = 1; force_wb_auto = 1;
+#    r11 = 1; tone_defaults = 1; }". The block now calls wb_keep (below), which skips force_wb_auto unless 0x9E == 1.
+0x103E5ACC c0103f80c01b3fb0 9f8c10650040971c  # ldi #1,r0 / st r0,@(r14,-32) / ldi #1,r11 / st r0,@(r14,-20) -> LDI:32 #wb_keep,R12 / CALL @R12
+# wb_keep (free flash after film_load): r0 = 1; r11 = 1; [r14-20] = 1; if (r4 == 1) [r14-32] = 1; return
+0x10650040 ffffffffffffffffffffffffffff c010c01b3fb0a814e3013f809720  # wb_keep: ldi #1,r0 / ldi #1,r11 / st r0,@(r14,-20) / cmp #1,r4 / bne +2 / st r0,@(r14,-32) / ret

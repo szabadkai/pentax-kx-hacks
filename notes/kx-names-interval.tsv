@@ -1,0 +1,21 @@
+addr	chip	name	conf	source	evidence	size	covered
+0x104D2514	dsp	DevMenu_ReleaseAging	C	interval	aging loop (obj, count, screen): waits State b0.7, per cycle sends 79 (count>0), drives 0x5A7 pins A/B and polls INT0 levels, CamLog count, sleep 100 ms; count<=0 = endless; ran in sim (out/aging2)	826	yes
+0x104CC0DA	dsp	DevMenu_ReleaseAging_Start	C	interval	calls DevMenu_ReleaseAging(count = obj+0x7C ? 0 : 100, screen 1); AUTO = 100 cycles; reached from MODSET RELEASE_AGING + a key	26	yes
+0x104CBF9C	dsp	Modset_ReleaseAging	C	interval	MODSET flag 7 (RELEASE_AGING) executor branch 0x104C9D14 -> here	?	yes
+0x104CD706	dsp	DevMenu_ReleaseAgingOnce	L	interval	calls DevMenu_ReleaseAging(count 1, no screen) when vslot+0x18(0x2F) or 0x104CF0F6	?	no
+0x103A0940	dsp	BodyCmd_SendAgingRelease	C	interval	mode 0/1/2 -> 0x10383704 (79) / 0x1038363C (78) / 0x103837C4 (7A), then event wait on +0x28; aging calls it with mode 0	170	yes
+0x10383704	dsp	CpuCom_Send79	C	interval	sends 79 00 (table 0x105DD47E); r4 = CPUCOM cmd object 0x806451D4, r5 = reply sink 0x8062A680; body answers with CPU-initiated 79 when the release is done	192	yes
+0x1038363C	dsp	CpuCom_Send78	L	interval	sends 78 00 (table 0x105DD47C)	?	no
+0x103837C4	dsp	CpuCom_Send7A	L	interval	sends 7A 00 (table 0x105DD480)	?	no
+0x1038388C	dsp	CpuCom_Send7B	C	interval	sends 7B 04 b0 b1 00 00 (b0 = mode bits, table 0x105DD482); seen 7B 04 55 64 00 00 on LV entry	270	yes
+0x1041EA40	dsp	ReleaseSync::SendReleaseRequest7B	C	interval	copies 16 B args to RS+0x2C, CpuCom_Send7B, optional 5 s wait for flag bit 2; callers CaptureProcess 0x10409006 (switch 0x105EB4A4) and 0x1040A2AE	148	yes
+0x104D3B82	dsp	DevMenu_SetAgingLinkFlag	L	interval	0x103882D2(sub 2) + 0x1038843E: sends 02 02 01 00 around the aging run	88	yes
+0x104C3EAC	dsp	Autorun_Dollar	L	interval	'$' statement: builds a generic message (id, n, args) and posts it to a service (0x104C4AEA, vslot 0x28), waits flag 0x3F; not a raw CPUCOM frame	176	no
+0x104C3764	dsp	Autorun_Percent	L	interval	'%' statement: variable assignment (=, +=, ++)	?	no
+0x1041E80C	dsp	ReleaseSync::SetReady	C	interval	also called at idle (222.48M in M mode): the DSP keeps the ready line low while idle in a shooting mode	66	yes
+0x000C7FB2	body	cpucom_after_79	C	interval	DSP cmd 79 follow-up: 0x342E2 bit 1 set, 0x3408C bit 3 clear; the body then runs one full release (sim: aging2, arm79)	14	yes
+0x000C7FCE	body	cpucom_after_7B	C	interval	DSP cmd 7B follow-up: 0x342E2 bit 3 set (unless 0x34091 bit 4); main loop 0x81F0A -> 0xB8FF8 (the SW-R release function)	28	no
+0x000A370C	body	cpucom_rx_7B	C	interval	7B data -> 0x34610..0x34613 (release mode bytes)	42	no
+0x000A2A18	body	cpucom_rx_20	C	interval	DSP cmd 20: overwrites the body switch images (PDR08 copy S+0x2C incl. SW-S/SW-R, sub-IC regs, remote SW-S/SW-R bits S+0x7C bits 2/3); no DSP send site found	?	no
+0x000342E2	body	dsp_cmd_pending	C	interval	pending bits from DSP cmds 0x78 (bit0), 0x79 (bit1), 0x7A (bit2), 0x7B (bit3); bit1 echoed in State b2.3	1	
+0x00034610	body	release_mode_7B	L	interval	7B data byte 0; main loop 0x81F22 and 0xB9704 test it	4	

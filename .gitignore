@@ -1,0 +1,37 @@
+# Supplied by you, never committed (see README)
+fw/
+ext/
+ref/
+*.BIN
+*.bin
+*.NES
+*.nes
+*.WAD
+*.wad
+*.PEF
+*.DNG
+*.img
+*.kxs
+sim/state/
+sim/base/
+
+# generated
+build/
+out/
+runs/
+logs/
+sim/build/
+sim/logs/
+sim/out/
+sim/sd/
+sim/sweep/
+decomp/analysis/
+decomp/build/
+decomp/src/
+decomp/mods/nes/gen/
+*.log
+*.dis
+*.pkl
+__pycache__/
+*.pyc
+.DS_Store

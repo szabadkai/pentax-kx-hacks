@@ -1,0 +1,20 @@
+# M (0x45 = 200): open, UP to AUTO (1F 04 FF), MENU cancel -> 0x45 must be back to 200 (1F 21 28), reopen shows fixed 200
+lens kit18-55
+dial M
+wait 100M
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+wait 30M
+key RIGHT
+wait 40M
+key UP
+wait 30M
+key MENU
+wait 40M
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+wait 30M
+key RIGHT
+wait 40M
+shot c_reopen
+key OK
+wait 40M
+end

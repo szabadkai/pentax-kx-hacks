@@ -1,0 +1,62 @@
+# The app runs ~3.5 emulated s with real-body-like periodic frames (40 State, 41 keys, 43 Ae, 53 Temperature every
+# ~1 s); a shot every 16 M (0.25 s).  Run with the camera palette model (lib.sh: -DlcdPalLock -DlcdBlink): the
+# app must show its own colours, and they must not change (blink) while the counters keep updating.  SIMULATION ONLY.
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 40M
+shot f00 lcd
+wait 16M
+shot f01 lcd
+send 40 05 00 00 00 01 00
+send 41 FF 10 FF 13 01 2E 40 E6 00 00
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+send 53 21 E3 21
+wait 16M
+shot f02 lcd
+wait 16M
+shot f03 lcd
+wait 16M
+shot f04 lcd
+wait 16M
+shot f05 lcd
+send 40 05 00 00 00 01 00
+send 41 FF 10 FF 13 01 2E 40 E6 00 00
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+send 53 21 E3 21
+wait 16M
+shot f06 lcd
+wait 16M
+shot f07 lcd
+wait 16M
+shot f08 lcd
+wait 16M
+shot f09 lcd
+send 40 05 00 00 00 01 00
+send 41 FF 10 FF 13 01 2E 40 E6 00 00
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+send 53 21 E3 21
+wait 16M
+shot f10 lcd
+wait 16M
+shot f11 lcd
+wait 16M
+shot f12 lcd
+wait 16M
+shot f13 lcd
+send 40 05 00 00 00 01 00
+send 41 FF 10 FF 13 01 2E 40 E6 00 00
+send 43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+send 53 21 E3 21
+wait 16M
+shot f14 lcd
+wait 16M
+shot f15 lcd
+wait 16M
+key MENU
+wait 40M
+shot after lcd
+expect-crc lcd F73192C9
+end

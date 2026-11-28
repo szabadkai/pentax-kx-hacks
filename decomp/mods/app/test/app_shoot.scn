@@ -1,0 +1,14 @@
+# Start the app, exit it, then shoot (step 550010880 = stock_late.scn's shot).  SIMULATION ONLY.
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 40M
+key MENU
+wait 40M
+shot after lcd
+expect-crc lcd F73192C9
+shoot
+expect-file last size>100000
+card-get last shot.jpg

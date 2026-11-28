@@ -1,0 +1,1705 @@
+addr	chip	name	conf	evidence
+0x100088E4	dsp	tbl_menu_tab_order_init	C	.data image of the 4 tab-order arrays
+0x1011E504	dsp	tbl_fonts	C	8 x 24 B font descriptors (kx-font.md)
+0x10198290	dsp	tbl_icon_ranges	C	u16 0x306, 0x384, 0x38D
+0x1019EE6C	dsp	tbl_ui_messages	C	680 msgs x 21 language ptrs (0x54 B/row); strings stored char-9; row 0 Initial Setting
+0x101AF3D4	dsp	dbg_printf	L	prints SJIS assert texts (GuiFactory, canvas)
+0x101B021C	dsp	GuiComponent::SetVisible?	G	279 calls, 132 callers
+0x101B0356	dsp	GuiPart17_Item::ctor	L	part type 17 (focusable item with pos); vtable 0x1057B290
+0x101B09A6	dsp	Canvas::AddComponent	L	7523 calls
+0x101B0A96	dsp	Canvas::SetShiftInfo	L	assert "component with shift info already set"
+0x101B0B76	dsp	GuiComponent::SetState?(a,b)	G	called after GetPart in RecMenu2 row refresh
+0x101B0C84	dsp	GuiGroup::GuiGroup	L	part type 18 (most common, no value); vtable 0x1057B3F0
+0x101B16AE	dsp	GuiComponent::Invalidate?	G	322 calls
+0x101B18EC	dsp	Drawable::SetScroll	L	assert "CDrawable answered cannot set scroll"
+0x101B19CE	dsp	GuiComponent::GuiComponent	L	root base of containers and focus items
+0x101B1B6C	dsp	Drawable::SetAttr	G	assert "CDrawable answered cannot set"
+0x101B207A	dsp	GuiPart16::ctor	L	part type 16 (GuiGroup subclass); vtable 0x1057BD18
+0x101B2130	dsp	FocusGroup::FocusFirst	L	assert "no item to focus"
+0x101B249E	dsp	Component::SetNext	L	assert "trying to put itself into Next" (sibling list)
+0x101B25D4	dsp	GuiContainer::GuiContainer	L	vtable 0x1057BEC0; base of part types 18/19
+0x101B2BA6	dsp	FocusItem::QueryDefaultFocus	L	listener(+0x28)->vslot 0x10 (screen slot 0x120)
+0x101B2BCC	dsp	FocusItem::NotifyFocusIn	L	listener->vslot 0x18(id) (+0x60: vslot 0x28)
+0x101B2C1A	dsp	FocusItem::NotifyFocusOut	L	listener->vslot 0x20(id) (+0x60: vslot 0x30)
+0x101B2C68	dsp	GuiFocusItem::GuiFocusItem	L	vtable 0x1057C048; listener +0x28 (0x101B2BA6..0x101B2C1A)
+0x101B2D68	dsp	GuiPart19::ctor	L	part type 19 (container); vtable 0x1057C1A0
+0x101B383E	dsp	Popup::SaveBackground	L	assert "no save area when popping up"
+0x101B3964	dsp	Popup::AllocSaveArea	L	assert "save area width is 0"
+0x101B3E96	dsp	GuiPopup::GuiPopup	L	part type 21; save-area code 0x101B383E; vtable 0x1057C7A0
+0x101B44E0	dsp	GuiFactory::Instance	C	singleton 0xC0009D1C, lazy init 0x101B566E
+0x101B4518	dsp	GuiFactory::RegisterInformationTable	C	SJIS assert "GuiInformationTable with same offset already registered"
+0x101B4574	dsp	GuiFactory::CreateComponent(id,x,y)	C	looks up 0x14-B record by id, switch on type 1..25 (jt 0x1057CDD0); assert "unregistered ID"
+0x101B4B7A	dsp	GuiFactory::NewPanel(rect)	L	part type 13 (row container with w/h)
+0x101B506A	dsp	GuiFactory::NewText	L	new(0x90) ctor 0x101BBAA4 + SetMessage 0x101BBD22(row,0xFF); part types 5,6,14,20
+0x101B50DC	dsp	GuiFactory::NewIcon	L	new(0x44) ctor 0x101BA876 + SetIcon 0x101BAA98(value); part types 1,2,15
+0x101B566E	dsp	GuiFactory::GuiFactory	L	called once from Instance
+0x101B572E	dsp	GuiDrawable::GuiDrawable	L	vtable 0x1057CE34; base of icon/text/rect parts
+0x101B595C	dsp	Component::SetPosition	L	called by every factory after ctor with Point(x,y)
+0x101B5D2C	dsp	GuiPart9::ctor	L	part type 9; vtable 0x1057CEC4
+0x101B5F6E	dsp	GuiPart7_ListBox::ctor	L	part type 7 (value 0x34 + size, drop-down box?); vtable 0x1057CF50; setter 0x101B66D0
+0x101B6A0A	dsp	GuiPart24::ctor	L	part type 24; vtable 0x1057CFE8
+0x101B6C00	dsp	GuiPart22::ctor	L	part type 22; vtable 0x1057D080
+0x101B6FCC	dsp	GuiRectDerived::ctor	G	vtable 0x1057D100; base of part types 9/10/11
+0x101B721A	dsp	GuiRect::GuiRect	L	part type 3 (value = palette index, size w/h); vtable 0x1057D188
+0x101B76C4	dsp	GuiPart10::ctor	L	part type 10; vtable 0x1057D234
+0x101B78D4	dsp	GuiPart12::ctor	L	part type 12; vtable 0x1057D2BC; setter 0x101B7A7E
+0x101B7B6E	dsp	GuiPart23::ctor	L	part type 23; vtable 0x1057D340
+0x101B83CA	dsp	GuiPart4_Frame::ctor	L	part type 4 (value 0xA2 + size); vtable 0x1057D3C0; setter 0x101B8654
+0x101B8988	dsp	FontDecoder::Instance	L	lazy ctor 0x101B8EC8
+0x101B89BA	dsp	FontDecoder::Init	C	service vslot 0x10, "(Font Decoder)" log tag
+0x101B8A88	dsp	FontDecoder::Term	C	"(Font Decoder)" tag, closes log
+0x101B8B2C	dsp	FontDecoder::LoadFontSet	L	called by TextRenderer ctor and 0x101B927E
+0x101B8BCC	dsp	font_glyph_offset	C	kx-font.md
+0x101B8C06	dsp	font_glyph_metric(font,glyph,flag)	C	kx-font.md A/B tables
+0x101B8C66	dsp	FontDecoder::DecodeFont(n)	L	zero-run expand 0x101B8CBC, HW decode 0x101B8D06, offsets 0x101B8E98
+0x101B8CBC	dsp	font_zero_run_expand	C	kx-font.md stage 1
+0x101B8D06	dsp	font_hw_decode	L	runs decoder 0x40090000, waits flag
+0x101B8E98	dsp	font_build_offsets	C	kx-font.md off[i]=sum(A)
+0x101B8EC8	dsp	FontDecoder::FontDecoder	L	size, bzero; called by Instance
+0x101B9082	dsp	TextRenderer::Instance	L	lazy ctor 0x101B9DC2 (reads language setting via settings_get)
+0x101B90BA	dsp	TextRenderer::DrawString	L	called by GuiText draw 0x101BC0B2/0x101BC7FA; glyph loop
+0x101B927E	dsp	TextRenderer::SetLanguage	L	called from Language screen code 0x10214358 and 0x101E5D7E
+0x101B92CC	dsp	TextRenderer::MeasureString	L	sums glyph widths 0x101B8C06; called by GuiText layout
+0x101B95F4	dsp	TextRenderer::DrawGlyphRun	L	switch 0x101B969C over 4 renderer styles
+0x101B96DC	dsp	glyph_render_style0	C	kx-font.md (outline text, 0x7F skip)
+0x101B982A	dsp	glyph_render_style1	L	kx-font.md
+0x101B993C	dsp	glyph_render_style2	L	kx-font.md
+0x101B9A4A	dsp	glyph_render_style3	L	kx-font.md
+0x101B9DC2	dsp	TextRenderer::TextRenderer	L	calls FontDecoder::Instance, settings_get
+0x101BA876	dsp	GuiIcon::GuiIcon	L	vtable 0x1057D618, size 0x44
+0x101BAA98	dsp	GuiIcon::SetIconId	L	value of part type 1/2 (icon number)
+0x101BBAA4	dsp	GuiText::GuiText	L	vtable 0x1057D6B0, size 0x90
+0x101BBD22	dsp	GuiText::SetMessage(row,lang)	L	value = ptr to tbl_ui_messages row
+0x101BC504	dsp	GuiPart8::ctor	L	part type 8; vtable 0x1057D72C; setter 0x101BC6E4
+0x101BCB5A	dsp	Scr0E80_RecMenu1::ctor	C	stores vtable 0x1059133C; App screen slot 2 (this+0x9C+4*2)
+0x101BCBD2	dsp	Scr0E80_RecMenu1::dtor	L	vtable 0x1059133C slot 0x8
+0x101BCC22	dsp	Scr0E80_RecMenu1::Enter	L	vtable 0x1059133C slot 0x68
+0x101BCDCE	dsp	Scr0E80_RecMenu1::Leave	L	vtable 0x1059133C slot 0x70
+0x101BCDDC	dsp	Scr0E80_RecMenu1::vslotD8	L	vtable 0x1059133C slot 0xD8
+0x101BCE0A	dsp	Scr0E80_RecMenu1::vslot98	L	vtable 0x1059133C slot 0x98
+0x101BCE2E	dsp	Scr0E80_RecMenu1::BuildParts	C	RegisterInformationTable(0x1057EAB8) + CreateComponent x N; ran in configured_mono,configured_tour,cp3_play,menu_then_shoot,tonecheck
+0x101BE828	dsp	Scr0E80_RecMenu1::GetDefaultFocus	L	vtable 0x1059133C slot 0x120
+0x101BE8DE	dsp	Scr0E80_RecMenu1::OnFocusIn	L	vtable 0x1059133C slot 0x128
+0x101BEB2A	dsp	Scr0E80_RecMenu1::OnFocusOut	L	vtable 0x1059133C slot 0x130
+0x101BECC2	dsp	Scr0E80_RecMenu1::OnFocusIn2	L	vtable 0x1059133C slot 0x138
+0x101BED98	dsp	Scr0E80_RecMenu1::OnKey	C	slot 0x150; dyn: requests CustomImage (configured_tour); same key template as RecMenu2
+0x101C1464	dsp	Scr01D9_RecMenu2::ctor	C	stores vtable 0x105917E4; App screen slot 3 (this+0x9C+4*3)
+0x101C14E8	dsp	Scr01D9_RecMenu2::dtor	L	vtable 0x105917E4 slot 0x8
+0x101C1538	dsp	Scr01D9_RecMenu2::Enter	L	vtable 0x105917E4 slot 0x68
+0x101C1726	dsp	Scr01D9_RecMenu2::BuildParts	C	RegisterInformationTable(0x1057F514) + CreateComponent x N; ran in cp3_play,menu_then_shoot
+0x101C35FE	dsp	Scr01D9_RecMenu2::GetDefaultFocus	L	vtable 0x105917E4 slot 0x120
+0x101C36AC	dsp	Scr01D9_RecMenu2::OnFocusIn	L	vtable 0x105917E4 slot 0x128
+0x101C39B8	dsp	Scr01D9_RecMenu2::OnFocusOut	L	vtable 0x105917E4 slot 0x130
+0x101C3BFC	dsp	Scr01D9_RecMenu2::OnFocusIn2	L	vtable 0x105917E4 slot 0x138
+0x101C3C4C	dsp	Scr01D9_RecMenu2::ApplyRow(i)	L	switch over 5 row containers 0x01D90004..08
+0x101C3D18	dsp	Scr01D9_RecMenu2::OnKey	C	slot 0x150; key 0/1->idx 0x6A, 0xC->Close(1), 0xE->Close(0x18), 0x30/0x31->MenuTabs_NextScreen, LEFT/RIGHT on tab bar 0x01D9000C -> MenuTabs_NextScreen; OK/RIGHT on 0x01D90033 -> idx 0x1D, 0x01D90050 -> 0x33; INFO -> 0x24
+0x101C409E	dsp	Scr01D9_RecMenu2::UpdateRows	L	2.4 KB, called by Enter and row handlers
+0x101C4B7A	dsp	Scr01D9_RecMenu2::FocusRow0	L	dispatched from OnFocusIn/Out 0x101C36AC/0x101C39B8
+0x101C4E20	dsp	Scr01D9_RecMenu2::FocusRow1	L	dispatched from OnFocusIn/Out 0x101C36AC/0x101C39B8
+0x101C50AC	dsp	Scr01D9_RecMenu2::FocusRow2	L	dispatched from OnFocusIn/Out 0x101C36AC/0x101C39B8
+0x101C51F2	dsp	Scr01D9_RecMenu2::FocusRow3	L	dispatched from OnFocusIn/Out 0x101C36AC/0x101C39B8
+0x101C52F2	dsp	Scr01D9_RecMenu2::FocusRow4	L	dispatched from OnFocusIn/Out 0x101C36AC/0x101C39B8
+0x101C55D6	dsp	Scr01D9_RecMenu2::FocusRow5	L	dispatched from OnFocusIn/Out 0x101C36AC/0x101C39B8
+0x101C58C0	dsp	Scr01D9_RecMenu2::FocusRow6	L	dispatched from OnFocusIn/Out 0x101C36AC/0x101C39B8
+0x101C5BB6	dsp	Scr01D9_RecMenu2::ApplyRow0	L	writes setting 0x9E from +0xA7 (Cross Processing)
+0x101C5C1E	dsp	Scr01D9_RecMenu2::ApplyRow1	L	from ApplyRow(i) 0x101C3C4C; CamSettings::Set
+0x101C5C86	dsp	Scr01D9_RecMenu2::ApplyRow2	L	from ApplyRow(i) 0x101C3C4C; CamSettings::Set
+0x101C5CEE	dsp	Scr01D9_RecMenu2::ApplyRow3	L	from ApplyRow(i) 0x101C3C4C; CamSettings::Set
+0x101C5D56	dsp	Scr01D9_RecMenu2::ApplyRow4	L	from ApplyRow(i) 0x101C3C4C; CamSettings::Set
+0x101C5DBE	dsp	Scr01D9_RecMenu2::RefreshRow0	L	called once from Enter 0x101C1538 (cp3_play), reads settings, updates row parts
+0x101C5E14	dsp	Scr01D9_RecMenu2::RefreshRow1	L	called once from Enter 0x101C1538 (cp3_play), reads settings, updates row parts
+0x101C5E7C	dsp	Scr01D9_RecMenu2::RefreshRow2	L	called once from Enter 0x101C1538 (cp3_play), reads settings, updates row parts
+0x101C62F8	dsp	Scr01D9_RecMenu2::RefreshRow3	L	called once from Enter 0x101C1538 (cp3_play), reads settings, updates row parts
+0x101C635E	dsp	Scr01D9_RecMenu2::RefreshRow4	L	called once from Enter 0x101C1538 (cp3_play), reads settings, updates row parts
+0x101C63B4	dsp	Scr01D9_RecMenu2::RefreshRow5	L	called once from Enter 0x101C1538 (cp3_play), reads settings, updates row parts
+0x101C6458	dsp	Scr01D9_RecMenu2::RefreshRow6	L	called once from Enter 0x101C1538 (cp3_play), reads settings, updates row parts
+0x101C64E2	dsp	Scr01D9_RecMenu2::DrawValueText	G	15 hits in cp3_play
+0x101C67E4	dsp	Scr01DA_RecMenu3::ctor	C	stores vtable 0x10591D90; App screen slot 4 (this+0x9C+4*4)
+0x101C6840	dsp	Scr01DA_RecMenu3::dtor	L	vtable 0x10591D90 slot 0x8
+0x101C6890	dsp	Scr01DA_RecMenu3::Enter	L	vtable 0x10591D90 slot 0x68
+0x101C69CC	dsp	Scr01DA_RecMenu3::BuildParts	C	RegisterInformationTable(0x1057FFE0) + CreateComponent x N
+0x101C77EE	dsp	Scr01DA_RecMenu3::GetDefaultFocus	L	vtable 0x10591D90 slot 0x120
+0x101C7878	dsp	Scr01DA_RecMenu3::OnFocusIn	L	vtable 0x10591D90 slot 0x128
+0x101C79DA	dsp	Scr01DA_RecMenu3::OnFocusOut	L	vtable 0x10591D90 slot 0x130
+0x101C7AD4	dsp	Scr01DA_RecMenu3::OnFocusIn2	L	vtable 0x10591D90 slot 0x138
+0x101C7B0C	dsp	Scr01DA_RecMenu3::OnSlot148	L	vtable 0x10591D90 slot 0x148
+0x101C7B6C	dsp	Scr01DA_RecMenu3::OnKey	L	vtable 0x10591D90 slot 0x150
+0x101C7EE2	dsp	Scr01DA_RecMenu3::OnSlot158	L	vtable 0x10591D90 slot 0x158
+0x101C96D2	dsp	Scr01F0_CFnMenu1::ctor	C	stores vtable 0x105920B8; App screen slot 12 (this+0x9C+4*12)
+0x101C9714	dsp	Scr01F0_CFnMenu1::dtor	L	vtable 0x105920B8 slot 0x8
+0x101C9764	dsp	Scr01F0_CFnMenu1::Enter	L	vtable 0x105920B8 slot 0x68
+0x101C987C	dsp	Scr01F0_CFnMenu1::Leave	L	vtable 0x105920B8 slot 0x70
+0x101C988A	dsp	Scr01F0_CFnMenu1::BuildParts	C	RegisterInformationTable(0x10581C98) + CreateComponent x N
+0x101CC2FE	dsp	Scr01F1_CFnMenu2::ctor	C	stores vtable 0x105922B0; App screen slot 13 (this+0x9C+4*13)
+0x101CC340	dsp	Scr01F1_CFnMenu2::dtor	L	vtable 0x105922B0 slot 0x8
+0x101CC390	dsp	Scr01F1_CFnMenu2::Enter	L	vtable 0x105922B0 slot 0x68
+0x101CC4A8	dsp	Scr01F1_CFnMenu2::Leave	L	vtable 0x105922B0 slot 0x70
+0x101CC4B6	dsp	Scr01F1_CFnMenu2::BuildParts	C	RegisterInformationTable(0x10582410) + CreateComponent x N
+0x101CEFDE	dsp	Scr01F2_CFnMenu3::ctor	C	stores vtable 0x105924D0; App screen slot 14 (this+0x9C+4*14)
+0x101CF020	dsp	Scr01F2_CFnMenu3::dtor	L	vtable 0x105924D0 slot 0x8
+0x101CF070	dsp	Scr01F2_CFnMenu3::Enter	L	vtable 0x105924D0 slot 0x68
+0x101CF188	dsp	Scr01F2_CFnMenu3::Leave	L	vtable 0x105924D0 slot 0x70
+0x101CF196	dsp	Scr01F2_CFnMenu3::BuildParts	C	RegisterInformationTable(0x10582BD8) + CreateComponent x N
+0x101D1B50	dsp	Scr01E0_PlayMenu1::ctor	C	stores vtable 0x105926E0; App screen slot 6 (this+0x9C+4*6)
+0x101D1BCA	dsp	Scr01E0_PlayMenu1::dtor	L	vtable 0x105926E0 slot 0x8
+0x101D1C48	dsp	Scr01E0_PlayMenu1::slot168	L	vtable 0x105926E0 slot 0x168
+0x101D1C70	dsp	Scr01E0_PlayMenu1::Redraw	L	vtable 0x105926E0 slot 0x58
+0x101D1C92	dsp	Scr01E0_PlayMenu1::Enter	L	vtable 0x105926E0 slot 0x68
+0x101D1D9A	dsp	Scr01E0_PlayMenu1::Leave	L	vtable 0x105926E0 slot 0x70
+0x101D1DBC	dsp	Scr01E0_PlayMenu1::BuildParts	C	RegisterInformationTable(0x10589A38) + CreateComponent x N
+0x101D23C8	dsp	Scr01E0_PlayMenu1::GetDefaultFocus	L	vtable 0x105926E0 slot 0x120
+0x101D240C	dsp	Scr01E0_PlayMenu1::OnFocusIn	L	vtable 0x105926E0 slot 0x128
+0x101D24DE	dsp	Scr01E0_PlayMenu1::OnFocusOut	L	vtable 0x105926E0 slot 0x130
+0x101D2582	dsp	Scr01E0_PlayMenu1::OnFocusIn2	L	vtable 0x105926E0 slot 0x138
+0x101D25C2	dsp	Scr01E0_PlayMenu1::OnKey	L	vtable 0x105926E0 slot 0x150
+0x101D2814	dsp	Scr01E0_PlayMenu1::OnSlot158	L	vtable 0x105926E0 slot 0x158
+0x101D3588	dsp	Scr01E8_SetupMenu1::ctor	C	stores vtable 0x10592954; App screen slot 7 (this+0x9C+4*7)
+0x101D35E4	dsp	Scr01E8_SetupMenu1::dtor	L	vtable 0x10592954 slot 0x8
+0x101D3634	dsp	Scr01E8_SetupMenu1::Enter	L	vtable 0x10592954 slot 0x68
+0x101D386A	dsp	Scr01E8_SetupMenu1::Leave	L	vtable 0x10592954 slot 0x70
+0x101D3878	dsp	Scr01E8_SetupMenu1::BuildParts	C	RegisterInformationTable(0x1058A910) + CreateComponent x N
+0x101D47C2	dsp	Scr01E8_SetupMenu1::GetDefaultFocus	L	vtable 0x10592954 slot 0x120
+0x101D4850	dsp	Scr01E8_SetupMenu1::OnFocusIn	L	vtable 0x10592954 slot 0x128
+0x101D4AD4	dsp	Scr01E8_SetupMenu1::OnFocusOut	L	vtable 0x10592954 slot 0x130
+0x101D4BFA	dsp	Scr01E8_SetupMenu1::OnFocusIn2	L	vtable 0x10592954 slot 0x138
+0x101D4C3A	dsp	Scr01E8_SetupMenu1::OnSlot148	L	vtable 0x10592954 slot 0x148
+0x101D4CC6	dsp	Scr01E8_SetupMenu1::OnKey	L	vtable 0x10592954 slot 0x150
+0x101D4F8A	dsp	Scr01E8_SetupMenu1::OnSlot158	L	vtable 0x10592954 slot 0x158
+0x101D698A	dsp	Scr01E9_SetupMenu2::ctor	C	stores vtable 0x10592C48; App screen slot 8 (this+0x9C+4*8)
+0x101D69FE	dsp	Scr01E9_SetupMenu2::dtor	L	vtable 0x10592C48 slot 0x8
+0x101D6A4E	dsp	Scr01E9_SetupMenu2::Enter	L	vtable 0x10592C48 slot 0x68
+0x101D6BFA	dsp	Scr01E9_SetupMenu2::Leave	L	vtable 0x10592C48 slot 0x70
+0x101D6C08	dsp	Scr01E9_SetupMenu2::BuildParts	C	RegisterInformationTable(0x1058AFAC) + CreateComponent x N
+0x101D7D6C	dsp	Scr01E9_SetupMenu2::vslot80	L	vtable 0x10592C48 slot 0x80
+0x101D7D8E	dsp	Scr01E9_SetupMenu2::GetDefaultFocus	L	vtable 0x10592C48 slot 0x120
+0x101D7E1C	dsp	Scr01E9_SetupMenu2::OnFocusIn	L	vtable 0x10592C48 slot 0x128
+0x101D7FDA	dsp	Scr01E9_SetupMenu2::OnFocusOut	L	vtable 0x10592C48 slot 0x130
+0x101D80FE	dsp	Scr01E9_SetupMenu2::OnFocusIn2	L	vtable 0x10592C48 slot 0x138
+0x101D813E	dsp	Scr01E9_SetupMenu2::OnSlot148	L	vtable 0x10592C48 slot 0x148
+0x101D81DE	dsp	Scr01E9_SetupMenu2::OnKey	L	vtable 0x10592C48 slot 0x150
+0x101D846E	dsp	Scr01E9_SetupMenu2::OnSlot158	L	vtable 0x10592C48 slot 0x158
+0x101DA412	dsp	Scr01EA_SetupMenu3::ctor	C	stores vtable 0x10593094; App screen slot 9 (this+0x9C+4*9)
+0x101DA46A	dsp	Scr01EA_SetupMenu3::dtor	L	vtable 0x10593094 slot 0x8
+0x101DA4BA	dsp	Scr01EA_SetupMenu3::Enter	L	vtable 0x10593094 slot 0x68
+0x101DA5D4	dsp	Scr01EA_SetupMenu3::Leave	L	vtable 0x10593094 slot 0x70
+0x101DA5E2	dsp	Scr01EA_SetupMenu3::BuildParts	C	RegisterInformationTable(0x1058B718) + CreateComponent x N
+0x101DB6D0	dsp	Scr01EA_SetupMenu3::GetDefaultFocus	L	vtable 0x10593094 slot 0x120
+0x101DB736	dsp	Scr01EA_SetupMenu3::OnFocusIn	L	vtable 0x10593094 slot 0x128
+0x101DB88E	dsp	Scr01EA_SetupMenu3::OnFocusOut	L	vtable 0x10593094 slot 0x130
+0x101DB992	dsp	Scr01EA_SetupMenu3::OnFocusIn2	L	vtable 0x10593094 slot 0x138
+0x101DB9D2	dsp	Scr01EA_SetupMenu3::OnSlot148	L	vtable 0x10593094 slot 0x148
+0x101DBA32	dsp	Scr01EA_SetupMenu3::OnKey	L	vtable 0x10593094 slot 0x150
+0x101DBCF2	dsp	Scr01EA_SetupMenu3::OnSlot158	L	vtable 0x10593094 slot 0x158
+0x101DD3CE	dsp	Scr010D_TestMode::ctor	C	stores vtable 0x105933BC; App screen slot 11 (this+0x9C+4*11)
+0x101DD408	dsp	Scr010D_TestMode::dtor	L	vtable 0x105933BC slot 0x8
+0x101DD458	dsp	Scr010D_TestMode::Enter	L	vtable 0x105933BC slot 0x68
+0x101DD4EA	dsp	Scr010D_TestMode::BuildParts	C	RegisterInformationTable(0x1058E850) + CreateComponent x N
+0x101DDDD6	dsp	Scr0137_CFn_LinkAeToAfPoint::ctor	C	stores vtable 0x10593598; App screen slot 88 (this+0x9C+4*88)
+0x101DDE14	dsp	Scr0137_CFn_LinkAeToAfPoint::dtor	L	vtable 0x10593598 slot 0x8
+0x101DDE64	dsp	Scr0137_CFn_LinkAeToAfPoint::Enter	L	vtable 0x10593598 slot 0x68
+0x101DDF20	dsp	Scr0137_CFn_LinkAeToAfPoint::BuildParts	C	RegisterInformationTable(0x1057D7EC) + CreateComponent x N
+0x101DE340	dsp	Scr0137_CFn_LinkAeToAfPoint::GetDefaultFocus	L	vtable 0x10593598 slot 0x120
+0x101DE37A	dsp	Scr0137_CFn_LinkAeToAfPoint::OnFocusIn	L	vtable 0x10593598 slot 0x128
+0x101DE496	dsp	Scr0137_CFn_LinkAeToAfPoint::OnFocusOut	L	vtable 0x10593598 slot 0x130
+0x101DE576	dsp	Scr0137_CFn_LinkAeToAfPoint::OnKey	L	vtable 0x10593598 slot 0x150
+0x101DE68E	dsp	Scr0137_CFn_LinkAeToAfPoint::OnSlot158	L	vtable 0x10593598 slot 0x158
+0x101DEA2C	dsp	Scr0129_CFn_AeLWithAfLocked::ctor	C	stores vtable 0x10593760; App screen slot 87 (this+0x9C+4*87)
+0x101DEA6A	dsp	Scr0129_CFn_AeLWithAfLocked::dtor	L	vtable 0x10593760 slot 0x8
+0x101DEABA	dsp	Scr0129_CFn_AeLWithAfLocked::Enter	L	vtable 0x10593760 slot 0x68
+0x101DEB76	dsp	Scr0129_CFn_AeLWithAfLocked::BuildParts	C	RegisterInformationTable(0x1057D9D8) + CreateComponent x N
+0x101DEF96	dsp	Scr0129_CFn_AeLWithAfLocked::GetDefaultFocus	L	vtable 0x10593760 slot 0x120
+0x101DEFD0	dsp	Scr0129_CFn_AeLWithAfLocked::OnFocusIn	L	vtable 0x10593760 slot 0x128
+0x101DF0EC	dsp	Scr0129_CFn_AeLWithAfLocked::OnFocusOut	L	vtable 0x10593760 slot 0x130
+0x101DF1CC	dsp	Scr0129_CFn_AeLWithAfLocked::OnKey	L	vtable 0x10593760 slot 0x150
+0x101DF2E4	dsp	Scr0129_CFn_AeLWithAfLocked::OnSlot158	L	vtable 0x10593760 slot 0x158
+0x101DF682	dsp	Scr0138_CFn_MeterOperatingTime::ctor	C	stores vtable 0x10593928; App screen slot 86 (this+0x9C+4*86)
+0x101DF6C0	dsp	Scr0138_CFn_MeterOperatingTime::dtor	L	vtable 0x10593928 slot 0x8
+0x101DF710	dsp	Scr0138_CFn_MeterOperatingTime::Enter	L	vtable 0x10593928 slot 0x68
+0x101DF7CC	dsp	Scr0138_CFn_MeterOperatingTime::BuildParts	C	RegisterInformationTable(0x1057DBC4) + CreateComponent x N
+0x101DFD40	dsp	Scr0138_CFn_MeterOperatingTime::GetDefaultFocus	L	vtable 0x10593928 slot 0x120
+0x101DFD88	dsp	Scr0138_CFn_MeterOperatingTime::OnFocusIn	L	vtable 0x10593928 slot 0x128
+0x101DFF0C	dsp	Scr0138_CFn_MeterOperatingTime::OnFocusOut	L	vtable 0x10593928 slot 0x130
+0x101E0044	dsp	Scr0138_CFn_MeterOperatingTime::OnKey	L	vtable 0x10593928 slot 0x150
+0x101E015C	dsp	Scr0138_CFn_MeterOperatingTime::OnSlot158	L	vtable 0x10593928 slot 0x158
+0x101E0510	dsp	Scr0118_AfTestAdj::ctor	C	stores vtable 0x10593AF4; App screen slot 61 (this+0x9C+4*61)
+0x101E0558	dsp	Scr0118_AfTestAdj::dtor	L	vtable 0x10593AF4 slot 0x8
+0x101E05A8	dsp	Scr0118_AfTestAdj::Enter	L	vtable 0x10593AF4 slot 0x68
+0x101E0672	dsp	Scr0118_AfTestAdj::Leave	L	vtable 0x10593AF4 slot 0x70
+0x101E06C6	dsp	Scr0118_AfTestAdj::BuildParts	C	RegisterInformationTable(0x1057DE3C) + CreateComponent x N
+0x101E140C	dsp	Scr012B_CFn_UsingApertureRing::ctor	C	stores vtable 0x10593CD0; App screen slot 101 (this+0x9C+4*101)
+0x101E144A	dsp	Scr012B_CFn_UsingApertureRing::dtor	L	vtable 0x10593CD0 slot 0x8
+0x101E149A	dsp	Scr012B_CFn_UsingApertureRing::Enter	L	vtable 0x10593CD0 slot 0x68
+0x101E1556	dsp	Scr012B_CFn_UsingApertureRing::BuildParts	C	RegisterInformationTable(0x1057E1DC) + CreateComponent x N
+0x101E1954	dsp	Scr012B_CFn_UsingApertureRing::GetDefaultFocus	L	vtable 0x10593CD0 slot 0x120
+0x101E198E	dsp	Scr012B_CFn_UsingApertureRing::OnFocusIn	L	vtable 0x10593CD0 slot 0x128
+0x101E1AAA	dsp	Scr012B_CFn_UsingApertureRing::OnFocusOut	L	vtable 0x10593CD0 slot 0x130
+0x101E1B8A	dsp	Scr012B_CFn_UsingApertureRing::OnKey	L	vtable 0x10593CD0 slot 0x150
+0x101E1CA2	dsp	Scr012B_CFn_UsingApertureRing::OnSlot158	L	vtable 0x10593CD0 slot 0x158
+0x101E1FD0	dsp	Scr012D_CFn_AutoBracketOrder::ctor	C	stores vtable 0x10593E98; App screen slot 89 (this+0x9C+4*89)
+0x101E200E	dsp	Scr012D_CFn_AutoBracketOrder::dtor	L	vtable 0x10593E98 slot 0x8
+0x101E205E	dsp	Scr012D_CFn_AutoBracketOrder::Enter	L	vtable 0x10593E98 slot 0x68
+0x101E211A	dsp	Scr012D_CFn_AutoBracketOrder::BuildParts	C	RegisterInformationTable(0x1057E3B4) + CreateComponent x N
+0x101E275A	dsp	Scr012D_CFn_AutoBracketOrder::GetDefaultFocus	L	vtable 0x10593E98 slot 0x120
+0x101E2FD6	dsp	Scr011A_Beep::ctor	C	stores vtable 0x1059410C; App screen slot 72 (this+0x9C+4*72)
+0x101E3010	dsp	Scr011A_Beep::dtor	L	vtable 0x1059410C slot 0x8
+0x101E3060	dsp	Scr011A_Beep::Enter	L	vtable 0x1059410C slot 0x68
+0x101E312C	dsp	Scr011A_Beep::BuildParts	C	RegisterInformationTable(0x1057E664) + CreateComponent x N
+0x101E3A20	dsp	Scr011A_Beep::GetDefaultFocus	L	vtable 0x1059410C slot 0x120
+0x101E3A34	dsp	Scr011A_Beep::OnFocusIn	L	vtable 0x1059410C slot 0x128
+0x101E4C5A	dsp	Scr020C_SceneModeGrid::slot168	L	vtable 0x105D0DB4 slot 0x168
+0x101E503C	dsp	MenuScreen::MenuScreen	C	base ctor of all 0x01xx screens (size>=0x90), vtable 0x105948D8
+0x101E5124	dsp	MenuScreen::Refresh	G	slot 0x58; called ~100x from App 0x1024D2C8
+0x101E515A	dsp	MenuScreen::Enter	L	slot 0x68: vslot 0x118, BuildParts if !+0x84, window show
+0x101E51CE	dsp	MenuScreen::Leave	L	slot 0x70; window hide (0x104532BA/0x104532E2)
+0x101E520A	dsp	MenuScreen::ForceHide	G	window cleanup calls; App 0x1024E632 before ChangeScreen(0)
+0x101E5248	dsp	MenuScreen::GetTimeout	L	slot 0xB0 returns +0x8C; App arms alarm with it after Enter
+0x101E5296	dsp	MenuScreen::HandleKeyInfo	L	slot 0xD0, called by App key handler 0x1024D50A; -> window 0x104533F4
+0x101E52A6	dsp	MenuScreen::OnGetDefaultFocus_thunk	C	slot 0x10 -> slot 0x120
+0x101E52C2	dsp	MenuScreen::OnFocusIn_thunk	C	slot 0x18 -> slot 0x128
+0x101E52DE	dsp	MenuScreen::OnFocusOut_thunk	C	slot 0x20 -> slot 0x130
+0x101E52FA	dsp	MenuScreen::OnFocusIn2_thunk	C	slot 0x28 -> slot 0x138
+0x101E5316	dsp	MenuScreen::OnFocusOut2_thunk	C	slot 0x30 -> slot 0x140
+0x101E5332	dsp	MenuScreen::slot38_thunk	C	slot 0x38 -> slot 0x148
+0x101E534E	dsp	MenuScreen::DispatchKey	L	slot 0x40 -> vslot 0x150(key,arg); filters key 0xC/0x33
+0x101E53B4	dsp	MenuScreen::slot48_thunk	C	slot 0x48 -> slot 0x158
+0x101E53D0	dsp	MenuScreen::slot50_thunk	C	slot 0x50 -> slot 0x160
+0x101E5410	dsp	MenuScreen::BuildParts_base	C	sets +0x84=1; called first by every BuildParts
+0x101E5418	dsp	MenuScreen::RequestClose	L	host(+0x60)->vslot 0x18 unless g 0xC0004BA0
+0x101E5444	dsp	MenuScreen::GetPart(id)	C	this+4 window->find component by id; used with 0x01D9xxxx ids
+0x101E5454	dsp	MenuScreen::CommitSettings	L	slot 0x118: 0x103CDDD6 + 0x103CE886 on settings(+0x50)
+0x101E59A2	dsp	MenuTabs_IsMenuTab(idx)	G	switch over idx-1 < 8
+0x101E59BA	dsp	MenuTabs_NextScreen(cur,dir,step,flags)	C	walks tab-order arrays 0xC0004BA4/BD8/C10/C48 (13/14/14/15 screen idx), wraps around
+0x101E5FB0	dsp	Scr0146_CaptureSystemTest::ctor	C	stores vtable 0x10594B10; App screen slot 62 (this+0x9C+4*62)
+0x101E5FFA	dsp	Scr0146_CaptureSystemTest::dtor	L	vtable 0x10594B10 slot 0x8
+0x101E604A	dsp	Scr0146_CaptureSystemTest::Enter	L	vtable 0x10594B10 slot 0x68
+0x101E6190	dsp	Scr0146_CaptureSystemTest::BuildParts	C	RegisterInformationTable(0x10580624) + CreateComponent x N
+0x101E6834	dsp	Scr0146_CaptureSystemTest::GetDefaultFocus	L	vtable 0x10594B10 slot 0x120
+0x101E684E	dsp	Scr0146_CaptureSystemTest::OnKey	L	vtable 0x10594B10 slot 0x150
+0x101E698C	dsp	Scr0146_CaptureSystemTest::OnSlot158	L	vtable 0x10594B10 slot 0x158
+0x101E6BE4	dsp	Scr012E_CFn_CatchInFocus::ctor	C	stores vtable 0x10594D50; App screen slot 99 (this+0x9C+4*99)
+0x101E6C22	dsp	Scr012E_CFn_CatchInFocus::dtor	L	vtable 0x10594D50 slot 0x8
+0x101E6C72	dsp	Scr012E_CFn_CatchInFocus::Enter	L	vtable 0x10594D50 slot 0x68
+0x101E6D2E	dsp	Scr012E_CFn_CatchInFocus::BuildParts	C	RegisterInformationTable(0x105809DC) + CreateComponent x N
+0x101E712C	dsp	Scr012E_CFn_CatchInFocus::GetDefaultFocus	L	vtable 0x10594D50 slot 0x120
+0x101E7166	dsp	Scr012E_CFn_CatchInFocus::OnFocusIn	L	vtable 0x10594D50 slot 0x128
+0x101E7282	dsp	Scr012E_CFn_CatchInFocus::OnFocusOut	L	vtable 0x10594D50 slot 0x130
+0x101E7362	dsp	Scr012E_CFn_CatchInFocus::OnKey	L	vtable 0x10594D50 slot 0x150
+0x101E747A	dsp	Scr012E_CFn_CatchInFocus::OnSlot158	L	vtable 0x10594D50 slot 0x158
+0x101E77A8	dsp	Scr013D_CFn_ReleaseWhileCharging::ctor	C	stores vtable 0x10594F18; App screen slot 97 (this+0x9C+4*97)
+0x101E77E6	dsp	Scr013D_CFn_ReleaseWhileCharging::dtor	L	vtable 0x10594F18 slot 0x8
+0x101E7836	dsp	Scr013D_CFn_ReleaseWhileCharging::Enter	L	vtable 0x10594F18 slot 0x68
+0x101E78F2	dsp	Scr013D_CFn_ReleaseWhileCharging::BuildParts	C	RegisterInformationTable(0x10580BB4) + CreateComponent x N
+0x101E7CF0	dsp	Scr013D_CFn_ReleaseWhileCharging::GetDefaultFocus	L	vtable 0x10594F18 slot 0x120
+0x101E7D2A	dsp	Scr013D_CFn_ReleaseWhileCharging::OnFocusIn	L	vtable 0x10594F18 slot 0x128
+0x101E7E46	dsp	Scr013D_CFn_ReleaseWhileCharging::OnFocusOut	L	vtable 0x10594F18 slot 0x130
+0x101E7F26	dsp	Scr013D_CFn_ReleaseWhileCharging::OnKey	L	vtable 0x10594F18 slot 0x150
+0x101E803E	dsp	Scr013D_CFn_ReleaseWhileCharging::OnSlot158	L	vtable 0x10594F18 slot 0x158
+0x101E8362	dsp	Scr0113_OkCancelDialog0113::ctor	C	stores vtable 0x105950F4;
+0x101E846E	dsp	Scr0113_OkCancelDialog0113::dtor	L	vtable 0x105950F4 slot 0x8
+0x101E84A2	dsp	Scr0113_OkCancelDialog0113::Enter	L	vtable 0x105950F4 slot 0x68
+0x101E89B2	dsp	Scr0113_OkCancelDialog0113::Leave	L	vtable 0x105950F4 slot 0x70
+0x101E8A74	dsp	Scr0113_OkCancelDialog0113::slotA8	L	vtable 0x105950F4 slot 0xA8
+0x101E8AEC	dsp	Scr0113_OkCancelDialog0113::slot78	L	vtable 0x105950F4 slot 0x78
+0x101E8CBC	dsp	Scr0113_OkCancelDialog0113::vslotD8	L	vtable 0x105950F4 slot 0xD8
+0x101E8CE0	dsp	Scr0113_OkCancelDialog0113::vslot98	L	vtable 0x105950F4 slot 0x98
+0x101E8E24	dsp	Scr0113_OkCancelDialog0113::vslotA0	L	vtable 0x105950F4 slot 0xA0
+0x101E8F78	dsp	Scr0113_OkCancelDialog0113::BuildParts	C	RegisterInformationTable(0x10580DA0) + CreateComponent x N; ran in configured_mono,configured_tour,tonecheck
+0x101F1808	dsp	Scr012F_CFn_ResetConfirm::ctor	C	stores vtable 0x10595764; App screen slot 105 (this+0x9C+4*105)
+0x101F1842	dsp	Scr012F_CFn_ResetConfirm::dtor	L	vtable 0x10595764 slot 0x8
+0x101F1892	dsp	Scr012F_CFn_ResetConfirm::Enter	L	vtable 0x10595764 slot 0x68
+0x101F1934	dsp	Scr012F_CFn_ResetConfirm::BuildParts	C	RegisterInformationTable(0x10583348) + CreateComponent x N
+0x101F1C40	dsp	Scr012F_CFn_ResetConfirm::GetDefaultFocus	L	vtable 0x10595764 slot 0x120
+0x101F1C48	dsp	Scr012F_CFn_ResetConfirm::OnFocusIn	L	vtable 0x10595764 slot 0x128
+0x101F1CFA	dsp	Scr012F_CFn_ResetConfirm::OnFocusOut	L	vtable 0x10595764 slot 0x130
+0x101F1D76	dsp	Scr012F_CFn_ResetConfirm::OnKey	L	vtable 0x10595764 slot 0x150
+0x101F1E90	dsp	Scr012F_CFn_ResetConfirm::OnSlot158	L	vtable 0x10595764 slot 0x158
+0x101F2126	dsp	Scr011C_DateAdjustment::ctor	C	stores vtable 0x1059592C; App screen slot 68 (this+0x9C+4*68)
+0x101F21CC	dsp	Scr011C_DateAdjustment::dtor	L	vtable 0x1059592C slot 0x8
+0x101F2232	dsp	Scr011C_DateAdjustment::Enter	L	vtable 0x1059592C slot 0x68
+0x101F24E8	dsp	Scr011C_DateAdjustment::slotA8	L	vtable 0x1059592C slot 0xA8
+0x101F2512	dsp	Scr011C_DateAdjustment::BuildParts	C	RegisterInformationTable(0x105834AC) + CreateComponent x N
+0x101F4DF8	dsp	Scr010B_Screen010B::ctor	C	stores vtable 0x10595CC8; App screen slot 106 (this+0x9C+4*106)
+0x101F4E3C	dsp	Scr010B_Screen010B::dtor	L	vtable 0x10595CC8 slot 0x8
+0x101F4E8C	dsp	Scr010B_Screen010B::Redraw	L	vtable 0x10595CC8 slot 0x58
+0x101F4EAC	dsp	Scr010B_Screen010B::Enter	L	vtable 0x10595CC8 slot 0x68
+0x101F5068	dsp	Scr010B_Screen010B::Leave	L	vtable 0x10595CC8 slot 0x70
+0x101F509C	dsp	Scr010B_Screen010B::slotA8	L	vtable 0x10595CC8 slot 0xA8
+0x101F50B6	dsp	Scr010B_Screen010B::BuildParts	C	RegisterInformationTable(0x10583DE8) + CreateComponent x N
+0x101F82E8	dsp	Scr010B_Screen010B::OnKey	L	vtable 0x10595CC8 slot 0x150
+0x101FA3A6	dsp	Scr0102_MsgCancel0102::ctor	C	stores vtable 0x10596CEC; App screen slot 17 (this+0x9C+4*17)
+0x101FA5FE	dsp	Scr0102_MsgCancel0102::dtor	L	vtable 0x10596CEC slot 0x8
+0x101FA632	dsp	Scr0102_MsgCancel0102::Enter	L	vtable 0x10596CEC slot 0x68
+0x101FA908	dsp	Scr0102_MsgCancel0102::Leave	L	vtable 0x10596CEC slot 0x70
+0x101FA936	dsp	Scr0102_MsgCancel0102::slotA8	L	vtable 0x10596CEC slot 0xA8
+0x101FA99E	dsp	Scr0102_MsgCancel0102::vslotA0	L	vtable 0x10596CEC slot 0xA0
+0x101FAA48	dsp	Scr0102_MsgCancel0102::BuildParts	C	RegisterInformationTable(0x10584998) + CreateComponent x N
+0x101FBF28	dsp	Scr0102_MsgCancel0102::GetDefaultFocus	L	vtable 0x10596CEC slot 0x120
+0x101FE532	dsp	Scr0124_Screen0124::ctor	C	stores vtable 0x1059713C; App screen slot 79 (this+0x9C+4*79)
+0x101FE59E	dsp	Scr0124_Screen0124::dtor	L	vtable 0x1059713C slot 0x8
+0x101FE5D2	dsp	Scr0124_Screen0124::Enter	L	vtable 0x1059713C slot 0x68
+0x101FE748	dsp	Scr0124_Screen0124::Leave	L	vtable 0x1059713C slot 0x70
+0x101FE782	dsp	Scr0124_Screen0124::slot78	L	vtable 0x1059713C slot 0x78
+0x101FE794	dsp	Scr0124_Screen0124::slotA8	L	vtable 0x1059713C slot 0xA8
+0x101FE7E6	dsp	Scr0124_Screen0124::vslotD8	L	vtable 0x1059713C slot 0xD8
+0x101FE802	dsp	Scr0124_Screen0124::vslot98	L	vtable 0x1059713C slot 0x98
+0x101FE810	dsp	Scr0124_Screen0124::vslot90	L	vtable 0x1059713C slot 0x90
+0x101FE82E	dsp	Scr0124_Screen0124::BuildParts	C	RegisterInformationTable(0x10585338) + CreateComponent x N
+0x102004E4	dsp	Scr011D_DustRemoval::ctor	C	stores vtable 0x105974C4; App screen slot 80 (this+0x9C+4*80)
+0x10200528	dsp	Scr011D_DustRemoval::dtor	L	vtable 0x105974C4 slot 0x8
+0x10200578	dsp	Scr011D_DustRemoval::Enter	L	vtable 0x105974C4 slot 0x68
+0x1020070E	dsp	Scr011D_DustRemoval::slotA8	L	vtable 0x105974C4 slot 0xA8
+0x1020071A	dsp	Scr011D_DustRemoval::vslotD8	L	vtable 0x105974C4 slot 0xD8
+0x1020074C	dsp	Scr011D_DustRemoval::BuildParts	C	RegisterInformationTable(0x10585808) + CreateComponent x N
+0x10200B42	dsp	Scr011D_DustRemoval::GetDefaultFocus	L	vtable 0x105974C4 slot 0x120
+0x10200B56	dsp	Scr011D_DustRemoval::OnFocusIn	L	vtable 0x105974C4 slot 0x128
+0x10200BFA	dsp	Scr011D_DustRemoval::OnFocusOut	L	vtable 0x105974C4 slot 0x130
+0x10200C64	dsp	Scr011D_DustRemoval::OnKey	L	vtable 0x105974C4 slot 0x150
+0x10200DE4	dsp	Scr011D_DustRemoval::OnSlot158	L	vtable 0x105974C4 slot 0x158
+0x10201320	dsp	Scr0131_CFn_EvSteps::ctor	C	stores vtable 0x1059768C; App screen slot 83 (this+0x9C+4*83)
+0x1020135E	dsp	Scr0131_CFn_EvSteps::dtor	L	vtable 0x1059768C slot 0x8
+0x102013AE	dsp	Scr0131_CFn_EvSteps::Enter	L	vtable 0x1059768C slot 0x68
+0x1020146A	dsp	Scr0131_CFn_EvSteps::BuildParts	C	RegisterInformationTable(0x10585A30) + CreateComponent x N
+0x102018CE	dsp	Scr0131_CFn_EvSteps::GetDefaultFocus	L	vtable 0x1059768C slot 0x120
+0x102018EE	dsp	Scr0131_CFn_EvSteps::OnFocusIn	L	vtable 0x1059768C slot 0x128
+0x10201A0A	dsp	Scr0131_CFn_EvSteps::OnFocusOut	L	vtable 0x1059768C slot 0x130
+0x10201AEA	dsp	Scr0131_CFn_EvSteps::OnKey	L	vtable 0x1059768C slot 0x150
+0x10201C02	dsp	Scr0131_CFn_EvSteps::OnSlot158	L	vtable 0x1059768C slot 0x158
+0x102042B4	dsp	Scr0112_InputFocalLength::ctor	C	stores vtable 0x10597B7C; App screen slot 59 (this+0x9C+4*59)
+0x10204342	dsp	Scr0112_InputFocalLength::dtor	L	vtable 0x10597B7C slot 0x8
+0x102043D0	dsp	Scr0112_InputFocalLength::slot168	L	vtable 0x10597B7C slot 0x168
+0x102043DC	dsp	Scr0112_InputFocalLength::slot170	L	vtable 0x10597B7C slot 0x170
+0x1020443C	dsp	Scr0112_InputFocalLength::Enter	L	vtable 0x10597B7C slot 0x68
+0x10204552	dsp	Scr0112_InputFocalLength::Leave	L	vtable 0x10597B7C slot 0x70
+0x10204566	dsp	Scr0112_InputFocalLength::slotA8	L	vtable 0x10597B7C slot 0xA8
+0x10204592	dsp	Scr0112_InputFocalLength::vslotD8	L	vtable 0x10597B7C slot 0xD8
+0x102045D0	dsp	Scr0112_InputFocalLength::vslot178	L	vtable 0x10597B7C slot 0x178
+0x102045DC	dsp	Scr0112_InputFocalLength::BuildParts	C	RegisterInformationTable(0x10585F4C) + CreateComponent x N
+0x1020569C	dsp	Scr0112_InputFocalLength::OnKey	L	vtable 0x10597B7C slot 0x150
+0x1020584C	dsp	Scr0112_InputFocalLength::OnSlot158	L	vtable 0x10597B7C slot 0x158
+0x102060E0	dsp	Scr011E_Format::ctor	C	stores vtable 0x10597E04; App screen slot 82 (this+0x9C+4*82)
+0x1020613A	dsp	Scr011E_Format::dtor	L	vtable 0x10597E04 slot 0x8
+0x102061AA	dsp	Scr011E_Format::Enter	L	vtable 0x10597E04 slot 0x68
+0x10206262	dsp	Scr011E_Format::slotA8	L	vtable 0x10597E04 slot 0xA8
+0x10206276	dsp	Scr011E_Format::vslotD8	L	vtable 0x10597E04 slot 0xD8
+0x102062CA	dsp	Scr011E_Format::BuildParts	C	RegisterInformationTable(0x105865E8) + CreateComponent x N
+0x10206722	dsp	Scr011E_Format::slot168	L	vtable 0x10597E04 slot 0x168
+0x1020685E	dsp	Scr011E_Format::GetDefaultFocus	L	vtable 0x10597E04 slot 0x120
+0x1020688A	dsp	Scr011E_Format::OnFocusIn	L	vtable 0x10597E04 slot 0x128
+0x1020693C	dsp	Scr011E_Format::OnFocusOut	L	vtable 0x10597E04 slot 0x130
+0x102069F4	dsp	Scr011E_Format::OnKey	L	vtable 0x10597E04 slot 0x150
+0x10206B40	dsp	Scr011E_Format::OnSlot158	L	vtable 0x10597E04 slot 0x158
+0x1020702E	dsp	Scr0133_CFn_HighIsoNr::ctor	C	stores vtable 0x10597FF0; App screen slot 95 (this+0x9C+4*95)
+0x1020706C	dsp	Scr0133_CFn_HighIsoNr::dtor	L	vtable 0x10597FF0 slot 0x8
+0x102070BC	dsp	Scr0133_CFn_HighIsoNr::Enter	L	vtable 0x10597FF0 slot 0x68
+0x10207178	dsp	Scr0133_CFn_HighIsoNr::BuildParts	C	RegisterInformationTable(0x105867C0) + CreateComponent x N
+0x102077B8	dsp	Scr0133_CFn_HighIsoNr::GetDefaultFocus	L	vtable 0x10597FF0 slot 0x120
+0x10208034	dsp	Scr0108_CardMessage::ctor	C	stores vtable 0x105982B4; App screen slot 23 (this+0x9C+4*23)
+0x102080C6	dsp	Scr0108_CardMessage::dtor	L	vtable 0x105982B4 slot 0x8
+0x102080FA	dsp	Scr0108_CardMessage::BuildParts	C	RegisterInformationTable(0x10586A68) + CreateComponent x N; ran in configured_mono,cp3_play,menu_then_shoot,playback,shoot_idle,shoot_three
+0x10208734	dsp	Scr0108_CardMessage::Enter	L	vtable 0x105982B4 slot 0x68
+0x10208968	dsp	Scr0108_CardMessage::Leave	L	vtable 0x105982B4 slot 0x70
+0x102089AE	dsp	Scr0108_CardMessage::slotA8	L	vtable 0x105982B4 slot 0xA8
+0x10208AC4	dsp	Scr0108_CardMessage::vslotD8	L	vtable 0x105982B4 slot 0xD8
+0x10208B0C	dsp	Scr0108_CardMessage::slot78	L	vtable 0x105982B4 slot 0x78
+0x10208C94	dsp	Scr0108_CardMessage::vslot80	L	vtable 0x105982B4 slot 0x80
+0x10208CE0	dsp	Scr0108_CardMessage::OnKey	L	vtable 0x105982B4 slot 0x150
+0x1020B57A	dsp	Scr0120_InitialSetting::ctor	C	stores vtable 0x10598604; App screen slot 66 (this+0x9C+4*66)
+0x1020B5EA	dsp	Scr0120_InitialSetting::dtor	L	vtable 0x10598604 slot 0x8
+0x1020B650	dsp	Scr0120_InitialSetting::Enter	L	vtable 0x10598604 slot 0x68
+0x1020B724	dsp	Scr0120_InitialSetting::slotA8	L	vtable 0x10598604 slot 0xA8
+0x1020B744	dsp	Scr0120_InitialSetting::BuildParts	C	RegisterInformationTable(0x10586DC8) + CreateComponent x N; ran in boot_hold_menu,boot_initial_setting,language_menu
+0x1020C870	dsp	Scr0120_InitialSetting::GetDefaultFocus	L	vtable 0x10598604 slot 0x120
+0x1020C8B6	dsp	Scr0120_InitialSetting::OnFocusIn	L	vtable 0x10598604 slot 0x128
+0x1020C98A	dsp	Scr0120_InitialSetting::OnFocusOut	L	vtable 0x10598604 slot 0x130
+0x1020CA2A	dsp	Scr0120_InitialSetting::OnSlot148	L	vtable 0x10598604 slot 0x148
+0x1020CA8E	dsp	Scr0120_InitialSetting::OnDecide	C	dyn: requests LanguageList (language_menu)
+0x1020D8AE	dsp	Scr0135_CFn_ExpandedSensitivity::ctor	C	stores vtable 0x10598938; App screen slot 85 (this+0x9C+4*85)
+0x1020D8EC	dsp	Scr0135_CFn_ExpandedSensitivity::dtor	L	vtable 0x10598938 slot 0x8
+0x1020D93C	dsp	Scr0135_CFn_ExpandedSensitivity::Enter	L	vtable 0x10598938 slot 0x68
+0x1020D9F8	dsp	Scr0135_CFn_ExpandedSensitivity::BuildParts	C	RegisterInformationTable(0x105876E4) + CreateComponent x N
+0x1020DE18	dsp	Scr0135_CFn_ExpandedSensitivity::GetDefaultFocus	L	vtable 0x10598938 slot 0x120
+0x1020DE52	dsp	Scr0135_CFn_ExpandedSensitivity::OnFocusIn	L	vtable 0x10598938 slot 0x128
+0x1020DF6E	dsp	Scr0135_CFn_ExpandedSensitivity::OnFocusOut	L	vtable 0x10598938 slot 0x130
+0x1020E04E	dsp	Scr0135_CFn_ExpandedSensitivity::OnKey	L	vtable 0x10598938 slot 0x150
+0x1020E166	dsp	Scr0135_CFn_ExpandedSensitivity::OnSlot158	L	vtable 0x10598938 slot 0x158
+0x1020E520	dsp	Scr0136_CFn_SensitivitySteps::ctor	C	stores vtable 0x10598B04; App screen slot 84 (this+0x9C+4*84)
+0x1020E55E	dsp	Scr0136_CFn_SensitivitySteps::dtor	L	vtable 0x10598B04 slot 0x8
+0x1020E5AE	dsp	Scr0136_CFn_SensitivitySteps::Enter	L	vtable 0x10598B04 slot 0x68
+0x1020E66A	dsp	Scr0136_CFn_SensitivitySteps::BuildParts	C	RegisterInformationTable(0x105878D0) + CreateComponent x N
+0x1020EA8A	dsp	Scr0136_CFn_SensitivitySteps::GetDefaultFocus	L	vtable 0x10598B04 slot 0x120
+0x1020EAC4	dsp	Scr0136_CFn_SensitivitySteps::OnFocusIn	L	vtable 0x10598B04 slot 0x128
+0x1020EBE0	dsp	Scr0136_CFn_SensitivitySteps::OnFocusOut	L	vtable 0x10598B04 slot 0x130
+0x1020ECC0	dsp	Scr0136_CFn_SensitivitySteps::OnKey	L	vtable 0x10598B04 slot 0x150
+0x1020EDD8	dsp	Scr0136_CFn_SensitivitySteps::OnSlot158	L	vtable 0x10598B04 slot 0x158
+0x1020F17C	dsp	Scr015A_JpegQuality::ctor	C	stores vtable 0x10598CCC; App screen slot 40 (this+0x9C+4*40)
+0x1020F1BA	dsp	Scr015A_JpegQuality::dtor	L	vtable 0x10598CCC slot 0x8
+0x1020F20A	dsp	Scr015A_JpegQuality::Enter	L	vtable 0x10598CCC slot 0x68
+0x1020F2C4	dsp	Scr015A_JpegQuality::slotA8	L	vtable 0x10598CCC slot 0xA8
+0x1020F2CE	dsp	Scr015A_JpegQuality::vslotD8	L	vtable 0x10598CCC slot 0xD8
+0x1020F2DE	dsp	Scr015A_JpegQuality::vslot98	L	vtable 0x10598CCC slot 0x98
+0x1020F2EE	dsp	Scr015A_JpegQuality::BuildParts	C	RegisterInformationTable(0x10587AB0) + CreateComponent x N
+0x1020F862	dsp	Scr015A_JpegQuality::GetDefaultFocus	L	vtable 0x10598CCC slot 0x120
+0x1020F898	dsp	Scr015A_JpegQuality::OnFocusIn	L	vtable 0x10598CCC slot 0x128
+0x1020F8F6	dsp	Scr015A_JpegQuality::OnKey	L	vtable 0x10598CCC slot 0x150
+0x1020FA10	dsp	Scr015A_JpegQuality::OnSlot158	L	vtable 0x10598CCC slot 0x158
+0x1020FFAC	dsp	Scr0159_JpegRecordedPixels::ctor	C	stores vtable 0x10598EA8; App screen slot 39 (this+0x9C+4*39)
+0x1020FFEA	dsp	Scr0159_JpegRecordedPixels::dtor	L	vtable 0x10598EA8 slot 0x8
+0x1021003A	dsp	Scr0159_JpegRecordedPixels::Enter	L	vtable 0x10598EA8 slot 0x68
+0x102100FA	dsp	Scr0159_JpegRecordedPixels::slotA8	L	vtable 0x10598EA8 slot 0xA8
+0x1021010A	dsp	Scr0159_JpegRecordedPixels::vslotD8	L	vtable 0x10598EA8 slot 0xD8
+0x10210120	dsp	Scr0159_JpegRecordedPixels::vslot98	L	vtable 0x10598EA8 slot 0x98
+0x10210136	dsp	Scr0159_JpegRecordedPixels::BuildParts	C	RegisterInformationTable(0x10587D6C) + CreateComponent x N
+0x10210F0E	dsp	Scr0121_Screen0121::ctor	C	stores vtable 0x105990C8;
+0x10210F42	dsp	Scr0121_Screen0121::dtor	L	vtable 0x105990C8 slot 0x8
+0x10210F76	dsp	Scr0121_Screen0121::BuildParts	C	RegisterInformationTable(0x10588068) + CreateComponent x N
+0x10211810	dsp	Scr0122_Screen0122::ctor	C	stores vtable 0x10599360;
+0x10211844	dsp	Scr0122_Screen0122::dtor	L	vtable 0x10599360 slot 0x8
+0x10211878	dsp	Scr0122_Screen0122::BuildParts	C	RegisterInformationTable(0x105882B0) + CreateComponent x N
+0x10212B9A	dsp	Scr0123_LanguageList::ctor	C	stores vtable 0x105996C0; App screen slot 67 (this+0x9C+4*67)
+0x10212BE2	dsp	Scr0123_LanguageList::dtor	L	vtable 0x105996C0 slot 0x8
+0x10212C32	dsp	Scr0123_LanguageList::Enter	L	vtable 0x105996C0 slot 0x68
+0x10212D26	dsp	Scr0123_LanguageList::slotA8	L	vtable 0x105996C0 slot 0xA8
+0x10212D52	dsp	Scr0123_LanguageList::vslot80	L	vtable 0x105996C0 slot 0x80
+0x10212D80	dsp	Scr0123_LanguageList::BuildParts	C	RegisterInformationTable(0x105887F0) + CreateComponent x N; ran in boot_hold_menu,boot_idle,boot_initial_setting,language_menu,playback,shoot_idle,shoot_three
+0x1021407A	dsp	Scr0123_LanguageList::OnDecide	C	dyn: requests Initial Setting after language pick (language_menu, boot_hold_menu)
+0x102148D2	dsp	Scr011F_LcdColorTuning::ctor	C	stores vtable 0x10599A54; App screen slot 73 (this+0x9C+4*73)
+0x10214986	dsp	Scr011F_LcdColorTuning::dtor	L	vtable 0x10599A54 slot 0x8
+0x10214A04	dsp	Scr011F_LcdColorTuning::slot168	L	vtable 0x10599A54 slot 0x168
+0x10214A96	dsp	Scr011F_LcdColorTuning::Redraw	L	vtable 0x10599A54 slot 0x58
+0x10214AB8	dsp	Scr011F_LcdColorTuning::Enter	L	vtable 0x10599A54 slot 0x68
+0x10214C1E	dsp	Scr011F_LcdColorTuning::Leave	L	vtable 0x10599A54 slot 0x70
+0x10214C9A	dsp	Scr011F_LcdColorTuning::BuildParts	C	RegisterInformationTable(0x10588E1C) + CreateComponent x N
+0x102151B2	dsp	Scr011F_LcdColorTuning::OnKey	L	vtable 0x10599A54 slot 0x150
+0x102153AA	dsp	Scr011F_LcdColorTuning::OnSlot158	L	vtable 0x10599A54 slot 0x158
+0x1021676A	dsp	Scr0139_CFn_SlowShutterNr::ctor	C	stores vtable 0x10599DC0; App screen slot 94 (this+0x9C+4*94)
+0x102167A8	dsp	Scr0139_CFn_SlowShutterNr::dtor	L	vtable 0x10599DC0 slot 0x8
+0x102167F8	dsp	Scr0139_CFn_SlowShutterNr::Enter	L	vtable 0x10599DC0 slot 0x68
+0x102168B4	dsp	Scr0139_CFn_SlowShutterNr::BuildParts	C	RegisterInformationTable(0x10589110) + CreateComponent x N
+0x10216CD4	dsp	Scr0139_CFn_SlowShutterNr::GetDefaultFocus	L	vtable 0x10599DC0 slot 0x120
+0x10216D0E	dsp	Scr0139_CFn_SlowShutterNr::OnFocusIn	L	vtable 0x10599DC0 slot 0x128
+0x10216E2A	dsp	Scr0139_CFn_SlowShutterNr::OnFocusOut	L	vtable 0x10599DC0 slot 0x130
+0x10216F0A	dsp	Scr0139_CFn_SlowShutterNr::OnKey	L	vtable 0x10599DC0 slot 0x150
+0x10217022	dsp	Scr0139_CFn_SlowShutterNr::OnSlot158	L	vtable 0x10599DC0 slot 0x158
+0x102173C6	dsp	Scr0107_Screen0107::Enter	L	vtable 0x10599F8C slot 0x68
+0x102175D0	dsp	Scr0107_Screen0107::Leave	L	vtable 0x10599F8C slot 0x70
+0x1021761E	dsp	Scr0107_Screen0107::slotA8	L	vtable 0x10599F8C slot 0xA8
+0x102176A6	dsp	Scr0107_Screen0107::slot78	L	vtable 0x10599F8C slot 0x78
+0x102177A6	dsp	Scr0107_Screen0107::BuildParts	C	RegisterInformationTable(0x105892F8) + CreateComponent x N
+0x10217CA4	dsp	Scr0107_Screen0107::OnKey	L	vtable 0x10599F8C slot 0x150
+0x10218AC6	dsp	Scr0107_Screen0107::ctor	C	stores vtable 0x10599F8C; App screen slot 22 (this+0x9C+4*22)
+0x10218B48	dsp	Scr0107_Screen0107::dtor	L	vtable 0x10599F8C slot 0x8
+0x10218C6E	dsp	Scr0126_Reset::ctor	C	stores vtable 0x1059A348; App screen slot 77 (this+0x9C+4*77)
+0x10218CAC	dsp	Scr0126_Reset::dtor	L	vtable 0x1059A348 slot 0x8
+0x10218CFC	dsp	Scr0126_Reset::Enter	L	vtable 0x1059A348 slot 0x68
+0x10218DA6	dsp	Scr0126_Reset::slotA8	L	vtable 0x1059A348 slot 0xA8
+0x10218DC0	dsp	Scr0126_Reset::vslotD8	L	vtable 0x1059A348 slot 0xD8
+0x10218DE6	dsp	Scr0126_Reset::BuildParts	C	RegisterInformationTable(0x10589554) + CreateComponent x N
+0x10219136	dsp	Scr0126_Reset::GetDefaultFocus	L	vtable 0x1059A348 slot 0x120
+0x1021914A	dsp	Scr0126_Reset::OnFocusIn	L	vtable 0x1059A348 slot 0x128
+0x102191FC	dsp	Scr0126_Reset::OnFocusOut	L	vtable 0x1059A348 slot 0x130
+0x10219278	dsp	Scr0126_Reset::OnKey	L	vtable 0x1059A348 slot 0x150
+0x102193A8	dsp	Scr0126_Reset::OnSlot158	L	vtable 0x1059A348 slot 0x158
+0x102199CC	dsp	Scr010A_Screen010A::ctor	C	stores vtable 0x1059A510;
+0x10219A06	dsp	Scr010A_Screen010A::dtor	L	vtable 0x1059A510 slot 0x8
+0x10219A56	dsp	Scr010A_Screen010A::Enter	L	vtable 0x1059A510 slot 0x68
+0x10219B64	dsp	Scr010A_Screen010A::Leave	L	vtable 0x1059A510 slot 0x70
+0x10219B72	dsp	Scr010A_Screen010A::slotA8	L	vtable 0x1059A510 slot 0xA8
+0x10219BAE	dsp	Scr010A_Screen010A::BuildParts	C	RegisterInformationTable(0x105896BC) + CreateComponent x N
+0x10219E68	dsp	Scr010A_Screen010A::OnKey	L	vtable 0x1059A510 slot 0x150
+0x1021A48C	dsp	Scr010A_Screen010A::OnSlot158	L	vtable 0x1059A510 slot 0x158
+0x1021A866	dsp	Scr0125_Screen0125::ctor	C	stores vtable 0x1059A760; App screen slot 78 (this+0x9C+4*78)
+0x1021A8B4	dsp	Scr0125_Screen0125::dtor	L	vtable 0x1059A760 slot 0x8
+0x1021A904	dsp	Scr0125_Screen0125::Enter	L	vtable 0x1059A760 slot 0x68
+0x1021AA42	dsp	Scr0125_Screen0125::Leave	L	vtable 0x1059A760 slot 0x70
+0x1021AC0E	dsp	Scr0125_Screen0125::slotA8	L	vtable 0x1059A760 slot 0xA8
+0x1021ACCE	dsp	Scr0125_Screen0125::vslotD8	L	vtable 0x1059A760 slot 0xD8
+0x1021ACF2	dsp	Scr0125_Screen0125::BuildParts	C	RegisterInformationTable(0x105897AC) + CreateComponent x N
+0x1021B25E	dsp	Scr0125_Screen0125::GetDefaultFocus	L	vtable 0x1059A760 slot 0x120
+0x1021B272	dsp	Scr0125_Screen0125::OnFocusIn	L	vtable 0x1059A760 slot 0x128
+0x1021B6F2	dsp	Scr0125_Screen0125::OnKey	L	vtable 0x1059A760 slot 0x150
+0x1021B930	dsp	Scr0125_Screen0125::OnSlot158	L	vtable 0x1059A760 slot 0x158
+0x1021B95E	dsp	Scr0125_Screen0125::OnSlot160	L	vtable 0x1059A760 slot 0x160
+0x1021C3B0	dsp	Scr0115_PlaybackDisplayMethod::ctor	C	stores vtable 0x1059A9C0; App screen slot 60 (this+0x9C+4*60)
+0x1021C3F6	dsp	Scr0115_PlaybackDisplayMethod::dtor	L	vtable 0x1059A9C0 slot 0x8
+0x1021C446	dsp	Scr0115_PlaybackDisplayMethod::Enter	L	vtable 0x1059A9C0 slot 0x68
+0x1021C53C	dsp	Scr0115_PlaybackDisplayMethod::Leave	L	vtable 0x1059A9C0 slot 0x70
+0x1021C54A	dsp	Scr0115_PlaybackDisplayMethod::BuildParts	C	RegisterInformationTable(0x10589D84) + CreateComponent x N
+0x1021CD48	dsp	Scr0115_PlaybackDisplayMethod::GetDefaultFocus	L	vtable 0x1059A9C0 slot 0x120
+0x1021CD7A	dsp	Scr0115_PlaybackDisplayMethod::OnFocusIn	L	vtable 0x1059A9C0 slot 0x128
+0x1021D69A	dsp	Scr0116_InstantReview::ctor	C	stores vtable 0x1059ACCC; App screen slot 55 (this+0x9C+4*55)
+0x1021D6E4	dsp	Scr0116_InstantReview::dtor	L	vtable 0x1059ACCC slot 0x8
+0x1021D734	dsp	Scr0116_InstantReview::Enter	L	vtable 0x1059ACCC slot 0x68
+0x1021D83C	dsp	Scr0116_InstantReview::BuildParts	C	RegisterInformationTable(0x1058A0CC) + CreateComponent x N
+0x1021E0E4	dsp	Scr0116_InstantReview::GetDefaultFocus	L	vtable 0x1059ACCC slot 0x120
+0x1021EB44	dsp	Scr0158_FileFormat::ctor	C	stores vtable 0x1059B04C; App screen slot 38 (this+0x9C+4*38)
+0x1021EB86	dsp	Scr0158_FileFormat::dtor	L	vtable 0x1059B04C slot 0x8
+0x1021EBD6	dsp	Scr0158_FileFormat::Enter	L	vtable 0x1059B04C slot 0x68
+0x1021EC9A	dsp	Scr0158_FileFormat::slotA8	L	vtable 0x1059B04C slot 0xA8
+0x1021ECAA	dsp	Scr0158_FileFormat::vslotD8	L	vtable 0x1059B04C slot 0xD8
+0x1021ECC0	dsp	Scr0158_FileFormat::vslot98	L	vtable 0x1059B04C slot 0x98
+0x1021ECD6	dsp	Scr0158_FileFormat::BuildParts	C	RegisterInformationTable(0x1058A414) + CreateComponent x N
+0x1021F2D6	dsp	Scr0158_FileFormat::GetDefaultFocus	L	vtable 0x1059B04C slot 0x120
+0x1021F30C	dsp	Scr0158_FileFormat::OnFocusIn	L	vtable 0x1059B04C slot 0x128
+0x1021F362	dsp	Scr0158_FileFormat::OnKey	L	vtable 0x1059B04C slot 0x150
+0x1021F47C	dsp	Scr0158_FileFormat::OnSlot158	L	vtable 0x1059B04C slot 0x158
+0x1021FB32	dsp	Scr012A_CFn_AfWithRemote::ctor	C	stores vtable 0x1059B24C; App screen slot 92 (this+0x9C+4*92)
+0x1021FB70	dsp	Scr012A_CFn_AfWithRemote::dtor	L	vtable 0x1059B24C slot 0x8
+0x1021FBC0	dsp	Scr012A_CFn_AfWithRemote::Enter	L	vtable 0x1059B24C slot 0x68
+0x1021FC7C	dsp	Scr012A_CFn_AfWithRemote::BuildParts	C	RegisterInformationTable(0x1058A718) + CreateComponent x N
+0x1022009C	dsp	Scr012A_CFn_AfWithRemote::GetDefaultFocus	L	vtable 0x1059B24C slot 0x120
+0x102200D6	dsp	Scr012A_CFn_AfWithRemote::OnFocusIn	L	vtable 0x1059B24C slot 0x128
+0x102201F2	dsp	Scr012A_CFn_AfWithRemote::OnFocusOut	L	vtable 0x1059B24C slot 0x130
+0x102202D2	dsp	Scr012A_CFn_AfWithRemote::OnKey	L	vtable 0x1059B24C slot 0x150
+0x102203EA	dsp	Scr012A_CFn_AfWithRemote::OnSlot158	L	vtable 0x1059B24C slot 0x158
+0x10220782	dsp	Scr0157_ShakeReduction::ctor	C	stores vtable 0x1059B414; App screen slot 37 (this+0x9C+4*37)
+0x102207BC	dsp	Scr0157_ShakeReduction::dtor	L	vtable 0x1059B414 slot 0x8
+0x1022080C	dsp	Scr0157_ShakeReduction::Enter	L	vtable 0x1059B414 slot 0x68
+0x102208AA	dsp	Scr0157_ShakeReduction::slotA8	L	vtable 0x1059B414 slot 0xA8
+0x102208BC	dsp	Scr0157_ShakeReduction::BuildParts	C	RegisterInformationTable(0x1058BDBC) + CreateComponent x N
+0x10220BFE	dsp	Scr0157_ShakeReduction::GetDefaultFocus	L	vtable 0x1059B414 slot 0x120
+0x10220C40	dsp	Scr0157_ShakeReduction::OnFocusIn	L	vtable 0x1059B414 slot 0x128
+0x10220C94	dsp	Scr0157_ShakeReduction::OnKey	L	vtable 0x1059B414 slot 0x150
+0x10220DE6	dsp	Scr0157_ShakeReduction::OnSlot158	L	vtable 0x1059B414 slot 0x158
+0x102210C0	dsp	Scr0101_ModeGuide::ctor	C	stores vtable 0x1059B5DC; App screen slot 16 (this+0x9C+4*16)
+0x10221194	dsp	Scr0101_ModeGuide::dtor	L	vtable 0x1059B5DC slot 0x8
+0x102211E0	dsp	Scr0101_ModeGuide::Redraw	L	vtable 0x1059B5DC slot 0x58
+0x10221200	dsp	Scr0101_ModeGuide::Enter	L	vtable 0x1059B5DC slot 0x68
+0x102214E6	dsp	Scr0101_ModeGuide::Leave	L	vtable 0x1059B5DC slot 0x70
+0x10221538	dsp	Scr0101_ModeGuide::slotA8	L	vtable 0x1059B5DC slot 0xA8
+0x10221594	dsp	Scr0101_ModeGuide::slot78	L	vtable 0x1059B5DC slot 0x78
+0x10221756	dsp	Scr0101_ModeGuide::vslot80	L	vtable 0x1059B5DC slot 0x80
+0x102217F2	dsp	Scr0101_ModeGuide::BuildParts	C	RegisterInformationTable(0x1058BF24) + CreateComponent x N; ran in configured_mono,configured_tour,cp3_play,menu_then_shoot,tonecheck
+0x1022229C	dsp	Scr0101_ModeGuide::OnKey	L	vtable 0x1059B5DC slot 0x150
+0x1022250A	dsp	Scr0101_ModeGuide::OnSlot158	L	vtable 0x1059B5DC slot 0x158
+0x10222536	dsp	Scr0101_ModeGuide::OnSlot160	L	vtable 0x1059B5DC slot 0x160
+0x102234DC	dsp	Scr0047_StatusScreen::ctor	C	stores vtable 0x1059B930;
+0x1022382E	dsp	Scr0047_StatusScreen::dtor	L	vtable 0x1059B930 slot 0x8
+0x102238EC	dsp	Scr0047_StatusScreen::slot168	L	vtable 0x1059B930 slot 0x168
+0x1022391A	dsp	Scr0047_StatusScreen::slot170	L	vtable 0x1059B930 slot 0x170
+0x10223922	dsp	Scr0047_StatusScreen::Enter	L	vtable 0x1059B930 slot 0x68
+0x10223CC4	dsp	Scr0047_StatusScreen::Leave	L	vtable 0x1059B930 slot 0x70
+0x10223D00	dsp	Scr0047_StatusScreen::vslotD8	L	vtable 0x1059B930 slot 0xD8
+0x10223D4A	dsp	Scr0047_StatusScreen::BuildParts	C	RegisterInformationTable(0x1058C528) + CreateComponent x N; ran in configured_mono,configured_tour,cp3_play,menu_then_shoot,playback,shoot_idle,shoot_three,tonecheck
+0x1022C69E	dsp	Scr0047_StatusScreen::OnKey	C	dyn: MENU -> RequestScreen (configured_tour, cp3_play)
+0x1022C93E	dsp	Scr0047_StatusScreen::OnSlot158	L	vtable 0x1059B930 slot 0x158
+0x1022C996	dsp	Scr0047_StatusScreen::OnSlot160	L	vtable 0x1059B930 slot 0x160
+0x1022C9E4	dsp	Scr0047_StatusScreen::vslot80	L	vtable 0x1059B930 slot 0x80
+0x10230F1E	dsp	Scr0127_StringsDispTest::ctor	C	stores vtable 0x1059C0F4; App screen slot 63 (this+0x9C+4*63)
+0x10230F52	dsp	Scr0127_StringsDispTest::dtor	L	vtable 0x1059C0F4 slot 0x8
+0x10230FA2	dsp	Scr0127_StringsDispTest::Enter	L	vtable 0x1059C0F4 slot 0x68
+0x1023102A	dsp	Scr0127_StringsDispTest::BuildParts	C	RegisterInformationTable(0x1058E0A4) + CreateComponent x N
+0x102314A0	dsp	Scr0127_StringsDispTest::GetDefaultFocus	L	vtable 0x1059C0F4 slot 0x120
+0x102314C8	dsp	Scr0127_StringsDispTest::OnKey	L	vtable 0x1059C0F4 slot 0x150
+0x10231548	dsp	Scr0127_StringsDispTest::OnSlot158	L	vtable 0x1059C0F4 slot 0x158
+0x10231660	dsp	Scr0103_MsgOkCancel0103::ctor	C	stores vtable 0x1059C2C0; App screen slot 18 (this+0x9C+4*18)
+0x1023171E	dsp	Scr0103_MsgOkCancel0103::dtor	L	vtable 0x1059C2C0 slot 0x8
+0x10231752	dsp	Scr0103_MsgOkCancel0103::Enter	L	vtable 0x1059C2C0 slot 0x68
+0x102318EA	dsp	Scr0103_MsgOkCancel0103::Leave	L	vtable 0x1059C2C0 slot 0x70
+0x10231918	dsp	Scr0103_MsgOkCancel0103::slotA8	L	vtable 0x1059C2C0 slot 0xA8
+0x10231960	dsp	Scr0103_MsgOkCancel0103::vslotA0	L	vtable 0x1059C2C0 slot 0xA0
+0x10231990	dsp	Scr0103_MsgOkCancel0103::BuildParts	C	RegisterInformationTable(0x1058E270) + CreateComponent x N
+0x10233420	dsp	Scr0106_WhiteBalance::ctor	C	stores vtable 0x1059C644; App screen slot 21 (this+0x9C+4*21)
+0x102336E0	dsp	Scr0106_WhiteBalance::dtor	L	vtable 0x1059C644 slot 0x8
+0x10233714	dsp	Scr0106_WhiteBalance::Enter	L	vtable 0x1059C644 slot 0x68
+0x102342D2	dsp	Scr0106_WhiteBalance::Leave	L	vtable 0x1059C644 slot 0x70
+0x1023434E	dsp	Scr0106_WhiteBalance::slotA8	L	vtable 0x1059C644 slot 0xA8
+0x10234396	dsp	Scr0106_WhiteBalance::slot78	L	vtable 0x1059C644 slot 0x78
+0x1023454A	dsp	Scr0106_WhiteBalance::vslotD8	L	vtable 0x1059C644 slot 0xD8
+0x10234592	dsp	Scr0106_WhiteBalance::vslot88	L	vtable 0x1059C644 slot 0x88
+0x102345FE	dsp	Scr0106_WhiteBalance::vslot98	L	vtable 0x1059C644 slot 0x98
+0x10234AB2	dsp	Scr0106_WhiteBalance::vslotA0	L	vtable 0x1059C644 slot 0xA0
+0x10235210	dsp	Scr0106_WhiteBalance::BuildParts	C	RegisterInformationTable(0x1058EAF4) + CreateComponent x N
+0x10235B08	dsp	Scr0106_WhiteBalance::OnKey	L	vtable 0x1059C644 slot 0x150
+0x1023818A	dsp	Scr0144_Screen0144::ctor	C	stores vtable 0x1059CCD4; App screen slot 90 (this+0x9C+4*90)
+0x102381C8	dsp	Scr0144_Screen0144::dtor	L	vtable 0x1059CCD4 slot 0x8
+0x10238218	dsp	Scr0144_Screen0144::Enter	L	vtable 0x1059CCD4 slot 0x68
+0x102382D4	dsp	Scr0144_Screen0144::BuildParts	C	RegisterInformationTable(0x1058F01C) + CreateComponent x N
+0x10238804	dsp	Scr0144_Screen0144::GetDefaultFocus	L	vtable 0x1059CCD4 slot 0x120
+0x1023884C	dsp	Scr0144_Screen0144::OnFocusIn	L	vtable 0x1059CCD4 slot 0x128
+0x102389D0	dsp	Scr0144_Screen0144::OnFocusOut	L	vtable 0x1059CCD4 slot 0x130
+0x10238B08	dsp	Scr0144_Screen0144::OnKey	L	vtable 0x1059CCD4 slot 0x150
+0x10238C20	dsp	Scr0144_Screen0144::OnSlot158	L	vtable 0x1059CCD4 slot 0x158
+0x10238FCA	dsp	Scr0105_MsgCancel0105::ctor	C	stores vtable 0x1059CEA4;
+0x10239034	dsp	Scr0105_MsgCancel0105::dtor	L	vtable 0x1059CEA4 slot 0x8
+0x10239068	dsp	Scr0105_MsgCancel0105::Enter	L	vtable 0x1059CEA4 slot 0x68
+0x102395EC	dsp	Scr0105_MsgCancel0105::Leave	L	vtable 0x1059CEA4 slot 0x70
+0x1023963E	dsp	Scr0105_MsgCancel0105::slotA8	L	vtable 0x1059CEA4 slot 0xA8
+0x10239686	dsp	Scr0105_MsgCancel0105::slot78	L	vtable 0x1059CEA4 slot 0x78
+0x102397E0	dsp	Scr0105_MsgCancel0105::vslotD8	L	vtable 0x1059CEA4 slot 0xD8
+0x10239828	dsp	Scr0105_MsgCancel0105::vslot98	L	vtable 0x1059CEA4 slot 0x98
+0x10239AAE	dsp	Scr0105_MsgCancel0105::vslotA0	L	vtable 0x1059CEA4 slot 0xA0
+0x10239F1C	dsp	Scr0105_MsgCancel0105::BuildParts	C	RegisterInformationTable(0x1058F268) + CreateComponent x N
+0x1023D6AE	dsp	Scr0145_CFn_FlashWireless::ctor	C	stores vtable 0x1059D2E0; App screen slot 98 (this+0x9C+4*98)
+0x1023D6EC	dsp	Scr0145_CFn_FlashWireless::dtor	L	vtable 0x1059D2E0 slot 0x8
+0x1023D73C	dsp	Scr0145_CFn_FlashWireless::Enter	L	vtable 0x1059D2E0 slot 0x68
+0x1023D7F8	dsp	Scr0145_CFn_FlashWireless::BuildParts	C	RegisterInformationTable(0x1058F8C8) + CreateComponent x N
+0x1023DBF6	dsp	Scr0145_CFn_FlashWireless::GetDefaultFocus	L	vtable 0x1059D2E0 slot 0x120
+0x1023DC30	dsp	Scr0145_CFn_FlashWireless::OnFocusIn	L	vtable 0x1059D2E0 slot 0x128
+0x1023DD4C	dsp	Scr0145_CFn_FlashWireless::OnFocusOut	L	vtable 0x1059D2E0 slot 0x130
+0x1023DE2C	dsp	Scr0145_CFn_FlashWireless::OnKey	L	vtable 0x1059D2E0 slot 0x150
+0x1023DF44	dsp	Scr0145_CFn_FlashWireless::OnSlot158	L	vtable 0x1059D2E0 slot 0x158
+0x1023E270	dsp	Scr0152_WorldTimeCity::ctor	C	stores vtable 0x1059DA84; App screen slot 70 (this+0x9C+4*70)
+0x1023E2F2	dsp	Scr0152_WorldTimeCity::dtor	L	vtable 0x1059DA84 slot 0x8
+0x1023E358	dsp	Scr0152_WorldTimeCity::Enter	L	vtable 0x1059DA84 slot 0x68
+0x1023E4F2	dsp	Scr0152_WorldTimeCity::Leave	L	vtable 0x1059DA84 slot 0x70
+0x1023E500	dsp	Scr0152_WorldTimeCity::slotA8	L	vtable 0x1059DA84 slot 0xA8
+0x1023E542	dsp	Scr0152_WorldTimeCity::slot168	L	vtable 0x1059DA84 slot 0x168
+0x1023E552	dsp	Scr0152_WorldTimeCity::BuildParts	C	RegisterInformationTable(0x1058FA98) + CreateComponent x N
+0x10240DC8	dsp	Scr0152_WorldTimeCity::GetDefaultFocus	L	vtable 0x1059DA84 slot 0x120
+0x10240E06	dsp	Scr0152_WorldTimeCity::OnFocusIn	L	vtable 0x1059DA84 slot 0x128
+0x10240EA4	dsp	Scr0152_WorldTimeCity::OnFocusOut	L	vtable 0x1059DA84 slot 0x130
+0x10240EFE	dsp	Scr0152_WorldTimeCity::OnKey	L	vtable 0x1059DA84 slot 0x150
+0x10241074	dsp	Scr0152_WorldTimeCity::OnSlot158	L	vtable 0x1059DA84 slot 0x158
+0x102410BE	dsp	Scr0152_WorldTimeCity::OnSlot160	L	vtable 0x1059DA84 slot 0x160
+0x1024223E	dsp	Scr0128_WorldTime::ctor	C	stores vtable 0x1059E050; App screen slot 69 (this+0x9C+4*69)
+0x102422E6	dsp	Scr0128_WorldTime::dtor	L	vtable 0x1059E050 slot 0x8
+0x1024235A	dsp	Scr0128_WorldTime::Enter	L	vtable 0x1059E050 slot 0x68
+0x102424DA	dsp	Scr0128_WorldTime::Leave	L	vtable 0x1059E050 slot 0x70
+0x102424F8	dsp	Scr0128_WorldTime::BuildParts	C	RegisterInformationTable(0x105903E8) + CreateComponent x N
+0x10247062	dsp	Scr0128_WorldTime::GetDefaultFocus	L	vtable 0x1059E050 slot 0x120
+0x10247D40	dsp	App::App	L	vtable 0x1059E4E8 (shooting/menu application, owns screens)
+0x102483CE	dsp	App::CreateScreens	C	news ~105 screen objects into this+0x9C[idx] (model variants via 0x103CBEA6/0x103CBED2)
+0x1024CE6C	dsp	App::App(most-derived)	L	size 0x320, vtable 0x1059EC98 + 20 interface vtables
+0x1024D50A	dsp	App::OnKeyInfo	C	App vslot 0x30; KeyInfo from system controller 0x1049ECC4; SW-S/SW-R handling; forwards to screen vslot 0xD0
+0x1024DE6E	dsp	App::TaskMain	C	task loop: waits flag +0x310, ChangeScreen from +0x2A0/+0x2A8 requests
+0x1024E87E	dsp	App::OnUiEvent(eventId,arg)	L	host vslot 0x28 (dyn from RecMenu2 OnKey/OnFocusIn); switch on 0x0110xxxx/0x0111xxxx/0x009xxxxx event ids
+0x1024F528	dsp	App::RequestScreen(idx,arg)	C	host vslot 0x10 (dyn: RecMenu2 OnKey); special idx 0x19/0x1A/0x6A; 0x10250CA6 stores, flag 0x800 on +0x310 wakes TaskMain
+0x1024F604	dsp	App::RequestClose(reason)	C	host vslot 0x18 (dyn from MenuScreen::RequestClose); sets +0x75, return screen +0x8C via 0x1025004E, flag 0x80
+0x1024FDB0	dsp	App::ChangeScreen(idx,arg)	C	old->vslot 0x70 Leave, new->vslot 0x68 Enter, +0x98 = current, +0x80 = idx, 0x6A = none
+0x1025004E	dsp	App::GetReturnScreen	G	called by RequestClose
+0x10250B7C	dsp	App::IndexOfScreen(obj)	C	linear search of this+0x9C[0..0x69]
+0x10250BAC	dsp	App::GetScreen(idx)	C	returns this+0x9C+4*idx
+0x10250CA6	dsp	App::StoreScreenRequest	L	called by RequestScreen
+0x1027F48A	dsp	Scr0310_Screen0310::ctor	C	stores vtable 0x105AF4D8;
+0x1027F4E2	dsp	Scr0310_Screen0310::dtor	L	vtable 0x105AF4D8 slot 0x8
+0x1027F534	dsp	Scr0310_Screen0310::BuildParts	C	RegisterInformationTable(0x1059F22C) + CreateComponent x N
+0x1027F802	dsp	Scr0310_Screen0310::vslot88	L	vtable 0x105AF4D8 slot 0x88
+0x1027FB8E	dsp	Scr031D_Screen031D::ctor	C	stores vtable 0x105AF5E8;
+0x1027FBEA	dsp	Scr031D_Screen031D::dtor	L	vtable 0x105AF5E8 slot 0x8
+0x1027FC3C	dsp	Scr031D_Screen031D::BuildParts	C	RegisterInformationTable(0x1059F344) + CreateComponent x N
+0x102861B0	dsp	Scr031D_Screen031D::vslot88	L	vtable 0x105AF5E8 slot 0x88
+0x10286B84	dsp	Scr031D_Screen031D::vslot90	L	vtable 0x105AF5E8 slot 0x90
+0x1028E510	dsp	Scr0312_Screen0312::ctor	C	stores vtable 0x105B00C8;
+0x1028E568	dsp	Scr0312_Screen0312::dtor	L	vtable 0x105B00C8 slot 0x8
+0x1028E5BA	dsp	Scr0312_Screen0312::BuildParts	C	RegisterInformationTable(0x105A1180) + CreateComponent x N
+0x1028EAB2	dsp	Scr0312_Screen0312::vslot88	L	vtable 0x105B00C8 slot 0x88
+0x1028F36C	dsp	Scr0311_Screen0311::ctor	C	stores vtable 0x105B01DC;
+0x1028F45E	dsp	Scr0311_Screen0311::dtor	L	vtable 0x105B01DC slot 0x8
+0x1028F4B0	dsp	Scr0311_Screen0311::BuildParts	C	RegisterInformationTable(0x105A1360) + CreateComponent x N
+0x10290A02	dsp	Scr0311_Screen0311::vslotB0	L	vtable 0x105B01DC slot 0xB0
+0x10290E24	dsp	Scr0311_Screen0311::vslotB8	L	vtable 0x105B01DC slot 0xB8
+0x10291112	dsp	Scr0311_Screen0311::vslotC0	L	vtable 0x105B01DC slot 0xC0
+0x10291164	dsp	Scr0311_Screen0311::vslotC8	L	vtable 0x105B01DC slot 0xC8
+0x102911C6	dsp	Scr0311_Screen0311::vslotD0	L	vtable 0x105B01DC slot 0xD0
+0x10291228	dsp	Scr0311_Screen0311::vslotD8	L	vtable 0x105B01DC slot 0xD8
+0x10291288	dsp	Scr0311_Screen0311::vslotE0	L	vtable 0x105B01DC slot 0xE0
+0x10291292	dsp	Scr0311_Screen0311::vslotE8	L	vtable 0x105B01DC slot 0xE8
+0x10291362	dsp	Scr0311_Screen0311::vslotF0	L	vtable 0x105B01DC slot 0xF0
+0x1029142A	dsp	Scr0311_Screen0311::vslotF8	L	vtable 0x105B01DC slot 0xF8
+0x10291452	dsp	Scr0311_Screen0311::vslot100	L	vtable 0x105B01DC slot 0x100
+0x10291B88	dsp	Scr0307_Screen0307::ctor	C	stores vtable 0x105B03A4;
+0x10291BE0	dsp	Scr0307_Screen0307::dtor	L	vtable 0x105B03A4 slot 0x8
+0x10291C32	dsp	Scr0307_Screen0307::BuildParts	C	RegisterInformationTable(0x105A1874) + CreateComponent x N
+0x102928AE	dsp	Scr0307_Screen0307::vslot90	L	vtable 0x105B03A4 slot 0x90
+0x10292C60	dsp	Scr0307_Screen0307::vslot98	L	vtable 0x105B03A4 slot 0x98
+0x1029351E	dsp	Scr0309_Screen0309::ctor	C	stores vtable 0x105B04C8;
+0x10293570	dsp	Scr0309_Screen0309::dtor	L	vtable 0x105B04C8 slot 0x8
+0x102935C2	dsp	Scr0309_Screen0309::BuildParts	C	RegisterInformationTable(0x105A1A04) + CreateComponent x N; ran in configured_mono,playback
+0x102937E4	dsp	Scr0309_Screen0309::vslot90	L	vtable 0x105B04C8 slot 0x90
+0x102939D2	dsp	Scr0308_Screen0308::ctor	C	stores vtable 0x105B05E8;
+0x10293A2E	dsp	Scr0308_Screen0308::dtor	L	vtable 0x105B05E8 slot 0x8
+0x10293A80	dsp	Scr0308_Screen0308::BuildParts	C	RegisterInformationTable(0x105A1B1C) + CreateComponent x N
+0x10295C6C	dsp	Scr0314_Screen0314::ctor	C	stores vtable 0x105B072C;
+0x10295CC4	dsp	Scr0314_Screen0314::dtor	L	vtable 0x105B072C slot 0x8
+0x10295D16	dsp	Scr0314_Screen0314::BuildParts	C	RegisterInformationTable(0x105A1DD8) + CreateComponent x N
+0x102961E8	dsp	Scr0314_Screen0314::vslot88	L	vtable 0x105B072C slot 0x88
+0x10296A1E	dsp	Scr0313_Screen0313::ctor	C	stores vtable 0x105B0840;
+0x10296A7A	dsp	Scr0313_Screen0313::dtor	L	vtable 0x105B0840 slot 0x8
+0x10296ACC	dsp	Scr0313_Screen0313::BuildParts	C	RegisterInformationTable(0x105A1FA4) + CreateComponent x N; ran in configured_mono,playback
+0x102971AC	dsp	Scr0313_Screen0313::vslot88	L	vtable 0x105B0840 slot 0x88
+0x10297474	dsp	Scr0313_Screen0313::vslot90	L	vtable 0x105B0840 slot 0x90
+0x1029AB1C	dsp	Scr0326_Screen0326::ctor	C	stores vtable 0x105B0960;
+0x1029AC0E	dsp	Scr0326_Screen0326::dtor	L	vtable 0x105B0960 slot 0x8
+0x1029AC60	dsp	Scr0326_Screen0326::BuildParts	C	RegisterInformationTable(0x105A2238) + CreateComponent x N
+0x1029C1DE	dsp	Scr0326_Screen0326::vslotB0	L	vtable 0x105B0960 slot 0xB0
+0x1029C600	dsp	Scr0326_Screen0326::vslotB8	L	vtable 0x105B0960 slot 0xB8
+0x1029C8EE	dsp	Scr0326_Screen0326::vslotC0	L	vtable 0x105B0960 slot 0xC0
+0x1029C940	dsp	Scr0326_Screen0326::vslotC8	L	vtable 0x105B0960 slot 0xC8
+0x1029C9A2	dsp	Scr0326_Screen0326::vslotD0	L	vtable 0x105B0960 slot 0xD0
+0x1029CA04	dsp	Scr0326_Screen0326::vslotD8	L	vtable 0x105B0960 slot 0xD8
+0x1029CA64	dsp	Scr0326_Screen0326::vslotE0	L	vtable 0x105B0960 slot 0xE0
+0x1029CA6E	dsp	Scr0326_Screen0326::vslotE8	L	vtable 0x105B0960 slot 0xE8
+0x1029CB3E	dsp	Scr0326_Screen0326::vslotF0	L	vtable 0x105B0960 slot 0xF0
+0x1029CC06	dsp	Scr0326_Screen0326::vslotF8	L	vtable 0x105B0960 slot 0xF8
+0x1029CC2E	dsp	Scr0326_Screen0326::vslot100	L	vtable 0x105B0960 slot 0x100
+0x1029D08E	dsp	Scr0323_Screen0323::ctor	C	stores vtable 0x105B0B2C;
+0x1029D106	dsp	Scr0323_Screen0323::dtor	L	vtable 0x105B0B2C slot 0x8
+0x1029D158	dsp	Scr0323_Screen0323::BuildParts	C	RegisterInformationTable(0x105A2760) + CreateComponent x N
+0x1029EA02	dsp	Scr0323_Screen0323::vslot88	L	vtable 0x105B0B2C slot 0x88
+0x102A0C50	dsp	Scr0325_Screen0325::ctor	C	stores vtable 0x105B0C6C;
+0x102A0D1A	dsp	Scr0325_Screen0325::dtor	L	vtable 0x105B0C6C slot 0x8
+0x102A0D6C	dsp	Scr0325_Screen0325::BuildParts	C	RegisterInformationTable(0x105A30D4) + CreateComponent x N
+0x102A1CAA	dsp	Scr0325_Screen0325::vslot88	L	vtable 0x105B0C6C slot 0x88
+0x102A1E76	dsp	Scr0325_Screen0325::vslotB0	L	vtable 0x105B0C6C slot 0xB0
+0x102A2352	dsp	Scr0325_Screen0325::vslotB8	L	vtable 0x105B0C6C slot 0xB8
+0x102A2500	dsp	Scr0325_Screen0325::vslotC0	L	vtable 0x105B0C6C slot 0xC0
+0x102A255C	dsp	Scr0325_Screen0325::vslotC8	L	vtable 0x105B0C6C slot 0xC8
+0x102A25BE	dsp	Scr0325_Screen0325::vslotD0	L	vtable 0x105B0C6C slot 0xD0
+0x102A2620	dsp	Scr0325_Screen0325::vslotD8	L	vtable 0x105B0C6C slot 0xD8
+0x102A2680	dsp	Scr0325_Screen0325::vslotE0	L	vtable 0x105B0C6C slot 0xE0
+0x102A268A	dsp	Scr0325_Screen0325::vslotE8	L	vtable 0x105B0C6C slot 0xE8
+0x102A278A	dsp	Scr0325_Screen0325::vslotF0	L	vtable 0x105B0C6C slot 0xF0
+0x102A287C	dsp	Scr0325_Screen0325::vslotF8	L	vtable 0x105B0C6C slot 0xF8
+0x102A28B4	dsp	Scr0325_Screen0325::vslot100	L	vtable 0x105B0C6C slot 0x100
+0x102A28D0	dsp	Scr0325_Screen0325::vslot108	L	vtable 0x105B0C6C slot 0x108
+0x102A309E	dsp	Scr0327_Screen0327::ctor	C	stores vtable 0x105B0E48;
+0x102A30FA	dsp	Scr0327_Screen0327::dtor	L	vtable 0x105B0E48 slot 0x8
+0x102A314C	dsp	Scr0327_Screen0327::BuildParts	C	RegisterInformationTable(0x105A3714) + CreateComponent x N
+0x102A36A0	dsp	Scr0327_Screen0327::vslot88	L	vtable 0x105B0E48 slot 0x88
+0x102A39B0	dsp	Scr0327_Screen0327::vslot90	L	vtable 0x105B0E48 slot 0x90
+0x102A4FF6	dsp	Scr0324_Screen0324::ctor	C	stores vtable 0x105B0F58;
+0x102A5048	dsp	Scr0324_Screen0324::dtor	L	vtable 0x105B0F58 slot 0x8
+0x102A509A	dsp	Scr0324_Screen0324::BuildParts	C	RegisterInformationTable(0x105A3908) + CreateComponent x N
+0x102A53C8	dsp	Scr0324_Screen0324::vslot88	L	vtable 0x105B0F58 slot 0x88
+0x102A5594	dsp	Scr0324_Screen0324::vslot90	L	vtable 0x105B0F58 slot 0x90
+0x102A5654	dsp	Scr0324_Screen0324::vslot98	L	vtable 0x105B0F58 slot 0x98
+0x102A5936	dsp	Scr031A_Screen031A::ctor	C	stores vtable 0x105B1088;
+0x102A5988	dsp	Scr031A_Screen031A::dtor	L	vtable 0x105B1088 slot 0x8
+0x102A59DA	dsp	Scr031A_Screen031A::BuildParts	C	RegisterInformationTable(0x105A3AAC) + CreateComponent x N
+0x102A5CCA	dsp	Scr031A_Screen031A::vslot88	L	vtable 0x105B1088 slot 0x88
+0x102A5FC8	dsp	Scr0318_Screen0318::ctor	C	stores vtable 0x105B11A0;
+0x102A6020	dsp	Scr0318_Screen0318::dtor	L	vtable 0x105B11A0 slot 0x8
+0x102A6072	dsp	Scr0318_Screen0318::BuildParts	C	RegisterInformationTable(0x105A3C28) + CreateComponent x N
+0x102A62A8	dsp	Scr0318_Screen0318::vslot88	L	vtable 0x105B11A0 slot 0x88
+0x102A655A	dsp	Scr0319_Screen0319::ctor	C	stores vtable 0x105B12B0;
+0x102A65AC	dsp	Scr0319_Screen0319::dtor	L	vtable 0x105B12B0 slot 0x8
+0x102A65FE	dsp	Scr0319_Screen0319::BuildParts	C	RegisterInformationTable(0x105A3D2C) + CreateComponent x N
+0x102A698E	dsp	Scr0319_Screen0319::vslot88	L	vtable 0x105B12B0 slot 0x88
+0x102A6B5A	dsp	Scr0319_Screen0319::vslot90	L	vtable 0x105B12B0 slot 0x90
+0x102A6D66	dsp	Scr0330_Screen0330::ctor	C	stores vtable 0x105B13D8;
+0x102A6DB8	dsp	Scr0330_Screen0330::dtor	L	vtable 0x105B13D8 slot 0x8
+0x102A6E0A	dsp	Scr0330_Screen0330::BuildParts	C	RegisterInformationTable(0x105A3F0C) + CreateComponent x N
+0x102A6E9A	dsp	Scr0330_Screen0330::vslot88	L	vtable 0x105B13D8 slot 0x88
+0x102A70AA	dsp	Scr0302_Screen0302::ctor	C	stores vtable 0x105B14E8;
+0x102A70FC	dsp	Scr0302_Screen0302::dtor	L	vtable 0x105B14E8 slot 0x8
+0x102A714E	dsp	Scr0302_Screen0302::BuildParts	C	RegisterInformationTable(0x105A3F5C) + CreateComponent x N
+0x102A74E8	dsp	Scr0304_Screen0304::ctor	C	stores vtable 0x105B1610;
+0x102A753A	dsp	Scr0304_Screen0304::dtor	L	vtable 0x105B1610 slot 0x8
+0x102A758C	dsp	Scr0304_Screen0304::BuildParts	C	RegisterInformationTable(0x105A3FFC) + CreateComponent x N; ran in configured_mono,playback
+0x102AA204	dsp	Scr0304_Screen0304::vslot90	L	vtable 0x105B1610 slot 0x90
+0x102AA284	dsp	Scr0304_Screen0304::vslot98	L	vtable 0x105B1610 slot 0x98
+0x102AA31E	dsp	Scr0304_Screen0304::vslotA0	L	vtable 0x105B1610 slot 0xA0
+0x102AF7E4	dsp	Scr0301_Screen0301::ctor	C	stores vtable 0x105B1D84;
+0x102AF83C	dsp	Scr0301_Screen0301::dtor	L	vtable 0x105B1D84 slot 0x8
+0x102AF88E	dsp	Scr0301_Screen0301::BuildParts	C	RegisterInformationTable(0x105A51B8) + CreateComponent x N; ran in configured_mono,playback
+0x102AFFF6	dsp	Scr0301_Screen0301::vslot88	L	vtable 0x105B1D84 slot 0x88
+0x102B077E	dsp	Scr0301_Screen0301::vslot90	L	vtable 0x105B1D84 slot 0x90
+0x102B0AA4	dsp	Scr0317_Screen0317::ctor	C	stores vtable 0x105B20AC;
+0x102B0AFC	dsp	Scr0317_Screen0317::dtor	L	vtable 0x105B20AC slot 0x8
+0x102B0B4E	dsp	Scr0317_Screen0317::BuildParts	C	RegisterInformationTable(0x105A5424) + CreateComponent x N
+0x102B0E1E	dsp	Scr0317_Screen0317::vslot88	L	vtable 0x105B20AC slot 0x88
+0x102B11B4	dsp	Scr0315_Screen0315::ctor	C	stores vtable 0x105B21BC;
+0x102B120C	dsp	Scr0315_Screen0315::dtor	L	vtable 0x105B21BC slot 0x8
+0x102B125E	dsp	Scr0315_Screen0315::BuildParts	C	RegisterInformationTable(0x105A553C) + CreateComponent x N
+0x102B14B8	dsp	Scr0315_Screen0315::vslot88	L	vtable 0x105B21BC slot 0x88
+0x102B1806	dsp	Scr0316_Screen0316::ctor	C	stores vtable 0x105B22CC;
+0x102B185E	dsp	Scr0316_Screen0316::dtor	L	vtable 0x105B22CC slot 0x8
+0x102B18B0	dsp	Scr0316_Screen0316::BuildParts	C	RegisterInformationTable(0x105A5654) + CreateComponent x N
+0x102B1C76	dsp	Scr0316_Screen0316::vslot88	L	vtable 0x105B22CC slot 0x88
+0x102B1EAC	dsp	Scr0316_Screen0316::vslot90	L	vtable 0x105B22CC slot 0x90
+0x102B294C	dsp	Scr0320_Screen0320::ctor	C	stores vtable 0x105B23EC;
+0x102B29A4	dsp	Scr0320_Screen0320::dtor	L	vtable 0x105B23EC slot 0x8
+0x102B29F6	dsp	Scr0320_Screen0320::BuildParts	C	RegisterInformationTable(0x105A580C) + CreateComponent x N
+0x102B3998	dsp	Scr0320_Screen0320::vslot88	L	vtable 0x105B23EC slot 0x88
+0x102B3A06	dsp	Scr0320_Screen0320::vslot90	L	vtable 0x105B23EC slot 0x90
+0x102B5EFC	dsp	Scr0305_Screen0305::ctor	C	stores vtable 0x105B2618;
+0x102B5F4E	dsp	Scr0305_Screen0305::dtor	L	vtable 0x105B2618 slot 0x8
+0x102B5FA0	dsp	Scr0305_Screen0305::BuildParts	C	RegisterInformationTable(0x105A5E38) + CreateComponent x N; ran in configured_mono,playback
+0x102B6652	dsp	Scr0305_Screen0305::vslot90	L	vtable 0x105B2618 slot 0x90
+0x102B73EE	dsp	Scr0305_Screen0305::vslot98	L	vtable 0x105B2618 slot 0x98
+0x102B7488	dsp	Scr0305_Screen0305::vslotA0	L	vtable 0x105B2618 slot 0xA0
+0x102B74FA	dsp	Scr0306_Screen0306::ctor	C	stores vtable 0x105B27A8;
+0x102B754C	dsp	Scr0306_Screen0306::dtor	L	vtable 0x105B27A8 slot 0x8
+0x102B759E	dsp	Scr0306_Screen0306::BuildParts	C	RegisterInformationTable(0x105A60B8) + CreateComponent x N
+0x102B79DC	dsp	Scr0306_Screen0306::vslot88	L	vtable 0x105B27A8 slot 0x88
+0x102B7C72	dsp	Scr0322_Screen0322::ctor	C	stores vtable 0x105B28C8;
+0x102B7CC4	dsp	Scr0322_Screen0322::dtor	L	vtable 0x105B28C8 slot 0x8
+0x102B7D16	dsp	Scr0322_Screen0322::BuildParts	C	RegisterInformationTable(0x105A6284) + CreateComponent x N
+0x102B9DB0	dsp	Scr0303_Screen0303::ctor	C	stores vtable 0x105B2A60;
+0x102B9E08	dsp	Scr0303_Screen0303::dtor	L	vtable 0x105B2A60 slot 0x8
+0x102B9E5A	dsp	Scr0303_Screen0303::BuildParts	C	RegisterInformationTable(0x105A6DC4) + CreateComponent x N; ran in configured_mono,playback
+0x102BB45E	dsp	Scr0303_Screen0303::vslot90	L	vtable 0x105B2A60 slot 0x90
+0x102BC06C	dsp	Scr0303_Screen0303::vslot98	L	vtable 0x105B2A60 slot 0x98
+0x102BC182	dsp	Scr0303_Screen0303::vslotA0	L	vtable 0x105B2A60 slot 0xA0
+0x102BC37C	dsp	Scr031C_Screen031C::ctor	C	stores vtable 0x105B2BE0;
+0x102BC3E8	dsp	Scr031C_Screen031C::dtor	L	vtable 0x105B2BE0 slot 0x8
+0x102BC43A	dsp	Scr031C_Screen031C::BuildParts	C	RegisterInformationTable(0x105A7080) + CreateComponent x N
+0x102BD182	dsp	Scr031C_Screen031C::vslot90	L	vtable 0x105B2BE0 slot 0x90
+0x102BED92	dsp	Scr0321_Screen0321::ctor	C	stores vtable 0x105B2D9C;
+0x102BEDE4	dsp	Scr0321_Screen0321::dtor	L	vtable 0x105B2D9C slot 0x8
+0x102BEE36	dsp	Scr0321_Screen0321::BuildParts	C	RegisterInformationTable(0x105A7530) + CreateComponent x N
+0x102BF0E4	dsp	Scr0321_Screen0321::vslot90	L	vtable 0x105B2D9C slot 0x90
+0x102BF3EC	dsp	PlayScreen::PlayScreen	L	base of all 0x03xx screens (50 callers), derives from GuiWindow directly; vtable 0x105B2EAC
+0x102BF4AE	dsp	Scr033B_Screen033B::vslot80	L	vtable 0x105CD368 slot 0x80
+0x102BF532	dsp	Scr0329_Screen0329::ctor	C	stores vtable 0x105B2FC0;
+0x102BF584	dsp	Scr0329_Screen0329::dtor	L	vtable 0x105B2FC0 slot 0x8
+0x102BF5D6	dsp	Scr0329_Screen0329::BuildParts	C	RegisterInformationTable(0x105A7698) + CreateComponent x N; ran in configured_mono,playback
+0x102C1546	dsp	Scr0329_Screen0329::vslot88	L	vtable 0x105B2FC0 slot 0x88
+0x102C1712	dsp	Scr0329_Screen0329::vslot90	L	vtable 0x105B2FC0 slot 0x90
+0x102C4418	dsp	Scr032C_Screen032C::ctor	C	stores vtable 0x105B325C;
+0x102C4492	dsp	Scr032C_Screen032C::dtor	L	vtable 0x105B325C slot 0x8
+0x102C44E4	dsp	Scr032C_Screen032C::BuildParts	C	RegisterInformationTable(0x105A83CC) + CreateComponent x N; ran in configured_mono,playback
+0x102C4964	dsp	Scr032C_Screen032C::vslot88	L	vtable 0x105B325C slot 0x88
+0x102C4CFA	dsp	Scr032C_Screen032C::vslot90	L	vtable 0x105B325C slot 0x90
+0x102C5672	dsp	Scr032D_Screen032D::ctor	C	stores vtable 0x105B3370;
+0x102C56CA	dsp	Scr032D_Screen032D::dtor	L	vtable 0x105B3370 slot 0x8
+0x102C571C	dsp	Scr032D_Screen032D::BuildParts	C	RegisterInformationTable(0x105A85E8) + CreateComponent x N; ran in configured_mono,playback
+0x102C5BD0	dsp	Scr032D_Screen032D::vslot88	L	vtable 0x105B3370 slot 0x88
+0x102C5E06	dsp	Scr032D_Screen032D::vslot90	L	vtable 0x105B3370 slot 0x90
+0x102C6AF4	dsp	Scr0328_Screen0328::ctor	C	stores vtable 0x105B3498;
+0x102C6B5C	dsp	Scr0328_Screen0328::dtor	L	vtable 0x105B3498 slot 0x8
+0x102C6BAE	dsp	Scr0328_Screen0328::BuildParts	C	RegisterInformationTable(0x105A8804) + CreateComponent x N; ran in configured_mono,playback
+0x102C7D7E	dsp	Scr0328_Screen0328::vslot88	L	vtable 0x105B3498 slot 0x88
+0x102C9016	dsp	Scr0328_Screen0328::vslot90	L	vtable 0x105B3498 slot 0x90
+0x102CA55C	dsp	Scr031F_Screen031F::ctor	C	stores vtable 0x105B36AC;
+0x102CA5B4	dsp	Scr031F_Screen031F::dtor	L	vtable 0x105B36AC slot 0x8
+0x102CA606	dsp	Scr031F_Screen031F::BuildParts	C	RegisterInformationTable(0x105A9128) + CreateComponent x N
+0x102CA8F6	dsp	Scr031F_Screen031F::vslot88	L	vtable 0x105B36AC slot 0x88
+0x102CAD5C	dsp	Scr032B_Screen032B::ctor	C	stores vtable 0x105B37C0;
+0x102CADAE	dsp	Scr032B_Screen032B::dtor	L	vtable 0x105B37C0 slot 0x8
+0x102CAE00	dsp	Scr032B_Screen032B::BuildParts	C	RegisterInformationTable(0x105A927C) + CreateComponent x N; ran in configured_mono,playback
+0x102CB548	dsp	Scr032B_Screen032B::vslot88	L	vtable 0x105B37C0 slot 0x88
+0x102CB714	dsp	Scr032B_Screen032B::vslot90	L	vtable 0x105B37C0 slot 0x90
+0x102CC18A	dsp	Scr032A_Screen032A::ctor	C	stores vtable 0x105B3A08;
+0x102CC1DC	dsp	Scr032A_Screen032A::dtor	L	vtable 0x105B3A08 slot 0x8
+0x102CC22E	dsp	Scr032A_Screen032A::BuildParts	C	RegisterInformationTable(0x105A967C) + CreateComponent x N; ran in configured_mono,playback
+0x102CCD28	dsp	Scr032A_Screen032A::vslot88	L	vtable 0x105B3A08 slot 0x88
+0x102CCEF4	dsp	Scr032A_Screen032A::vslot90	L	vtable 0x105B3A08 slot 0x90
+0x102CDDE8	dsp	Scr031B_Screen031B::ctor	C	stores vtable 0x105B3BCC;
+0x102CDE44	dsp	Scr031B_Screen031B::dtor	L	vtable 0x105B3BCC slot 0x8
+0x102CDE96	dsp	Scr031B_Screen031B::BuildParts	C	RegisterInformationTable(0x105A9C08) + CreateComponent x N
+0x102CE462	dsp	Scr031B_Screen031B::vslot90	L	vtable 0x105B3BCC slot 0x90
+0x102D015E	dsp	Scr015D_LiveViewMsg::ctor	C	stores vtable 0x105B413C; App screen slot 28 (this+0x9C+4*28)
+0x102D0520	dsp	Scr015D_LiveViewMsg::dtor	L	vtable 0x105B413C slot 0x8
+0x102D05FC	dsp	Scr015D_LiveViewMsg::HandleKeyInfo	L	vtable 0x105B413C slot 0xD0
+0x102D0674	dsp	Scr015D_LiveViewMsg::Enter	L	vtable 0x105B413C slot 0x68
+0x102D0B68	dsp	Scr015D_LiveViewMsg::vslot88	L	vtable 0x105B413C slot 0x88
+0x102D0B7C	dsp	Scr015D_LiveViewMsg::Leave	L	vtable 0x105B413C slot 0x70
+0x102D0E96	dsp	Scr015D_LiveViewMsg::vslotD8	L	vtable 0x105B413C slot 0xD8
+0x102D2F48	dsp	Scr015D_LiveViewMsg::vslotA0	L	vtable 0x105B413C slot 0xA0
+0x102D31EE	dsp	Scr015D_LiveViewMsg::BuildParts	C	RegisterInformationTable(0x105B4C40) + CreateComponent x N
+0x102E6272	dsp	Scr031E_Screen031E::ctor	C	stores vtable 0x105B4B30;
+0x102E62CE	dsp	Scr031E_Screen031E::dtor	L	vtable 0x105B4B30 slot 0x8
+0x102E6320	dsp	Scr031E_Screen031E::BuildParts	C	RegisterInformationTable(0x105B4950) + CreateComponent x N; ran in configured_mono,playback
+0x102E67E8	dsp	Scr031E_Screen031E::vslot88	L	vtable 0x105B4B30 slot 0x88
+0x102E6A42	dsp	Scr031E_Screen031E::vslot90	L	vtable 0x105B4B30 slot 0x90
+0x102EB74E	dsp	Scr032E_Screen032E::ctor	C	stores vtable 0x105B657C;
+0x102EB7A0	dsp	Scr032E_Screen032E::dtor	L	vtable 0x105B657C slot 0x8
+0x102EB7F2	dsp	Scr032E_Screen032E::BuildParts	C	RegisterInformationTable(0x105B5DE8) + CreateComponent x N
+0x102EBD44	dsp	Scr032E_Screen032E::vslot90	L	vtable 0x105B657C slot 0x90
+0x102EC42C	dsp	Scr0332_Screen0332::ctor	C	stores vtable 0x105B66CC;
+0x102EC49E	dsp	Scr0332_Screen0332::dtor	L	vtable 0x105B66CC slot 0x8
+0x102EC4F0	dsp	Scr0332_Screen0332::BuildParts	C	RegisterInformationTable(0x105B6814) + CreateComponent x N; ran in configured_mono,playback
+0x102EED84	dsp	Scr0332_Screen0332::vslot88	L	vtable 0x105B66CC slot 0x88
+0x102F1040	dsp	Scr0332_Screen0332::vslot90	L	vtable 0x105B66CC slot 0x90
+0x102F13DC	dsp	Scr0332_Screen0332::vslotA0	L	vtable 0x105B66CC slot 0xA0
+0x102F20EE	dsp	Scr0331_Screen0331::ctor	C	stores vtable 0x105B9C88;
+0x102F2140	dsp	Scr0331_Screen0331::dtor	L	vtable 0x105B9C88 slot 0x8
+0x102F2192	dsp	Scr0331_Screen0331::BuildParts	C	RegisterInformationTable(0x105B9864) + CreateComponent x N
+0x102F29B4	dsp	Scr0331_Screen0331::vslot88	L	vtable 0x105B9C88 slot 0x88
+0x102F2B80	dsp	Scr0331_Screen0331::vslot90	L	vtable 0x105B9C88 slot 0x90
+0x102F40FC	dsp	Scr01DB_RecMenuInputFocalLength::ctor	C	stores vtable 0x105BA54C; App screen slot 5 (this+0x9C+4*5)
+0x102F4164	dsp	Scr01DB_RecMenuInputFocalLength::dtor	L	vtable 0x105BA54C slot 0x8
+0x102F41B4	dsp	Scr01DB_RecMenuInputFocalLength::Enter	L	vtable 0x105BA54C slot 0x68
+0x102F4312	dsp	Scr01DB_RecMenuInputFocalLength::BuildParts	C	RegisterInformationTable(0x105BA010) + CreateComponent x N
+0x102F4C7A	dsp	Scr01DB_RecMenuInputFocalLength::GetDefaultFocus	L	vtable 0x105BA54C slot 0x120
+0x102F4CEC	dsp	Scr01DB_RecMenuInputFocalLength::OnFocusIn	L	vtable 0x105BA54C slot 0x128
+0x102F4F56	dsp	Scr01DB_RecMenuInputFocalLength::OnFocusOut	L	vtable 0x105BA54C slot 0x130
+0x102F5168	dsp	Scr01DB_RecMenuInputFocalLength::OnFocusIn2	L	vtable 0x105BA54C slot 0x138
+0x102F51A0	dsp	Scr01DB_RecMenuInputFocalLength::OnKey	L	vtable 0x105BA54C slot 0x150
+0x102F54F0	dsp	Scr01DB_RecMenuInputFocalLength::OnSlot158	L	vtable 0x105BA54C slot 0x158
+0x102F6674	dsp	Scr014D_MultiExposure::ctor	C	stores vtable 0x105BABCC; App screen slot 51 (this+0x9C+4*51)
+0x102F66C4	dsp	Scr014D_MultiExposure::dtor	L	vtable 0x105BABCC slot 0x8
+0x102F6714	dsp	Scr014D_MultiExposure::Enter	L	vtable 0x105BABCC slot 0x68
+0x102F67F4	dsp	Scr014D_MultiExposure::Leave	L	vtable 0x105BABCC slot 0x70
+0x102F6802	dsp	Scr014D_MultiExposure::BuildParts	C	RegisterInformationTable(0x105BA7E4) + CreateComponent x N
+0x102F715C	dsp	Scr014D_MultiExposure::GetDefaultFocus	L	vtable 0x105BABCC slot 0x120
+0x102F7D60	dsp	Scr01EB_SetupMenuExit01EB::ctor	C	stores vtable 0x105BB8A0; App screen slot 10 (this+0x9C+4*10)
+0x102F7DC0	dsp	Scr01EB_SetupMenuExit01EB::dtor	L	vtable 0x105BB8A0 slot 0x8
+0x102F7E10	dsp	Scr01EB_SetupMenuExit01EB::Enter	L	vtable 0x105BB8A0 slot 0x68
+0x102F7F36	dsp	Scr01EB_SetupMenuExit01EB::Leave	L	vtable 0x105BB8A0 slot 0x70
+0x102F7F44	dsp	Scr01EB_SetupMenuExit01EB::vslotD8	L	vtable 0x105BB8A0 slot 0xD8
+0x102F7F8A	dsp	Scr01EB_SetupMenuExit01EB::vslot98	L	vtable 0x105BB8A0 slot 0x98
+0x102F7FD4	dsp	Scr01EB_SetupMenuExit01EB::BuildParts	C	RegisterInformationTable(0x105BBF48) + CreateComponent x N
+0x102FA0AC	dsp	Scr017B_Memory017B::ctor	C	stores vtable 0x105BBAE4;
+0x102FA0E6	dsp	Scr017B_Memory017B::dtor	L	vtable 0x105BBAE4 slot 0x8
+0x102FA136	dsp	Scr017B_Memory017B::Enter	L	vtable 0x105BBAE4 slot 0x68
+0x102FA1DE	dsp	Scr017B_Memory017B::BuildParts	C	RegisterInformationTable(0x105BAF78) + CreateComponent x N
+0x102FA9E4	dsp	Scr017B_Memory017B::GetDefaultFocus	L	vtable 0x105BBAE4 slot 0x120
+0x102FA9F8	dsp	Scr017B_Memory017B::OnFocusIn	L	vtable 0x105BBAE4 slot 0x128
+0x102FAFEC	dsp	Scr017A_Memory017A::ctor	C	stores vtable 0x105BBDA0;
+0x102FB026	dsp	Scr017A_Memory017A::dtor	L	vtable 0x105BBDA0 slot 0x8
+0x102FB076	dsp	Scr017A_Memory017A::Enter	L	vtable 0x105BBDA0 slot 0x68
+0x102FB138	dsp	Scr017A_Memory017A::BuildParts	C	RegisterInformationTable(0x105BB350) + CreateComponent x N
+0x102FBBAA	dsp	Scr017A_Memory017A::GetDefaultFocus	L	vtable 0x105BBDA0 slot 0x120
+0x102FBBBE	dsp	Scr017A_Memory017A::OnFocusIn	L	vtable 0x105BBDA0 slot 0x128
+0x102FC340	dsp	Scr0175_DRangeSetting::ctor	C	stores vtable 0x105BF550; App screen slot 50 (this+0x9C+4*50)
+0x102FC386	dsp	Scr0175_DRangeSetting::dtor	L	vtable 0x105BF550 slot 0x8
+0x102FC3D6	dsp	Scr0175_DRangeSetting::Enter	L	vtable 0x105BF550 slot 0x68
+0x102FC4B4	dsp	Scr0175_DRangeSetting::Leave	L	vtable 0x105BF550 slot 0x70
+0x102FC4C4	dsp	Scr0175_DRangeSetting::BuildParts	C	RegisterInformationTable(0x105BC374) + CreateComponent x N
+0x102FC956	dsp	Scr0175_DRangeSetting::GetDefaultFocus	L	vtable 0x105BF550 slot 0x120
+0x102FC9CA	dsp	Scr0175_DRangeSetting::OnFocusIn	L	vtable 0x105BF550 slot 0x128
+0x102FCA84	dsp	Scr0175_DRangeSetting::OnFocusOut	L	vtable 0x105BF550 slot 0x130
+0x102FCAEE	dsp	Scr0175_DRangeSetting::OnKey	L	vtable 0x105BF550 slot 0x150
+0x102FCBDA	dsp	Scr0175_DRangeSetting::OnSlot158	L	vtable 0x105BF550 slot 0x158
+0x102FCE5E	dsp	Scr0161_CopyrightInfo::ctor	C	stores vtable 0x105BF7F0; App screen slot 75 (this+0x9C+4*75)
+0x102FCF3E	dsp	Scr0161_CopyrightInfo::dtor	L	vtable 0x105BF7F0 slot 0x8
+0x102FCF8E	dsp	Scr0161_CopyrightInfo::Enter	L	vtable 0x105BF7F0 slot 0x68
+0x102FD090	dsp	Scr0161_CopyrightInfo::BuildParts	C	RegisterInformationTable(0x105BED3C) + CreateComponent x N
+0x102FDA16	dsp	Scr0161_CopyrightInfo::GetDefaultFocus	L	vtable 0x105BF7F0 slot 0x120
+0x102FDA86	dsp	Scr0161_CopyrightInfo::OnFocusIn	L	vtable 0x105BF7F0 slot 0x128
+0x102FDB1C	dsp	Scr0161_CopyrightInfo::OnFocusOut	L	vtable 0x105BF7F0 slot 0x130
+0x102FDB80	dsp	Scr0161_CopyrightInfo::OnKey	L	vtable 0x105BF7F0 slot 0x150
+0x102FDCA2	dsp	Scr0161_CopyrightInfo::OnSlot158	L	vtable 0x105BF7F0 slot 0x158
+0x102FE768	dsp	Scr0162_CopyrightTextEntry::ctor	C	stores vtable 0x105BFFB0; App screen slot 76 (this+0x9C+4*76)
+0x102FE80E	dsp	Scr0162_CopyrightTextEntry::dtor	L	vtable 0x105BFFB0 slot 0x8
+0x102FE85E	dsp	Scr0162_CopyrightTextEntry::Enter	L	vtable 0x105BFFB0 slot 0x68
+0x102FEA02	dsp	Scr0162_CopyrightTextEntry::Leave	L	vtable 0x105BFFB0 slot 0x70
+0x102FEA10	dsp	Scr0162_CopyrightTextEntry::BuildParts	C	RegisterInformationTable(0x105BC588) + CreateComponent x N
+0x10307360	dsp	Scr0162_CopyrightTextEntry::GetDefaultFocus	L	vtable 0x105BFFB0 slot 0x120
+0x10307388	dsp	Scr0162_CopyrightTextEntry::OnFocusIn	L	vtable 0x105BFFB0 slot 0x128
+0x103073E4	dsp	Scr0162_CopyrightTextEntry::OnFocusOut	L	vtable 0x105BFFB0 slot 0x130
+0x10307412	dsp	Scr0162_CopyrightTextEntry::OnFocusIn2	L	vtable 0x105BFFB0 slot 0x138
+0x1030742E	dsp	Scr0162_CopyrightTextEntry::OnKey	L	vtable 0x105BFFB0 slot 0x150
+0x1030760E	dsp	Scr0162_CopyrightTextEntry::OnSlot158	L	vtable 0x105BFFB0 slot 0x158
+0x1030939C	dsp	Scr0153_StatusScreenSetting::ctor	C	stores vtable 0x105C02F4; App screen slot 71 (this+0x9C+4*71)
+0x103093DA	dsp	Scr0153_StatusScreenSetting::dtor	L	vtable 0x105C02F4 slot 0x8
+0x1030942A	dsp	Scr0153_StatusScreenSetting::Enter	L	vtable 0x105C02F4 slot 0x68
+0x103094F4	dsp	Scr0153_StatusScreenSetting::BuildParts	C	RegisterInformationTable(0x105BF234) + CreateComponent x N
+0x10309B92	dsp	Scr0153_StatusScreenSetting::GetDefaultFocus	L	vtable 0x105C02F4 slot 0x120
+0x10309BC4	dsp	Scr0153_StatusScreenSetting::OnFocusIn	L	vtable 0x105C02F4 slot 0x128
+0x1030A9D8	dsp	Scr0333_Screen0333::ctor	C	stores vtable 0x105C07E8;
+0x1030AA30	dsp	Scr0333_Screen0333::dtor	L	vtable 0x105C07E8 slot 0x8
+0x1030AA82	dsp	Scr0333_Screen0333::BuildParts	C	RegisterInformationTable(0x105C0528) + CreateComponent x N
+0x1030ACB8	dsp	Scr0333_Screen0333::vslot88	L	vtable 0x105C07E8 slot 0x88
+0x1030B092	dsp	Scr011B_SensorCleaning::ctor	C	stores vtable 0x105C2024; App screen slot 81 (this+0x9C+4*81)
+0x1030B12E	dsp	Scr011B_SensorCleaning::dtor	L	vtable 0x105C2024 slot 0x8
+0x1030B1CC	dsp	Scr011B_SensorCleaning::slot168	L	vtable 0x105C2024 slot 0x168
+0x1030B208	dsp	Scr011B_SensorCleaning::Redraw	L	vtable 0x105C2024 slot 0x58
+0x1030B22C	dsp	Scr011B_SensorCleaning::Enter	L	vtable 0x105C2024 slot 0x68
+0x1030B308	dsp	Scr011B_SensorCleaning::Leave	L	vtable 0x105C2024 slot 0x70
+0x1030B388	dsp	Scr011B_SensorCleaning::slotA8	L	vtable 0x105C2024 slot 0xA8
+0x1030B3CE	dsp	Scr011B_SensorCleaning::BuildParts	C	RegisterInformationTable(0x105C08FC) + CreateComponent x N
+0x1030B928	dsp	Scr011B_SensorCleaning::GetDefaultFocus	L	vtable 0x105C2024 slot 0x120
+0x1030B958	dsp	Scr011B_SensorCleaning::OnFocusIn	L	vtable 0x105C2024 slot 0x128
+0x1030BA36	dsp	Scr011B_SensorCleaning::OnFocusOut	L	vtable 0x105C2024 slot 0x130
+0x1030BACE	dsp	Scr011B_SensorCleaning::OnKey	L	vtable 0x105C2024 slot 0x150
+0x1030BCDC	dsp	Scr011B_SensorCleaning::OnSlot158	L	vtable 0x105C2024 slot 0x158
+0x1030CD7A	dsp	Scr0110_DigitalFilterShoot::ctor	C	stores vtable 0x105C2288; App screen slot 29 (this+0x9C+4*29)
+0x1030CE04	dsp	Scr0110_DigitalFilterShoot::dtor	L	vtable 0x105C2288 slot 0x8
+0x1030CE38	dsp	Scr0110_DigitalFilterShoot::Enter	L	vtable 0x105C2288 slot 0x68
+0x1030D242	dsp	Scr0110_DigitalFilterShoot::Leave	L	vtable 0x105C2288 slot 0x70
+0x1030D2E6	dsp	Scr0110_DigitalFilterShoot::slot78	L	vtable 0x105C2288 slot 0x78
+0x1030D4EA	dsp	Scr0110_DigitalFilterShoot::vslotD8	L	vtable 0x105C2288 slot 0xD8
+0x1030D52E	dsp	Scr0110_DigitalFilterShoot::vslot88	L	vtable 0x105C2288 slot 0x88
+0x1030D58A	dsp	Scr0110_DigitalFilterShoot::vslot98	L	vtable 0x105C2288 slot 0x98
+0x1030D72E	dsp	Scr0110_DigitalFilterShoot::vslotA0	L	vtable 0x105C2288 slot 0xA0
+0x1030D930	dsp	Scr0110_DigitalFilterShoot::BuildParts	C	RegisterInformationTable(0x105C0B9C) + CreateComponent x N
+0x103170F8	dsp	Scr0100_CustomImage::ctor	C	stores vtable 0x105C3BAC; App screen slot 36 (this+0x9C+4*36)
+0x103171E2	dsp	Scr0100_CustomImage::dtor	L	vtable 0x105C3BAC slot 0x8
+0x10317248	dsp	Scr0100_CustomImage::Enter	L	vtable 0x105C3BAC slot 0x68
+0x1031747E	dsp	Scr0100_CustomImage::Leave	L	vtable 0x105C3BAC slot 0x70
+0x1031748C	dsp	Scr0100_CustomImage::slotA8	L	vtable 0x105C3BAC slot 0xA8
+0x103174F2	dsp	Scr0100_CustomImage::BuildParts	C	RegisterInformationTable(0x105C2780) + CreateComponent x N; ran in configured_tour
+0x1031C7AC	dsp	Scr0100_CustomImage::GetDefaultFocus	L	vtable 0x105C3BAC slot 0x120
+0x10320BB0	dsp	Scr0334_Screen0334::ctor	C	stores vtable 0x105C421C;
+0x10320C16	dsp	Scr0334_Screen0334::dtor	L	vtable 0x105C421C slot 0x8
+0x10320C68	dsp	Scr0334_Screen0334::BuildParts	C	RegisterInformationTable(0x105C4050) + CreateComponent x N
+0x1032244A	dsp	Scr0334_Screen0334::vslotA0	L	vtable 0x105C421C slot 0xA0
+0x10328582	dsp	Scr0336_Screen0336::ctor	C	stores vtable 0x105C4C34;
+0x103285D4	dsp	Scr0336_Screen0336::dtor	L	vtable 0x105C4C34 slot 0x8
+0x10328626	dsp	Scr0336_Screen0336::BuildParts	C	RegisterInformationTable(0x105C8B94) + CreateComponent x N; ran in configured_mono,playback
+0x1032884C	dsp	Scr0336_Screen0336::vslot88	L	vtable 0x105C4C34 slot 0x88
+0x10328AA8	dsp	Scr0336_Screen0336::vslot90	L	vtable 0x105C4C34 slot 0x90
+0x10328BC6	dsp	Scr0335_Screen0335::ctor	C	stores vtable 0x105C4D64;
+0x10328C1E	dsp	Scr0335_Screen0335::dtor	L	vtable 0x105C4D64 slot 0x8
+0x10328C70	dsp	Scr0335_Screen0335::BuildParts	C	RegisterInformationTable(0x105C8CAC) + CreateComponent x N
+0x10329050	dsp	Scr0335_Screen0335::vslot88	L	vtable 0x105C4D64 slot 0x88
+0x10329286	dsp	Scr0335_Screen0335::vslot90	L	vtable 0x105C4D64 slot 0x90
+0x10329CF8	dsp	Scr0338_Screen0338::ctor	C	stores vtable 0x105C4E84;
+0x10329D50	dsp	Scr0338_Screen0338::dtor	L	vtable 0x105C4E84 slot 0x8
+0x10329DA2	dsp	Scr0338_Screen0338::BuildParts	C	RegisterInformationTable(0x105C5A34) + CreateComponent x N
+0x103317A8	dsp	Scr0338_Screen0338::vslot88	L	vtable 0x105C4E84 slot 0x88
+0x103333C4	dsp	Scr0338_Screen0338::vslot90	L	vtable 0x105C4E84 slot 0x90
+0x103382C4	dsp	Scr0337_Screen0337::ctor	C	stores vtable 0x105C5924;
+0x1033831C	dsp	Scr0337_Screen0337::dtor	L	vtable 0x105C5924 slot 0x8
+0x1033836E	dsp	Scr0337_Screen0337::BuildParts	C	RegisterInformationTable(0x105C8A04) + CreateComponent x N
+0x103386D2	dsp	Scr0337_Screen0337::vslot88	L	vtable 0x105C5924 slot 0x88
+0x10338910	dsp	Scr0337_Screen0337::vslot90	L	vtable 0x105C5924 slot 0x90
+0x1033EB20	dsp	Scr0339_Screen0339::ctor	C	stores vtable 0x105C9854;
+0x1033EB78	dsp	Scr0339_Screen0339::dtor	L	vtable 0x105C9854 slot 0x8
+0x1033EBCA	dsp	Scr0339_Screen0339::BuildParts	C	RegisterInformationTable(0x105C996C) + CreateComponent x N
+0x1033F096	dsp	Scr0339_Screen0339::vslot88	L	vtable 0x105C9854 slot 0x88
+0x1033F2F0	dsp	Scr0339_Screen0339::vslot90	L	vtable 0x105C9854 slot 0x90
+0x103403B8	dsp	Scr010C_Screen010C::ctor	C	stores vtable 0x105C9C60; App screen slot 30 (this+0x9C+4*30)
+0x10340470	dsp	Scr010C_Screen010C::dtor	L	vtable 0x105C9C60 slot 0x8
+0x103404C0	dsp	Scr010C_Screen010C::Enter	L	vtable 0x105C9C60 slot 0x68
+0x1034058A	dsp	Scr010C_Screen010C::Leave	L	vtable 0x105C9C60 slot 0x70
+0x103405B2	dsp	Scr010C_Screen010C::BuildParts	C	RegisterInformationTable(0x105C9BC4) + CreateComponent x N
+0x10340638	dsp	Scr010C_Screen010C::OnKey	L	vtable 0x105C9C60 slot 0x150
+0x10341292	dsp	Scr0177_CFn_RemoteInBulb::ctor	C	stores vtable 0x105CA4EC; App screen slot 93 (this+0x9C+4*93)
+0x103412D0	dsp	Scr0177_CFn_RemoteInBulb::dtor	L	vtable 0x105CA4EC slot 0x8
+0x10341320	dsp	Scr0177_CFn_RemoteInBulb::Enter	L	vtable 0x105CA4EC slot 0x68
+0x103413DC	dsp	Scr0177_CFn_RemoteInBulb::BuildParts	C	RegisterInformationTable(0x105C9FF8) + CreateComponent x N
+0x103417FC	dsp	Scr0177_CFn_RemoteInBulb::GetDefaultFocus	L	vtable 0x105CA4EC slot 0x120
+0x10341836	dsp	Scr0177_CFn_RemoteInBulb::OnFocusIn	L	vtable 0x105CA4EC slot 0x128
+0x10341952	dsp	Scr0177_CFn_RemoteInBulb::OnFocusOut	L	vtable 0x105CA4EC slot 0x130
+0x10341A32	dsp	Scr0177_CFn_RemoteInBulb::OnKey	L	vtable 0x105CA4EC slot 0x150
+0x10341B4A	dsp	Scr0177_CFn_RemoteInBulb::OnSlot158	L	vtable 0x105CA4EC slot 0x158
+0x10341EE8	dsp	Scr0178_CFn_HighIsoNrStart::ctor	C	stores vtable 0x105CA6B4; App screen slot 96 (this+0x9C+4*96)
+0x10341F26	dsp	Scr0178_CFn_HighIsoNrStart::dtor	L	vtable 0x105CA6B4 slot 0x8
+0x10341F76	dsp	Scr0178_CFn_HighIsoNrStart::Enter	L	vtable 0x105CA6B4 slot 0x68
+0x10342032	dsp	Scr0178_CFn_HighIsoNrStart::BuildParts	C	RegisterInformationTable(0x105CA1E4) + CreateComponent x N
+0x10342DF2	dsp	Scr033A_Screen033A::ctor	C	stores vtable 0x105CAEA8;
+0x10342E44	dsp	Scr033A_Screen033A::dtor	L	vtable 0x105CAEA8 slot 0x8
+0x10342E96	dsp	Scr033A_Screen033A::BuildParts	C	RegisterInformationTable(0x105CA8CC) + CreateComponent x N; ran in configured_mono,playback
+0x10343C2E	dsp	IconDecoder::Instance	L	lazy create 0x1034421A; callers GuiIcon
+0x10343C60	dsp	IconDecoder::Init	C	"(Icon Decoder)" tag
+0x10343E04	dsp	IconDecoder::Term	C	"(Icon Decoder)" tag
+0x10343E7C	dsp	IconDecoder::Decode(id,dst)	L	bank lookup 0x103441E0/0x10344184/0x103441A6, HW decode 0x103440C8
+0x10343FE2	dsp	IconDecoder::GetWidth?	G	u16 desc->+0x24[idx]
+0x10344004	dsp	IconDecoder::GetHeight?	G	paired with 0x10343FE2
+0x10344026	dsp	icon_id_valid	C	id in (0,0x306) or [0x384,0x38D)
+0x103440C8	dsp	icon_hw_decode	L	event-flag wait like font_hw_decode
+0x10344184	dsp	icon_bank_index(id)	C	id-0x384+1 for bank 2
+0x103441A6	dsp	icon_bank_data(id)	C	*0x10198260 (0x10121628) / *0x10198264 (0x108BD578)
+0x103441E0	dsp	icon_bank_desc(id)	C	id<0x306 -> *0x101982F0, 0x384<=id<0x38D -> *0x101982F4
+0x1034421A	dsp	IconDecoder::Create	L	
+0x103444C6	dsp	Scr017C_LiveViewSettings::ctor	C	stores vtable 0x105CB094; App screen slot 54 (this+0x9C+4*54)
+0x10344518	dsp	Scr017C_LiveViewSettings::dtor	L	vtable 0x105CB094 slot 0x8
+0x10344568	dsp	Scr017C_LiveViewSettings::Enter	L	vtable 0x105CB094 slot 0x68
+0x10344694	dsp	Scr017C_LiveViewSettings::BuildParts	C	RegisterInformationTable(0x105CB3CC) + CreateComponent x N
+0x103451BA	dsp	Scr017C_LiveViewSettings::GetDefaultFocus	L	vtable 0x105CB094 slot 0x120
+0x10345D7A	dsp	Scr0176_CFn_AwbTungsten::ctor	C	stores vtable 0x105CB83C; App screen slot 91 (this+0x9C+4*91)
+0x10345DB8	dsp	Scr0176_CFn_AwbTungsten::dtor	L	vtable 0x105CB83C slot 0x8
+0x10345E08	dsp	Scr0176_CFn_AwbTungsten::Enter	L	vtable 0x105CB83C slot 0x68
+0x10345EC4	dsp	Scr0176_CFn_AwbTungsten::BuildParts	C	RegisterInformationTable(0x105CB9B0) + CreateComponent x N
+0x103462E4	dsp	Scr0176_CFn_AwbTungsten::GetDefaultFocus	L	vtable 0x105CB83C slot 0x120
+0x1034631E	dsp	Scr0176_CFn_AwbTungsten::OnFocusIn	L	vtable 0x105CB83C slot 0x128
+0x1034643A	dsp	Scr0176_CFn_AwbTungsten::OnFocusOut	L	vtable 0x105CB83C slot 0x130
+0x1034651A	dsp	Scr0176_CFn_AwbTungsten::OnKey	L	vtable 0x105CB83C slot 0x150
+0x10346632	dsp	Scr0176_CFn_AwbTungsten::OnSlot158	L	vtable 0x105CB83C slot 0x158
+0x103469CA	dsp	Scr0117_MovieSettings::ctor	C	stores vtable 0x105CBBF4; App screen slot 53 (this+0x9C+4*53)
+0x10346A2A	dsp	Scr0117_MovieSettings::dtor	L	vtable 0x105CBBF4 slot 0x8
+0x10346A7A	dsp	Scr0117_MovieSettings::Enter	L	vtable 0x105CBBF4 slot 0x68
+0x10346BB4	dsp	Scr0117_MovieSettings::vslot98	L	vtable 0x105CBBF4 slot 0x98
+0x10346BD8	dsp	Scr0117_MovieSettings::vslotD8	L	vtable 0x105CBBF4 slot 0xD8
+0x10346C06	dsp	Scr0117_MovieSettings::BuildParts	C	RegisterInformationTable(0x105CBF60) + CreateComponent x N
+0x10347C08	dsp	Scr0117_MovieSettings::GetDefaultFocus	L	vtable 0x105CBBF4 slot 0x120
+0x10347C76	dsp	Scr0117_MovieSettings::OnFocusIn	L	vtable 0x105CBBF4 slot 0x128
+0x10347DB0	dsp	Scr0117_MovieSettings::OnFocusOut	L	vtable 0x105CBBF4 slot 0x130
+0x10347EA2	dsp	Scr0117_MovieSettings::OnSlot148	L	vtable 0x105CBBF4 slot 0x148
+0x10347F30	dsp	Scr0117_MovieSettings::OnKey	L	vtable 0x105CBBF4 slot 0x150
+0x1034801A	dsp	Scr0117_MovieSettings::OnSlot158	L	vtable 0x105CBBF4 slot 0x158
+0x10348F44	dsp	GuiPart25::ctor	L	part type 25 (app subclass of type 17); vtable 0x105CC550
+0x10349112	dsp	Scr017D_LensCorrection::ctor	C	stores vtable 0x105CC714; App screen slot 52 (this+0x9C+4*52)
+0x10349154	dsp	Scr017D_LensCorrection::dtor	L	vtable 0x105CC714 slot 0x8
+0x103491A4	dsp	Scr017D_LensCorrection::Enter	L	vtable 0x105CC714 slot 0x68
+0x10349288	dsp	Scr017D_LensCorrection::BuildParts	C	RegisterInformationTable(0x105CC884) + CreateComponent x N
+0x1034971A	dsp	Scr017D_LensCorrection::GetDefaultFocus	L	vtable 0x105CC714 slot 0x120
+0x10349764	dsp	Scr017D_LensCorrection::OnFocusIn	L	vtable 0x105CC714 slot 0x128
+0x103497F0	dsp	Scr017D_LensCorrection::OnFocusOut	L	vtable 0x105CC714 slot 0x130
+0x1034984A	dsp	Scr017D_LensCorrection::OnKey	L	vtable 0x105CC714 slot 0x150
+0x10349934	dsp	Scr017D_LensCorrection::OnSlot158	L	vtable 0x105CC714 slot 0x158
+0x10349D62	dsp	GuiPart11::ctor	L	part type 11; vtable 0x105CCA80
+0x10349F9C	dsp	Scr033B_Screen033B::ctor	C	stores vtable 0x105CD368;
+0x10349FEE	dsp	Scr033B_Screen033B::dtor	L	vtable 0x105CD368 slot 0x8
+0x1034A040	dsp	Scr033B_Screen033B::BuildParts	C	RegisterInformationTable(0x105CCB08) + CreateComponent x N; ran in configured_mono,playback
+0x1034B170	dsp	Scr033B_Screen033B::vslot90	L	vtable 0x105CD368 slot 0x90
+0x1034B1F0	dsp	Scr033B_Screen033B::vslot98	L	vtable 0x105CD368 slot 0x98
+0x1034B28A	dsp	Scr033B_Screen033B::vslotA0	L	vtable 0x105CD368 slot 0xA0
+0x1034E136	dsp	Scr015C_MsgStop015C::ctor	C	stores vtable 0x105CDB14; App screen slot 31 (this+0x9C+4*31)
+0x1034E180	dsp	Scr015C_MsgStop015C::dtor	L	vtable 0x105CDB14 slot 0x8
+0x1034E1B4	dsp	Scr015C_MsgStop015C::Redraw	L	vtable 0x105CDB14 slot 0x58
+0x1034E1D8	dsp	Scr015C_MsgStop015C::Enter	L	vtable 0x105CDB14 slot 0x68
+0x1034E2D4	dsp	Scr015C_MsgStop015C::vslotD8	L	vtable 0x105CDB14 slot 0xD8
+0x1034E2FC	dsp	Scr015C_MsgStop015C::vslot98	L	vtable 0x105CDB14 slot 0x98
+0x1034E45A	dsp	Scr015C_MsgStop015C::BuildParts	C	RegisterInformationTable(0x105CD9FC) + CreateComponent x N
+0x1034E5C4	dsp	Scr015C_MsgStop015C::OnKey	L	vtable 0x105CDB14 slot 0x150
+0x1034E664	dsp	Scr015C_MsgStop015C::OnSlot158	L	vtable 0x105CDB14 slot 0x158
+0x1034E6B4	dsp	Scr015C_MsgStop015C::OnSlot160	L	vtable 0x105CDB14 slot 0x160
+0x1034EAC0	dsp	Scr017F_MsgOk017F::ctor	C	stores vtable 0x105CDE74; App screen slot 32 (this+0x9C+4*32)
+0x1034EAF4	dsp	Scr017F_MsgOk017F::dtor	L	vtable 0x105CDE74 slot 0x8
+0x1034EB28	dsp	Scr017F_MsgOk017F::Enter	L	vtable 0x105CDE74 slot 0x68
+0x1034EBEC	dsp	Scr017F_MsgOk017F::slotA8	L	vtable 0x105CDE74 slot 0xA8
+0x1034EC3A	dsp	Scr017F_MsgOk017F::BuildParts	C	RegisterInformationTable(0x105CDDAC) + CreateComponent x N
+0x1034ED14	dsp	Scr017F_MsgOk017F::OnKey	L	vtable 0x105CDE74 slot 0x150
+0x1034EE4A	dsp	Scr017F_MsgOk017F::OnSlot158	L	vtable 0x105CDE74 slot 0x158
+0x1034F0E4	dsp	Scr0185_HighlightCorrection::ctor	C	stores vtable 0x105CE894; App screen slot 46 (this+0x9C+4*46)
+0x1034F298	dsp	Scr0185_HighlightCorrection::dtor	L	vtable 0x105CE894 slot 0x8
+0x1034F2E8	dsp	Scr0185_HighlightCorrection::Enter	L	vtable 0x105CE894 slot 0x68
+0x1034F38C	dsp	Scr0185_HighlightCorrection::Leave	L	vtable 0x105CE894 slot 0x70
+0x1034F39C	dsp	Scr0185_HighlightCorrection::slotA8	L	vtable 0x105CE894 slot 0xA8
+0x1034F3AE	dsp	Scr0185_HighlightCorrection::BuildParts	C	RegisterInformationTable(0x105CE03C) + CreateComponent x N
+0x1034F6D0	dsp	Scr0185_HighlightCorrection::GetDefaultFocus	L	vtable 0x105CE894 slot 0x120
+0x1034F708	dsp	Scr0185_HighlightCorrection::OnFocusIn	L	vtable 0x105CE894 slot 0x128
+0x1034F758	dsp	Scr0185_HighlightCorrection::OnKey	L	vtable 0x105CE894 slot 0x150
+0x1034F874	dsp	Scr0185_HighlightCorrection::OnSlot158	L	vtable 0x105CE894 slot 0x158
+0x1034FB76	dsp	Scr0184_ShadowCorrection::ctor	C	stores vtable 0x105CEA5C;
+0x1034FBB0	dsp	Scr0184_ShadowCorrection::dtor	L	vtable 0x105CEA5C slot 0x8
+0x1034FC00	dsp	Scr0184_ShadowCorrection::Enter	L	vtable 0x105CEA5C slot 0x68
+0x1034FC9E	dsp	Scr0184_ShadowCorrection::slotA8	L	vtable 0x105CEA5C slot 0xA8
+0x1034FCB0	dsp	Scr0184_ShadowCorrection::BuildParts	C	RegisterInformationTable(0x105CE1A4) + CreateComponent x N
+0x10350190	dsp	Scr0184_ShadowCorrection::GetDefaultFocus	L	vtable 0x105CEA5C slot 0x120
+0x103501E4	dsp	Scr0184_ShadowCorrection::OnFocusIn	L	vtable 0x105CEA5C slot 0x128
+0x1035023A	dsp	Scr0184_ShadowCorrection::OnKey	L	vtable 0x105CEA5C slot 0x150
+0x10350356	dsp	Scr0184_ShadowCorrection::OnSlot158	L	vtable 0x105CEA5C slot 0x158
+0x1035061C	dsp	Scr0186_DistortionCorrection::ctor	C	stores vtable 0x105CEC34; App screen slot 47 (this+0x9C+4*47)
+0x10350656	dsp	Scr0186_DistortionCorrection::dtor	L	vtable 0x105CEC34 slot 0x8
+0x103506A6	dsp	Scr0186_DistortionCorrection::Enter	L	vtable 0x105CEC34 slot 0x68
+0x10350744	dsp	Scr0186_DistortionCorrection::slotA8	L	vtable 0x105CEC34 slot 0xA8
+0x10350756	dsp	Scr0186_DistortionCorrection::BuildParts	C	RegisterInformationTable(0x105CE3AC) + CreateComponent x N
+0x10350A78	dsp	Scr0186_DistortionCorrection::GetDefaultFocus	L	vtable 0x105CEC34 slot 0x120
+0x10350AB0	dsp	Scr0186_DistortionCorrection::OnFocusIn	L	vtable 0x105CEC34 slot 0x128
+0x10350B00	dsp	Scr0186_DistortionCorrection::OnKey	L	vtable 0x105CEC34 slot 0x150
+0x10350C1C	dsp	Scr0186_DistortionCorrection::OnSlot158	L	vtable 0x105CEC34 slot 0x158
+0x10350EE2	dsp	Scr0183_HdrCapture::ctor	C	stores vtable 0x105CEDFC; App screen slot 44 (this+0x9C+4*44)
+0x10350F1C	dsp	Scr0183_HdrCapture::dtor	L	vtable 0x105CEDFC slot 0x8
+0x10350F6C	dsp	Scr0183_HdrCapture::Enter	L	vtable 0x105CEDFC slot 0x68
+0x1035100A	dsp	Scr0183_HdrCapture::slotA8	L	vtable 0x105CEDFC slot 0xA8
+0x1035101C	dsp	Scr0183_HdrCapture::BuildParts	C	RegisterInformationTable(0x105CE514) + CreateComponent x N
+0x10351420	dsp	Scr0183_HdrCapture::GetDefaultFocus	L	vtable 0x105CEDFC slot 0x120
+0x10351468	dsp	Scr0183_HdrCapture::OnFocusIn	L	vtable 0x105CEDFC slot 0x128
+0x103514C2	dsp	Scr0183_HdrCapture::OnKey	L	vtable 0x105CEDFC slot 0x150
+0x103515DE	dsp	Scr0183_HdrCapture::OnSlot158	L	vtable 0x105CEDFC slot 0x158
+0x103518EA	dsp	Scr0187_LatChromaticAbAdj::ctor	C	stores vtable 0x105CEFC4; App screen slot 48 (this+0x9C+4*48)
+0x10351924	dsp	Scr0187_LatChromaticAbAdj::dtor	L	vtable 0x105CEFC4 slot 0x8
+0x10351974	dsp	Scr0187_LatChromaticAbAdj::Enter	L	vtable 0x105CEFC4 slot 0x68
+0x10351A12	dsp	Scr0187_LatChromaticAbAdj::slotA8	L	vtable 0x105CEFC4 slot 0xA8
+0x10351A24	dsp	Scr0187_LatChromaticAbAdj::BuildParts	C	RegisterInformationTable(0x105CE6CC) + CreateComponent x N
+0x10351D46	dsp	Scr0187_LatChromaticAbAdj::GetDefaultFocus	L	vtable 0x105CEFC4 slot 0x120
+0x10351D7E	dsp	Scr0187_LatChromaticAbAdj::OnFocusIn	L	vtable 0x105CEFC4 slot 0x128
+0x10351DCE	dsp	Scr0187_LatChromaticAbAdj::OnKey	L	vtable 0x105CEFC4 slot 0x150
+0x10351EEA	dsp	Scr0187_LatChromaticAbAdj::OnSlot158	L	vtable 0x105CEFC4 slot 0x158
+0x103521BC	dsp	Scr0188_OverheatMsg::ctor	C	stores vtable 0x105CF1F0; App screen slot 33 (this+0x9C+4*33)
+0x103521F6	dsp	Scr0188_OverheatMsg::dtor	L	vtable 0x105CF1F0 slot 0x8
+0x10352246	dsp	Scr0188_OverheatMsg::Enter	L	vtable 0x105CF1F0 slot 0x68
+0x103522FC	dsp	Scr0188_OverheatMsg::Leave	L	vtable 0x105CF1F0 slot 0x70
+0x10352330	dsp	Scr0188_OverheatMsg::BuildParts	C	RegisterInformationTable(0x105CF12C) + CreateComponent x N
+0x1035240A	dsp	Scr0188_OverheatMsg::OnKey	L	vtable 0x105CF1F0 slot 0x150
+0x10352694	dsp	Scr0189_BrightnessLevel::ctor	C	stores vtable 0x105CF5B4; App screen slot 74 (this+0x9C+4*74)
+0x103526DC	dsp	Scr0189_BrightnessLevel::dtor	L	vtable 0x105CF5B4 slot 0x8
+0x1035272C	dsp	Scr0189_BrightnessLevel::Enter	L	vtable 0x105CF5B4 slot 0x68
+0x10352814	dsp	Scr0189_BrightnessLevel::Leave	L	vtable 0x105CF5B4 slot 0x70
+0x10352844	dsp	Scr0189_BrightnessLevel::BuildParts	C	RegisterInformationTable(0x105CF370) + CreateComponent x N
+0x10352B82	dsp	Scr0189_BrightnessLevel::GetDefaultFocus	L	vtable 0x105CF5B4 slot 0x120
+0x10352B96	dsp	Scr0189_BrightnessLevel::OnFocusIn	L	vtable 0x105CF5B4 slot 0x128
+0x10352BC0	dsp	Scr0189_BrightnessLevel::OnKey	L	vtable 0x105CF5B4 slot 0x150
+0x10352D20	dsp	Scr0189_BrightnessLevel::OnSlot158	L	vtable 0x105CF5B4 slot 0x158
+0x10353A7A	dsp	Scr0156_AeMetering::ctor	C	stores vtable 0x105D0220; App screen slot 41 (this+0x9C+4*41)
+0x10353AC0	dsp	Scr0156_AeMetering::dtor	L	vtable 0x105D0220 slot 0x8
+0x10353B10	dsp	Scr0156_AeMetering::Enter	L	vtable 0x105D0220 slot 0x68
+0x10353BDA	dsp	Scr0156_AeMetering::slotA8	L	vtable 0x105D0220 slot 0xA8
+0x10353BEC	dsp	Scr0156_AeMetering::vslot98	L	vtable 0x105D0220 slot 0x98
+0x10353C02	dsp	Scr0156_AeMetering::BuildParts	C	RegisterInformationTable(0x105CFD88) + CreateComponent x N
+0x103541A6	dsp	Scr0156_AeMetering::GetDefaultFocus	L	vtable 0x105D0220 slot 0x120
+0x10354218	dsp	Scr0156_AeMetering::OnFocusIn	L	vtable 0x105D0220 slot 0x128
+0x1035426E	dsp	Scr0156_AeMetering::OnKey	L	vtable 0x105D0220 slot 0x150
+0x10354388	dsp	Scr0156_AeMetering::OnSlot158	L	vtable 0x105D0220 slot 0x158
+0x103547A0	dsp	Scr0155_AfMode::ctor	C	stores vtable 0x105D041C; App screen slot 42 (this+0x9C+4*42)
+0x103547DE	dsp	Scr0155_AfMode::dtor	L	vtable 0x105D041C slot 0x8
+0x1035482E	dsp	Scr0155_AfMode::Enter	L	vtable 0x105D041C slot 0x68
+0x103548D8	dsp	Scr0155_AfMode::slotA8	L	vtable 0x105D041C slot 0xA8
+0x103548E4	dsp	Scr0155_AfMode::vslot98	L	vtable 0x105D041C slot 0x98
+0x103548F4	dsp	Scr0155_AfMode::BuildParts	C	RegisterInformationTable(0x105D001C) + CreateComponent x N
+0x10355122	dsp	Scr0150_PowerLamp::ctor	C	stores vtable 0x105D0848; App screen slot 100 (this+0x9C+4*100)
+0x10355160	dsp	Scr0150_PowerLamp::dtor	L	vtable 0x105D0848 slot 0x8
+0x103551B0	dsp	Scr0150_PowerLamp::Enter	L	vtable 0x105D0848 slot 0x68
+0x1035526C	dsp	Scr0150_PowerLamp::BuildParts	C	RegisterInformationTable(0x105D05A0) + CreateComponent x N
+0x1035574E	dsp	Scr0150_PowerLamp::GetDefaultFocus	L	vtable 0x105D0848 slot 0x120
+0x10355796	dsp	Scr0150_PowerLamp::OnFocusIn	L	vtable 0x105D0848 slot 0x128
+0x10355918	dsp	Scr0150_PowerLamp::OnFocusOut	L	vtable 0x105D0848 slot 0x130
+0x10355A4E	dsp	Scr0150_PowerLamp::OnKey	L	vtable 0x105D0848 slot 0x150
+0x10355B66	dsp	Scr0150_PowerLamp::OnSlot158	L	vtable 0x105D0848 slot 0x158
+0x10355F1C	dsp	Scr020C_SceneModeGrid::ctor	C	stores vtable 0x105D0DB4; App screen slot 1 (this+0x9C+4*1)
+0x10355F64	dsp	Scr020C_SceneModeGrid::dtor	L	vtable 0x105D0DB4 slot 0x8
+0x10355F98	dsp	Scr020C_SceneModeGrid::Enter	L	vtable 0x105D0DB4 slot 0x68
+0x10356058	dsp	Scr020C_SceneModeGrid::slot78	L	vtable 0x105D0DB4 slot 0x78
+0x103560F0	dsp	Scr020C_SceneModeGrid::BuildParts	C	RegisterInformationTable(0x105D09BC) + CreateComponent x N
+0x10356784	dsp	Scr020C_SceneModeGrid::GetDefaultFocus	L	vtable 0x105D0DB4 slot 0x120
+0x10356798	dsp	Scr020C_SceneModeGrid::OnKey	L	vtable 0x105D0DB4 slot 0x150
+0x103569E4	dsp	Scr020C_SceneModeGrid::OnSlot158	L	vtable 0x105D0DB4 slot 0x158
+0x10356CB4	dsp	Scr0154_SceneMode::ctor	C	stores vtable 0x105D1448; App screen slot 34 (this+0x9C+4*34)
+0x10356CFA	dsp	Scr0154_SceneMode::dtor	L	vtable 0x105D1448 slot 0x8
+0x10356D4A	dsp	Scr0154_SceneMode::Enter	L	vtable 0x105D1448 slot 0x68
+0x10356F12	dsp	Scr0154_SceneMode::Leave	L	vtable 0x105D1448 slot 0x70
+0x10356F62	dsp	Scr0154_SceneMode::BuildParts	C	RegisterInformationTable(0x105D0FD8) + CreateComponent x N
+0x10357FCC	dsp	Scr018D_CrossProcessing::ctor	C	stores vtable 0x105D1710; App screen slot 49 (this+0x9C+4*49)
+0x10358010	dsp	Scr018D_CrossProcessing::dtor	L	vtable 0x105D1710 slot 0x8
+0x10358044	dsp	Scr018D_CrossProcessing::Enter	L	vtable 0x105D1710 slot 0x68
+0x10358110	dsp	Scr018D_CrossProcessing::slotA8	L	vtable 0x105D1710 slot 0xA8
+0x1035816E	dsp	Scr018D_CrossProcessing::vslot88	L	vtable 0x105D1710 slot 0x88
+0x10358184	dsp	Scr018D_CrossProcessing::BuildParts	C	RegisterInformationTable(0x105D1930) + CreateComponent x N
+0x10358DC8	dsp	Scr018C_CFn_GreenButton::ctor	C	stores vtable 0x105D2B38; App screen slot 56 (this+0x9C+4*56)
+0x10358E50	dsp	Scr018C_CFn_GreenButton::dtor	L	vtable 0x105D2B38 slot 0x8
+0x10358EA0	dsp	Scr018C_CFn_GreenButton::Enter	L	vtable 0x105D2B38 slot 0x68
+0x10359062	dsp	Scr018C_CFn_GreenButton::Leave	L	vtable 0x105D2B38 slot 0x70
+0x10359070	dsp	Scr018C_CFn_GreenButton::BuildParts	C	RegisterInformationTable(0x105D1BC0) + CreateComponent x N
+0x1035C69A	dsp	Scr018C_CFn_GreenButton::GetDefaultFocus	L	vtable 0x105D2B38 slot 0x120
+0x1035C762	dsp	Scr018C_CFn_GreenButton::OnFocusIn	L	vtable 0x105D2B38 slot 0x128
+0x1035CDBE	dsp	Scr018C_CFn_GreenButton::OnFocusOut	L	vtable 0x105D2B38 slot 0x130
+0x1035D0AA	dsp	Scr018C_CFn_GreenButton::OnFocusIn2	L	vtable 0x105D2B38 slot 0x138
+0x1035F0CC	dsp	Scr018E_SelectAfPoint::ctor	C	stores vtable 0x105D3654; App screen slot 43 (this+0x9C+4*43)
+0x1035F11C	dsp	Scr018E_SelectAfPoint::dtor	L	vtable 0x105D3654 slot 0x8
+0x1035F16C	dsp	Scr018E_SelectAfPoint::Enter	L	vtable 0x105D3654 slot 0x68
+0x1035F30E	dsp	Scr018E_SelectAfPoint::Leave	L	vtable 0x105D3654 slot 0x70
+0x1035F358	dsp	Scr018E_SelectAfPoint::BuildParts	C	RegisterInformationTable(0x105D3158) + CreateComponent x N; ran in configured_mono,cp3_play,menu_then_shoot,shoot_three
+0x10360CEC	dsp	Scr0104_IsoSetting::ctor	C	stores vtable 0x105D385C; App screen slot 19 (this+0x9C+4*19)
+0x10360EF6	dsp	Scr0104_IsoSetting::dtor	L	vtable 0x105D385C slot 0x8
+0x10360F42	dsp	Scr0104_IsoSetting::Enter	L	vtable 0x105D385C slot 0x68
+0x1036113A	dsp	Scr0104_IsoSetting::Leave	L	vtable 0x105D385C slot 0x70
+0x103611A8	dsp	Scr0104_IsoSetting::slotA8	L	vtable 0x105D385C slot 0xA8
+0x10361200	dsp	Scr0104_IsoSetting::vslotA0	L	vtable 0x105D385C slot 0xA0
+0x10361212	dsp	Scr0104_IsoSetting::BuildParts	C	RegisterInformationTable(0x105CF928) + CreateComponent x N
+0x10362100	dsp	Scr0104_IsoSetting::GetDefaultFocus	L	vtable 0x105D385C slot 0x120
+0x10362156	dsp	Scr0104_IsoSetting::OnFocusIn	L	vtable 0x105D385C slot 0x128
+0x103621BA	dsp	Scr0104_IsoSetting::OnKey	L	vtable 0x105D385C slot 0x150
+0x1036246E	dsp	Scr0104_IsoSetting::OnSlot158	L	vtable 0x105D385C slot 0x158
+0x10363FBA	dsp	Scr018B_CFn_AfAeLButton::ctor	C	stores vtable 0x105D3D3C; App screen slot 102 (this+0x9C+4*102)
+0x10363FF8	dsp	Scr018B_CFn_AfAeLButton::dtor	L	vtable 0x105D3D3C slot 0x8
+0x10364048	dsp	Scr018B_CFn_AfAeLButton::Enter	L	vtable 0x105D3D3C slot 0x68
+0x10364100	dsp	Scr018B_CFn_AfAeLButton::BuildParts	C	RegisterInformationTable(0x105D3A30) + CreateComponent x N
+0x10364F3C	dsp	Scr015B_WirelessMode::ctor	C	stores vtable 0x105D3FB4; App screen slot 35 (this+0x9C+4*35)
+0x10364F90	dsp	Scr015B_WirelessMode::dtor	L	vtable 0x105D3FB4 slot 0x8
+0x10365044	dsp	Scr015B_WirelessMode::Enter	L	vtable 0x105D3FB4 slot 0x68
+0x10365130	dsp	Scr015B_WirelessMode::slotA8	L	vtable 0x105D3FB4 slot 0xA8
+0x10365178	dsp	Scr015B_WirelessMode::vslotD8	L	vtable 0x105D3FB4 slot 0xD8
+0x103651AE	dsp	Scr015B_WirelessMode::BuildParts	C	RegisterInformationTable(0x105D41BC) + CreateComponent x N
+0x103653B8	dsp	Scr015B_WirelessMode::OnKey	L	vtable 0x105D3FB4 slot 0x150
+0x1036560E	dsp	Scr015B_WirelessMode::OnSlot158	L	vtable 0x105D3FB4 slot 0x158
+0x103657F0	dsp	Scr012C_AutoImageRotation::ctor	C	stores vtable 0x105D4A10; App screen slot 103 (this+0x9C+4*103)
+0x1036582E	dsp	Scr012C_AutoImageRotation::dtor	L	vtable 0x105D4A10 slot 0x8
+0x1036587E	dsp	Scr012C_AutoImageRotation::Enter	L	vtable 0x105D4A10 slot 0x68
+0x1036593A	dsp	Scr012C_AutoImageRotation::BuildParts	C	RegisterInformationTable(0x105D4290) + CreateComponent x N
+0x10365D38	dsp	Scr012C_AutoImageRotation::GetDefaultFocus	L	vtable 0x105D4A10 slot 0x120
+0x10365D72	dsp	Scr012C_AutoImageRotation::OnFocusIn	L	vtable 0x105D4A10 slot 0x128
+0x10365E8E	dsp	Scr012C_AutoImageRotation::OnFocusOut	L	vtable 0x105D4A10 slot 0x130
+0x10365F6E	dsp	Scr012C_AutoImageRotation::OnKey	L	vtable 0x105D4A10 slot 0x150
+0x10366086	dsp	Scr012C_AutoImageRotation::OnSlot158	L	vtable 0x105D4A10 slot 0x158
+0x103663B4	dsp	Scr013E_SavingRotationInfo::ctor	C	stores vtable 0x105D4BD8; App screen slot 104 (this+0x9C+4*104)
+0x103663F2	dsp	Scr013E_SavingRotationInfo::dtor	L	vtable 0x105D4BD8 slot 0x8
+0x10366442	dsp	Scr013E_SavingRotationInfo::Enter	L	vtable 0x105D4BD8 slot 0x68
+0x103664FE	dsp	Scr013E_SavingRotationInfo::BuildParts	C	RegisterInformationTable(0x105D47E4) + CreateComponent x N
+0x103668FC	dsp	Scr013E_SavingRotationInfo::GetDefaultFocus	L	vtable 0x105D4BD8 slot 0x120
+0x10366936	dsp	Scr013E_SavingRotationInfo::OnFocusIn	L	vtable 0x105D4BD8 slot 0x128
+0x10366A52	dsp	Scr013E_SavingRotationInfo::OnFocusOut	L	vtable 0x105D4BD8 slot 0x130
+0x10366B32	dsp	Scr013E_SavingRotationInfo::OnKey	L	vtable 0x105D4BD8 slot 0x150
+0x10366C4A	dsp	Scr013E_SavingRotationInfo::OnSlot158	L	vtable 0x105D4BD8 slot 0x158
+0x10366F76	dsp	Scr01F3_CFnMenu4::ctor	C	stores vtable 0x105D4DA4; App screen slot 15 (this+0x9C+4*15)
+0x10366FB8	dsp	Scr01F3_CFnMenu4::dtor	L	vtable 0x105D4DA4 slot 0x8
+0x10367008	dsp	Scr01F3_CFnMenu4::Enter	L	vtable 0x105D4DA4 slot 0x68
+0x103670E4	dsp	Scr01F3_CFnMenu4::Leave	L	vtable 0x105D4DA4 slot 0x70
+0x103670F2	dsp	Scr01F3_CFnMenu4::BuildParts	C	RegisterInformationTable(0x105D4460) + CreateComponent x N
+0x1036774C	dsp	Scr01F3_CFnMenu4::GetDefaultFocus	L	vtable 0x105D4DA4 slot 0x120
+0x10367780	dsp	Scr01F3_CFnMenu4::OnFocusIn	L	vtable 0x105D4DA4 slot 0x128
+0x10367836	dsp	Scr01F3_CFnMenu4::OnFocusOut	L	vtable 0x105D4DA4 slot 0x130
+0x103678B8	dsp	Scr01F3_CFnMenu4::OnFocusIn2	L	vtable 0x105D4DA4 slot 0x138
+0x103678F8	dsp	Scr01F3_CFnMenu4::OnKey	L	vtable 0x105D4DA4 slot 0x150
+0x10367B30	dsp	Scr01F3_CFnMenu4::OnSlot158	L	vtable 0x105D4DA4 slot 0x158
+0x10368896	dsp	Scr01FF_MsgOk01FF::ctor	C	stores vtable 0x105D5100; App screen slot 65 (this+0x9C+4*65)
+0x103688CA	dsp	Scr01FF_MsgOk01FF::dtor	L	vtable 0x105D5100 slot 0x8
+0x1036891A	dsp	Scr01FF_MsgOk01FF::Enter	L	vtable 0x105D5100 slot 0x68
+0x10368998	dsp	Scr01FF_MsgOk01FF::BuildParts	C	RegisterInformationTable(0x105D4F10) + CreateComponent x N
+0x10368C58	dsp	Scr01FF_MsgOk01FF::GetDefaultFocus	L	vtable 0x105D5100 slot 0x120
+0x10368C68	dsp	Scr01FF_MsgOk01FF::OnKey	L	vtable 0x105D5100 slot 0x150
+0x10368D3C	dsp	Scr01FF_MsgOk01FF::OnSlot158	L	vtable 0x105D5100 slot 0x158
+0x10368E70	dsp	Scr018F_Screen018F::ctor	C	stores vtable 0x105D533C; App screen slot 64 (this+0x9C+4*64)
+0x10368EAA	dsp	Scr018F_Screen018F::dtor	L	vtable 0x105D533C slot 0x8
+0x10368EFA	dsp	Scr018F_Screen018F::Enter	L	vtable 0x105D533C slot 0x68
+0x10369014	dsp	Scr018F_Screen018F::vslotD8	L	vtable 0x105D533C slot 0xD8
+0x10369038	dsp	Scr018F_Screen018F::BuildParts	C	RegisterInformationTable(0x105D5268) + CreateComponent x N
+0x1036911C	dsp	Scr018F_Screen018F::OnKey	L	vtable 0x105D533C slot 0x150
+0x10369260	dsp	Scr018F_Screen018F::OnSlot158	L	vtable 0x105D533C slot 0x158
+0x1036941A	dsp	dbg_ShowIconId	C	"Icon ID = %03d" (icon test screen 0x018F)
+0x1036C148	dsp	Point::Point(x,y)	L	2xs16 on stack, every factory
+0x1036C16E	dsp	Point::~Point	L	paired with 0x1036C148
+0x10374FBE	dsp	settings_raw_set	L	paired with 0x103750B2
+0x103750B2	dsp	settings_raw_get(base,id,bank)	C	base+0x158+0x2D0+bank*0x430+id
+0x10379BB6	dsp	settings_set(store,id,val,bank)	C	writes RAM copy (+0x14) and *(+0xC) mirror via 0x10374FBE
+0x10379C8E	dsp	settings_get(store,id,bank)	C	byte at store+0x14+0x428+bank*0x430+id; bank from tbl 0x105DA5E4 when 0xFF
+0x1037AACA	dsp	settings_bank_of(id,mode)	C	u16 tbl 0x105DA5E4[id*4+mode]
+0x1039348A	dsp	DisplayLock::Instance	G	singleton 0xC0055DF0, vtable 0x105DF260
+0x103935D8	dsp	ScreenControl::Instance	C	singleton 0xC0055DFC, ctor 0x10399956; 134 callers
+0x10393610	dsp	ScreenControl::Create	L	vslot 0x10
+0x10393708	dsp	ScreenControl::Init	C	vslot 0x18, "(ScreenControl)" tag, palette load 0x1039956E
+0x10393958	dsp	ScreenControl::UpdateVideoLayer	G	16 callers
+0x10393A12	dsp	ScreenControl::UpdateOsdLayer	G	52 callers, display HW 0x1053E308/0x1053E73C
+0x10394984	dsp	ScreenControl::ApplyLayerConfig	G	4.5 KB, 14 "(ScreenControl)" asserts
+0x10397558	dsp	ScreenControl::TaskMain	L	vslot 0x38, event loop
+0x103977F6	dsp	ScreenControl::ApplyOutputMode	G	5.5 KB, LCD/TV paths, asserts
+0x1039956E	dsp	ScreenControl::LoadPalette	C	kx-display.md: 256 x 5 B from 0xC0008308
+0x10399956	dsp	ScreenControl::ScreenControl	C	vtable 0x105DF320, size 0x280
+0x103CA7B2	dsp	CamSettings::Get_12C	C	Get(0x12C)
+0x103CBEA6	dsp	CamSettings::IsVariantA	G	chooses alternative screen classes in CreateScreens
+0x103CF07C	dsp	CamSettings::Set(id,val)	C	-> settings_set(...,0xFF); 165 callers
+0x103CF090	dsp	CamSettings::Get(id)	C	(+0x10 store) -> settings_get(...,0xFF); 244 callers
+0x10452AFC	dsp	GuiWindow::DeliverKeyToListener	C	listener(+4)->vslot 0x40 = MenuScreen::DispatchKey
+0x10452B1A	dsp	GuiWindow::DeliverSlot48	C	listener->vslot 0x48
+0x10452C1C	dsp	GuiWindow::FindComponent(id)	L	used by MenuScreen::GetPart (map-os: __vcall_member2C_slot33)
+0x10452DE2	dsp	GuiWindow::IsShown	L	vslot 0x10 returns +0x40
+0x10453090	dsp	GuiWindow::GuiWindow	L	screen+4 member ctor (MenuScreen ctor)
+0x1045317A	dsp	GuiWindow::~GuiWindow	L	called by every screen dtor
+0x10453296	dsp	Scr033B_Screen033B::vslot28	L	vtable 0x105CD368 slot 0x28
+0x104532BA	dsp	Scr033B_Screen033B::vslot30	L	vtable 0x105CD368 slot 0x30
+0x104532E2	dsp	Scr033B_Screen033B::vslot20	L	vtable 0x105CD368 slot 0x20
+0x104533AA	dsp	Scr033B_Screen033B::vslot40	L	vtable 0x105CD368 slot 0x40
+0x104533D0	dsp	Scr033B_Screen033B::vslot48	L	vtable 0x105CD368 slot 0x48
+0x104533F4	dsp	GuiWindow::PostKeyInfo	C	KeyInfo -> UiKey (0x10454CBC) -> new msg kind 2 -> mailbox +0x3C (0x10455CCA)
+0x1045347C	dsp	Scr033B_Screen033B::vslot50	L	vtable 0x105CD368 slot 0x50
+0x1045371E	dsp	Scr033B_Screen033B::vslot68	L	vtable 0x105CD368 slot 0x68
+0x10453756	dsp	Scr033B_Screen033B::vslot70	L	vtable 0x105CD368 slot 0x70
+0x1045378E	dsp	Scr033B_Screen033B::vslot78	L	vtable 0x105CD368 slot 0x78
+0x10454CBC	dsp	UiKey::FromKeyInfo	L	kx-keys.md GUI layer
+0x10454CEA	dsp	UiKey::QueueEvents	C	kx-keys.md: press code / release code+0xC8 into obj+0x324
+0x10455CCA	dsp	Mailbox::Post	G	used by GuiWindow::PostKeyInfo
+0x10455D7C	dsp	GuiDispatcher::Pump	L	only caller of GuiWindow::OnMessage (dyn 42x)
+0x1049ECC4	dsp	SysCtl::OnKeyInfo	C	kx-keys.md: only key listener; forwards to App::OnKeyInfo
+0x1057CDD0	dsp	tbl_GuiFactory_type_switch	C	25 cases, part types 1..25
+0x1057D498	dsp	vtbl_FontDecoder	L	slots Init/0x101B8A54/Term/0x101B8AF4
+0x1057D7EC	dsp	tbl_gui_Scr0137_CFn_LinkAeToAfPoint	C	GuiInformationTable, ids 0x0137xxxx, registered by BuildParts
+0x1057D9D8	dsp	tbl_gui_Scr0129_CFn_AeLWithAfLocked	C	GuiInformationTable, ids 0x0129xxxx, registered by BuildParts
+0x1057DBC4	dsp	tbl_gui_Scr0138_CFn_MeterOperatingTime	C	GuiInformationTable, ids 0x0138xxxx, registered by BuildParts
+0x1057DE3C	dsp	tbl_gui_Scr0118_AfTestAdj	C	GuiInformationTable, ids 0x0118xxxx, registered by BuildParts
+0x1057E1DC	dsp	tbl_gui_Scr012B_CFn_UsingApertureRing	C	GuiInformationTable, ids 0x012Bxxxx, registered by BuildParts
+0x1057E3B4	dsp	tbl_gui_Scr012D_CFn_AutoBracketOrder	C	GuiInformationTable, ids 0x012Dxxxx, registered by BuildParts
+0x1057E664	dsp	tbl_gui_Scr011A_Beep	C	GuiInformationTable, ids 0x011Axxxx, registered by BuildParts
+0x1057EAB8	dsp	tbl_gui_Scr0E80_RecMenu1	C	GuiInformationTable, ids 0x0E80xxxx, registered by BuildParts
+0x1057F514	dsp	tbl_gui_Scr01D9_RecMenu2	C	GuiInformationTable, ids 0x01D9xxxx, registered by BuildParts
+0x1057FFE0	dsp	tbl_gui_Scr01DA_RecMenu3	C	GuiInformationTable, ids 0x01DAxxxx, registered by BuildParts
+0x10580624	dsp	tbl_gui_Scr0146_CaptureSystemTest	C	GuiInformationTable, ids 0x0146xxxx, registered by BuildParts
+0x105809DC	dsp	tbl_gui_Scr012E_CFn_CatchInFocus	C	GuiInformationTable, ids 0x012Exxxx, registered by BuildParts
+0x10580BB4	dsp	tbl_gui_Scr013D_CFn_ReleaseWhileCharging	C	GuiInformationTable, ids 0x013Dxxxx, registered by BuildParts
+0x10580DA0	dsp	tbl_gui_Scr0113_OkCancelDialog0113	C	GuiInformationTable, ids 0x0113xxxx, registered by BuildParts
+0x10581C98	dsp	tbl_gui_Scr01F0_CFnMenu1	C	GuiInformationTable, ids 0x01F0xxxx, registered by BuildParts
+0x10582410	dsp	tbl_gui_Scr01F1_CFnMenu2	C	GuiInformationTable, ids 0x01F1xxxx, registered by BuildParts
+0x10582BD8	dsp	tbl_gui_Scr01F2_CFnMenu3	C	GuiInformationTable, ids 0x01F2xxxx, registered by BuildParts
+0x10583348	dsp	tbl_gui_Scr012F_CFn_ResetConfirm	C	GuiInformationTable, ids 0x012Fxxxx, registered by BuildParts
+0x105834AC	dsp	tbl_gui_Scr011C_DateAdjustment	C	GuiInformationTable, ids 0x011Cxxxx, registered by BuildParts
+0x10583DE8	dsp	tbl_gui_Scr010B_Screen010B	C	GuiInformationTable, ids 0x010Bxxxx, registered by BuildParts
+0x10584998	dsp	tbl_gui_Scr0102_MsgCancel0102	C	GuiInformationTable, ids 0x0102xxxx, registered by BuildParts
+0x10585338	dsp	tbl_gui_Scr0124_Screen0124	C	GuiInformationTable, ids 0x0124xxxx, registered by BuildParts
+0x10585808	dsp	tbl_gui_Scr011D_DustRemoval	C	GuiInformationTable, ids 0x011Dxxxx, registered by BuildParts
+0x10585A30	dsp	tbl_gui_Scr0131_CFn_EvSteps	C	GuiInformationTable, ids 0x0131xxxx, registered by BuildParts
+0x10585F4C	dsp	tbl_gui_Scr0112_InputFocalLength	C	GuiInformationTable, ids 0x0112xxxx, registered by BuildParts
+0x105865E8	dsp	tbl_gui_Scr011E_Format	C	GuiInformationTable, ids 0x011Exxxx, registered by BuildParts
+0x105867C0	dsp	tbl_gui_Scr0133_CFn_HighIsoNr	C	GuiInformationTable, ids 0x0133xxxx, registered by BuildParts
+0x10586A68	dsp	tbl_gui_Scr0108_CardMessage	C	GuiInformationTable, ids 0x0108xxxx, registered by BuildParts
+0x10586DC8	dsp	tbl_gui_Scr0120_InitialSetting	C	GuiInformationTable, ids 0x0120xxxx, registered by BuildParts
+0x105876E4	dsp	tbl_gui_Scr0135_CFn_ExpandedSensitivity	C	GuiInformationTable, ids 0x0135xxxx, registered by BuildParts
+0x105878D0	dsp	tbl_gui_Scr0136_CFn_SensitivitySteps	C	GuiInformationTable, ids 0x0136xxxx, registered by BuildParts
+0x10587AB0	dsp	tbl_gui_Scr015A_JpegQuality	C	GuiInformationTable, ids 0x015Axxxx, registered by BuildParts
+0x10587D6C	dsp	tbl_gui_Scr0159_JpegRecordedPixels	C	GuiInformationTable, ids 0x0159xxxx, registered by BuildParts
+0x10588068	dsp	tbl_gui_Scr0121_Screen0121	C	GuiInformationTable, ids 0x0121xxxx, registered by BuildParts
+0x105882B0	dsp	tbl_gui_Scr0122_Screen0122	C	GuiInformationTable, ids 0x0122xxxx, registered by BuildParts
+0x105887F0	dsp	tbl_gui_Scr0123_LanguageList	C	GuiInformationTable, ids 0x0123xxxx, registered by BuildParts
+0x10588E1C	dsp	tbl_gui_Scr011F_LcdColorTuning	C	GuiInformationTable, ids 0x011Fxxxx, registered by BuildParts
+0x10589110	dsp	tbl_gui_Scr0139_CFn_SlowShutterNr	C	GuiInformationTable, ids 0x0139xxxx, registered by BuildParts
+0x105892F8	dsp	tbl_gui_Scr0107_Screen0107	C	GuiInformationTable, ids 0x0107xxxx, registered by BuildParts
+0x10589554	dsp	tbl_gui_Scr0126_Reset	C	GuiInformationTable, ids 0x0126xxxx, registered by BuildParts
+0x105896BC	dsp	tbl_gui_Scr010A_Screen010A	C	GuiInformationTable, ids 0x010Axxxx, registered by BuildParts
+0x105897AC	dsp	tbl_gui_Scr0125_Screen0125	C	GuiInformationTable, ids 0x0125xxxx, registered by BuildParts
+0x10589A38	dsp	tbl_gui_Scr01E0_PlayMenu1	C	GuiInformationTable, ids 0x01E0xxxx, registered by BuildParts
+0x10589D84	dsp	tbl_gui_Scr0115_PlaybackDisplayMethod	C	GuiInformationTable, ids 0x0115xxxx, registered by BuildParts
+0x1058A0CC	dsp	tbl_gui_Scr0116_InstantReview	C	GuiInformationTable, ids 0x0116xxxx, registered by BuildParts
+0x1058A414	dsp	tbl_gui_Scr0158_FileFormat	C	GuiInformationTable, ids 0x0158xxxx, registered by BuildParts
+0x1058A718	dsp	tbl_gui_Scr012A_CFn_AfWithRemote	C	GuiInformationTable, ids 0x012Axxxx, registered by BuildParts
+0x1058A910	dsp	tbl_gui_Scr01E8_SetupMenu1	C	GuiInformationTable, ids 0x01E8xxxx, registered by BuildParts
+0x1058AFAC	dsp	tbl_gui_Scr01E9_SetupMenu2	C	GuiInformationTable, ids 0x01E9xxxx, registered by BuildParts
+0x1058B718	dsp	tbl_gui_Scr01EA_SetupMenu3	C	GuiInformationTable, ids 0x01EAxxxx, registered by BuildParts
+0x1058BDBC	dsp	tbl_gui_Scr0157_ShakeReduction	C	GuiInformationTable, ids 0x0157xxxx, registered by BuildParts
+0x1058BF24	dsp	tbl_gui_Scr0101_ModeGuide	C	GuiInformationTable, ids 0x0101xxxx, registered by BuildParts
+0x1058C528	dsp	tbl_gui_Scr0047_StatusScreen	C	GuiInformationTable, ids 0x0047xxxx, registered by BuildParts
+0x1058E0A4	dsp	tbl_gui_Scr0127_StringsDispTest	C	GuiInformationTable, ids 0x0127xxxx, registered by BuildParts
+0x1058E270	dsp	tbl_gui_Scr0103_MsgOkCancel0103	C	GuiInformationTable, ids 0x0103xxxx, registered by BuildParts
+0x1058E850	dsp	tbl_gui_Scr010D_TestMode	C	GuiInformationTable, ids 0x010Dxxxx, registered by BuildParts
+0x1058EAF4	dsp	tbl_gui_Scr0106_WhiteBalance	C	GuiInformationTable, ids 0x0106xxxx, registered by BuildParts
+0x1058F01C	dsp	tbl_gui_Scr0144_Screen0144	C	GuiInformationTable, ids 0x0144xxxx, registered by BuildParts
+0x1058F268	dsp	tbl_gui_Scr0105_MsgCancel0105	C	GuiInformationTable, ids 0x0105xxxx, registered by BuildParts
+0x1058F8C8	dsp	tbl_gui_Scr0145_CFn_FlashWireless	C	GuiInformationTable, ids 0x0145xxxx, registered by BuildParts
+0x1058FA98	dsp	tbl_gui_Scr0152_WorldTimeCity	C	GuiInformationTable, ids 0x0152xxxx, registered by BuildParts
+0x105903E8	dsp	tbl_gui_Scr0128_WorldTime	C	GuiInformationTable, ids 0x0128xxxx, registered by BuildParts
+0x1059133C	dsp	vtbl_Scr0E80_RecMenu1	C	screen class vtable (BuildParts at slot 0x110)
+0x105917E4	dsp	vtbl_Scr01D9_RecMenu2	C	screen class vtable (BuildParts at slot 0x110)
+0x10591D90	dsp	vtbl_Scr01DA_RecMenu3	C	screen class vtable (BuildParts at slot 0x110)
+0x105920B8	dsp	vtbl_Scr01F0_CFnMenu1	C	screen class vtable (BuildParts at slot 0x110)
+0x105922B0	dsp	vtbl_Scr01F1_CFnMenu2	C	screen class vtable (BuildParts at slot 0x110)
+0x105924D0	dsp	vtbl_Scr01F2_CFnMenu3	C	screen class vtable (BuildParts at slot 0x110)
+0x105926E0	dsp	vtbl_Scr01E0_PlayMenu1	C	screen class vtable (BuildParts at slot 0x110)
+0x10592954	dsp	vtbl_Scr01E8_SetupMenu1	C	screen class vtable (BuildParts at slot 0x110)
+0x10592C48	dsp	vtbl_Scr01E9_SetupMenu2	C	screen class vtable (BuildParts at slot 0x110)
+0x10593094	dsp	vtbl_Scr01EA_SetupMenu3	C	screen class vtable (BuildParts at slot 0x110)
+0x105933BC	dsp	vtbl_Scr010D_TestMode	C	screen class vtable (BuildParts at slot 0x110)
+0x10593598	dsp	vtbl_Scr0137_CFn_LinkAeToAfPoint	C	screen class vtable (BuildParts at slot 0x110)
+0x10593760	dsp	vtbl_Scr0129_CFn_AeLWithAfLocked	C	screen class vtable (BuildParts at slot 0x110)
+0x10593928	dsp	vtbl_Scr0138_CFn_MeterOperatingTime	C	screen class vtable (BuildParts at slot 0x110)
+0x10593AF4	dsp	vtbl_Scr0118_AfTestAdj	C	screen class vtable (BuildParts at slot 0x110)
+0x10593CD0	dsp	vtbl_Scr012B_CFn_UsingApertureRing	C	screen class vtable (BuildParts at slot 0x110)
+0x10593E98	dsp	vtbl_Scr012D_CFn_AutoBracketOrder	C	screen class vtable (BuildParts at slot 0x110)
+0x1059410C	dsp	vtbl_Scr011A_Beep	C	screen class vtable (BuildParts at slot 0x110)
+0x105948D8	dsp	vtbl_MenuScreen	C	44 slots; slot 0x110 = BuildParts
+0x10594B10	dsp	vtbl_Scr0146_CaptureSystemTest	C	screen class vtable (BuildParts at slot 0x110)
+0x10594D50	dsp	vtbl_Scr012E_CFn_CatchInFocus	C	screen class vtable (BuildParts at slot 0x110)
+0x10594F18	dsp	vtbl_Scr013D_CFn_ReleaseWhileCharging	C	screen class vtable (BuildParts at slot 0x110)
+0x105950F4	dsp	vtbl_Scr0113_OkCancelDialog0113	C	screen class vtable (BuildParts at slot 0x110)
+0x10595764	dsp	vtbl_Scr012F_CFn_ResetConfirm	C	screen class vtable (BuildParts at slot 0x110)
+0x1059592C	dsp	vtbl_Scr011C_DateAdjustment	C	screen class vtable (BuildParts at slot 0x110)
+0x10595CC8	dsp	vtbl_Scr010B_Screen010B	C	screen class vtable (BuildParts at slot 0x110)
+0x10596CEC	dsp	vtbl_Scr0102_MsgCancel0102	C	screen class vtable (BuildParts at slot 0x110)
+0x1059713C	dsp	vtbl_Scr0124_Screen0124	C	screen class vtable (BuildParts at slot 0x110)
+0x105974C4	dsp	vtbl_Scr011D_DustRemoval	C	screen class vtable (BuildParts at slot 0x110)
+0x1059768C	dsp	vtbl_Scr0131_CFn_EvSteps	C	screen class vtable (BuildParts at slot 0x110)
+0x10597B7C	dsp	vtbl_Scr0112_InputFocalLength	C	screen class vtable (BuildParts at slot 0x110)
+0x10597E04	dsp	vtbl_Scr011E_Format	C	screen class vtable (BuildParts at slot 0x110)
+0x10597FF0	dsp	vtbl_Scr0133_CFn_HighIsoNr	C	screen class vtable (BuildParts at slot 0x110)
+0x105982B4	dsp	vtbl_Scr0108_CardMessage	C	screen class vtable (BuildParts at slot 0x110)
+0x10598604	dsp	vtbl_Scr0120_InitialSetting	C	screen class vtable (BuildParts at slot 0x110)
+0x10598938	dsp	vtbl_Scr0135_CFn_ExpandedSensitivity	C	screen class vtable (BuildParts at slot 0x110)
+0x10598B04	dsp	vtbl_Scr0136_CFn_SensitivitySteps	C	screen class vtable (BuildParts at slot 0x110)
+0x10598CCC	dsp	vtbl_Scr015A_JpegQuality	C	screen class vtable (BuildParts at slot 0x110)
+0x10598EA8	dsp	vtbl_Scr0159_JpegRecordedPixels	C	screen class vtable (BuildParts at slot 0x110)
+0x105990C8	dsp	vtbl_Scr0121_Screen0121	C	screen class vtable (BuildParts at slot 0x110)
+0x10599360	dsp	vtbl_Scr0122_Screen0122	C	screen class vtable (BuildParts at slot 0x110)
+0x105996C0	dsp	vtbl_Scr0123_LanguageList	C	screen class vtable (BuildParts at slot 0x110)
+0x10599A54	dsp	vtbl_Scr011F_LcdColorTuning	C	screen class vtable (BuildParts at slot 0x110)
+0x10599DC0	dsp	vtbl_Scr0139_CFn_SlowShutterNr	C	screen class vtable (BuildParts at slot 0x110)
+0x10599F8C	dsp	vtbl_Scr0107_Screen0107	C	screen class vtable (BuildParts at slot 0x110)
+0x1059A348	dsp	vtbl_Scr0126_Reset	C	screen class vtable (BuildParts at slot 0x110)
+0x1059A510	dsp	vtbl_Scr010A_Screen010A	C	screen class vtable (BuildParts at slot 0x110)
+0x1059A760	dsp	vtbl_Scr0125_Screen0125	C	screen class vtable (BuildParts at slot 0x110)
+0x1059A9C0	dsp	vtbl_Scr0115_PlaybackDisplayMethod	C	screen class vtable (BuildParts at slot 0x110)
+0x1059ACCC	dsp	vtbl_Scr0116_InstantReview	C	screen class vtable (BuildParts at slot 0x110)
+0x1059B04C	dsp	vtbl_Scr0158_FileFormat	C	screen class vtable (BuildParts at slot 0x110)
+0x1059B24C	dsp	vtbl_Scr012A_CFn_AfWithRemote	C	screen class vtable (BuildParts at slot 0x110)
+0x1059B414	dsp	vtbl_Scr0157_ShakeReduction	C	screen class vtable (BuildParts at slot 0x110)
+0x1059B5DC	dsp	vtbl_Scr0101_ModeGuide	C	screen class vtable (BuildParts at slot 0x110)
+0x1059B930	dsp	vtbl_Scr0047_StatusScreen	C	screen class vtable (BuildParts at slot 0x110)
+0x1059C0F4	dsp	vtbl_Scr0127_StringsDispTest	C	screen class vtable (BuildParts at slot 0x110)
+0x1059C2C0	dsp	vtbl_Scr0103_MsgOkCancel0103	C	screen class vtable (BuildParts at slot 0x110)
+0x1059C644	dsp	vtbl_Scr0106_WhiteBalance	C	screen class vtable (BuildParts at slot 0x110)
+0x1059CCD4	dsp	vtbl_Scr0144_Screen0144	C	screen class vtable (BuildParts at slot 0x110)
+0x1059CEA4	dsp	vtbl_Scr0105_MsgCancel0105	C	screen class vtable (BuildParts at slot 0x110)
+0x1059D2E0	dsp	vtbl_Scr0145_CFn_FlashWireless	C	screen class vtable (BuildParts at slot 0x110)
+0x1059DA84	dsp	vtbl_Scr0152_WorldTimeCity	C	screen class vtable (BuildParts at slot 0x110)
+0x1059E050	dsp	vtbl_Scr0128_WorldTime	C	screen class vtable (BuildParts at slot 0x110)
+0x1059E4E8	dsp	vtbl_App	L	slot 0x30 = key handler 0x1024D50A, 0x68 = task main, 0x170 = CreateScreens
+0x1059EC98	dsp	vtbl_App_main	L	installed by 0x1024CE6C
+0x1059F028	dsp	vtbl_App_IScreenHost	L	interface App+0x50, stored at screen+0x60: +0x10 RequestScreen, +0x18 RequestClose, +0x28 OnUiEvent
+0x1059F22C	dsp	tbl_gui_Scr0310_Screen0310	C	GuiInformationTable, ids 0x0310xxxx, registered by BuildParts
+0x1059F344	dsp	tbl_gui_Scr031D_Screen031D	C	GuiInformationTable, ids 0x031Dxxxx, registered by BuildParts
+0x105A1180	dsp	tbl_gui_Scr0312_Screen0312	C	GuiInformationTable, ids 0x0312xxxx, registered by BuildParts
+0x105A1360	dsp	tbl_gui_Scr0311_Screen0311	C	GuiInformationTable, ids 0x0311xxxx, registered by BuildParts
+0x105A1874	dsp	tbl_gui_Scr0307_Screen0307	C	GuiInformationTable, ids 0x0307xxxx, registered by BuildParts
+0x105A1A04	dsp	tbl_gui_Scr0309_Screen0309	C	GuiInformationTable, ids 0x0309xxxx, registered by BuildParts
+0x105A1B1C	dsp	tbl_gui_Scr0308_Screen0308	C	GuiInformationTable, ids 0x0308xxxx, registered by BuildParts
+0x105A1DD8	dsp	tbl_gui_Scr0314_Screen0314	C	GuiInformationTable, ids 0x0314xxxx, registered by BuildParts
+0x105A1FA4	dsp	tbl_gui_Scr0313_Screen0313	C	GuiInformationTable, ids 0x0313xxxx, registered by BuildParts
+0x105A2238	dsp	tbl_gui_Scr0326_Screen0326	C	GuiInformationTable, ids 0x0326xxxx, registered by BuildParts
+0x105A2760	dsp	tbl_gui_Scr0323_Screen0323	C	GuiInformationTable, ids 0x0323xxxx, registered by BuildParts
+0x105A30D4	dsp	tbl_gui_Scr0325_Screen0325	C	GuiInformationTable, ids 0x0325xxxx, registered by BuildParts
+0x105A3714	dsp	tbl_gui_Scr0327_Screen0327	C	GuiInformationTable, ids 0x0327xxxx, registered by BuildParts
+0x105A3908	dsp	tbl_gui_Scr0324_Screen0324	C	GuiInformationTable, ids 0x0324xxxx, registered by BuildParts
+0x105A3AAC	dsp	tbl_gui_Scr031A_Screen031A	C	GuiInformationTable, ids 0x031Axxxx, registered by BuildParts
+0x105A3C28	dsp	tbl_gui_Scr0318_Screen0318	C	GuiInformationTable, ids 0x0318xxxx, registered by BuildParts
+0x105A3D2C	dsp	tbl_gui_Scr0319_Screen0319	C	GuiInformationTable, ids 0x0319xxxx, registered by BuildParts
+0x105A3F0C	dsp	tbl_gui_Scr0330_Screen0330	C	GuiInformationTable, ids 0x0330xxxx, registered by BuildParts
+0x105A3F5C	dsp	tbl_gui_Scr0302_Screen0302	C	GuiInformationTable, ids 0x0302xxxx, registered by BuildParts
+0x105A3FFC	dsp	tbl_gui_Scr0304_Screen0304	C	GuiInformationTable, ids 0x0304xxxx, registered by BuildParts
+0x105A51B8	dsp	tbl_gui_Scr0301_Screen0301	C	GuiInformationTable, ids 0x0301xxxx, registered by BuildParts
+0x105A5424	dsp	tbl_gui_Scr0317_Screen0317	C	GuiInformationTable, ids 0x0317xxxx, registered by BuildParts
+0x105A553C	dsp	tbl_gui_Scr0315_Screen0315	C	GuiInformationTable, ids 0x0315xxxx, registered by BuildParts
+0x105A5654	dsp	tbl_gui_Scr0316_Screen0316	C	GuiInformationTable, ids 0x0316xxxx, registered by BuildParts
+0x105A580C	dsp	tbl_gui_Scr0320_Screen0320	C	GuiInformationTable, ids 0x0320xxxx, registered by BuildParts
+0x105A5E38	dsp	tbl_gui_Scr0305_Screen0305	C	GuiInformationTable, ids 0x0305xxxx, registered by BuildParts
+0x105A60B8	dsp	tbl_gui_Scr0306_Screen0306	C	GuiInformationTable, ids 0x0306xxxx, registered by BuildParts
+0x105A6284	dsp	tbl_gui_Scr0322_Screen0322	C	GuiInformationTable, ids 0x0322xxxx, registered by BuildParts
+0x105A6DC4	dsp	tbl_gui_Scr0303_Screen0303	C	GuiInformationTable, ids 0x0303xxxx, registered by BuildParts
+0x105A7080	dsp	tbl_gui_Scr031C_Screen031C	C	GuiInformationTable, ids 0x031Cxxxx, registered by BuildParts
+0x105A7530	dsp	tbl_gui_Scr0321_Screen0321	C	GuiInformationTable, ids 0x0321xxxx, registered by BuildParts
+0x105A7698	dsp	tbl_gui_Scr0329_Screen0329	C	GuiInformationTable, ids 0x0329xxxx, registered by BuildParts
+0x105A83CC	dsp	tbl_gui_Scr032C_Screen032C	C	GuiInformationTable, ids 0x032Cxxxx, registered by BuildParts
+0x105A85E8	dsp	tbl_gui_Scr032D_Screen032D	C	GuiInformationTable, ids 0x032Dxxxx, registered by BuildParts
+0x105A8804	dsp	tbl_gui_Scr0328_Screen0328	C	GuiInformationTable, ids 0x0328xxxx, registered by BuildParts
+0x105A9128	dsp	tbl_gui_Scr031F_Screen031F	C	GuiInformationTable, ids 0x031Fxxxx, registered by BuildParts
+0x105A927C	dsp	tbl_gui_Scr032B_Screen032B	C	GuiInformationTable, ids 0x032Bxxxx, registered by BuildParts
+0x105A967C	dsp	tbl_gui_Scr032A_Screen032A	C	GuiInformationTable, ids 0x032Axxxx, registered by BuildParts
+0x105A9C08	dsp	tbl_gui_Scr031B_Screen031B	C	GuiInformationTable, ids 0x031Bxxxx, registered by BuildParts
+0x105AF4D8	dsp	vtbl_Scr0310_Screen0310	C	screen class vtable (BuildParts at slot 0xA8)
+0x105AF5E8	dsp	vtbl_Scr031D_Screen031D	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B00C8	dsp	vtbl_Scr0312_Screen0312	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B01DC	dsp	vtbl_Scr0311_Screen0311	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B03A4	dsp	vtbl_Scr0307_Screen0307	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B04C8	dsp	vtbl_Scr0309_Screen0309	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B05E8	dsp	vtbl_Scr0308_Screen0308	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B072C	dsp	vtbl_Scr0314_Screen0314	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B0840	dsp	vtbl_Scr0313_Screen0313	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B0960	dsp	vtbl_Scr0326_Screen0326	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B0B2C	dsp	vtbl_Scr0323_Screen0323	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B0C6C	dsp	vtbl_Scr0325_Screen0325	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B0E48	dsp	vtbl_Scr0327_Screen0327	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B0F58	dsp	vtbl_Scr0324_Screen0324	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B1088	dsp	vtbl_Scr031A_Screen031A	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B11A0	dsp	vtbl_Scr0318_Screen0318	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B12B0	dsp	vtbl_Scr0319_Screen0319	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B13D8	dsp	vtbl_Scr0330_Screen0330	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B14E8	dsp	vtbl_Scr0302_Screen0302	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B1610	dsp	vtbl_Scr0304_Screen0304	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B1D84	dsp	vtbl_Scr0301_Screen0301	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B20AC	dsp	vtbl_Scr0317_Screen0317	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B21BC	dsp	vtbl_Scr0315_Screen0315	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B22CC	dsp	vtbl_Scr0316_Screen0316	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B23EC	dsp	vtbl_Scr0320_Screen0320	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B2618	dsp	vtbl_Scr0305_Screen0305	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B27A8	dsp	vtbl_Scr0306_Screen0306	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B28C8	dsp	vtbl_Scr0322_Screen0322	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B2A60	dsp	vtbl_Scr0303_Screen0303	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B2BE0	dsp	vtbl_Scr031C_Screen031C	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B2D9C	dsp	vtbl_Scr0321_Screen0321	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B2EAC	dsp	vtbl_PlayScreen	L	slot 0xA8 = BuildParts (pure)
+0x105B2FC0	dsp	vtbl_Scr0329_Screen0329	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B325C	dsp	vtbl_Scr032C_Screen032C	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B3370	dsp	vtbl_Scr032D_Screen032D	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B3498	dsp	vtbl_Scr0328_Screen0328	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B36AC	dsp	vtbl_Scr031F_Screen031F	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B37C0	dsp	vtbl_Scr032B_Screen032B	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B3A08	dsp	vtbl_Scr032A_Screen032A	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B3BCC	dsp	vtbl_Scr031B_Screen031B	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B413C	dsp	vtbl_Scr015D_LiveViewMsg	C	screen class vtable (BuildParts at slot 0x110)
+0x105B4950	dsp	tbl_gui_Scr031E_Screen031E	C	GuiInformationTable, ids 0x031Exxxx, registered by BuildParts
+0x105B4B30	dsp	vtbl_Scr031E_Screen031E	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B4C40	dsp	tbl_gui_Scr015D_LiveViewMsg	C	GuiInformationTable, ids 0x015Dxxxx, registered by BuildParts
+0x105B5DE8	dsp	tbl_gui_Scr032E_Screen032E	C	GuiInformationTable, ids 0x032Exxxx, registered by BuildParts
+0x105B657C	dsp	vtbl_Scr032E_Screen032E	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B66CC	dsp	vtbl_Scr0332_Screen0332	C	screen class vtable (BuildParts at slot 0xA8)
+0x105B6814	dsp	tbl_gui_Scr0332_Screen0332	C	GuiInformationTable, ids 0x0332xxxx, registered by BuildParts
+0x105B9864	dsp	tbl_gui_Scr0331_Screen0331	C	GuiInformationTable, ids 0x0331xxxx, registered by BuildParts
+0x105B9C88	dsp	vtbl_Scr0331_Screen0331	C	screen class vtable (BuildParts at slot 0xA8)
+0x105BA010	dsp	tbl_gui_Scr01DB_RecMenuInputFocalLength	C	GuiInformationTable, ids 0x01DBxxxx, registered by BuildParts
+0x105BA54C	dsp	vtbl_Scr01DB_RecMenuInputFocalLength	C	screen class vtable (BuildParts at slot 0x110)
+0x105BA7E4	dsp	tbl_gui_Scr014D_MultiExposure	C	GuiInformationTable, ids 0x014Dxxxx, registered by BuildParts
+0x105BABCC	dsp	vtbl_Scr014D_MultiExposure	C	screen class vtable (BuildParts at slot 0x110)
+0x105BAF78	dsp	tbl_gui_Scr017B_Memory017B	C	GuiInformationTable, ids 0x017Bxxxx, registered by BuildParts
+0x105BB350	dsp	tbl_gui_Scr017A_Memory017A	C	GuiInformationTable, ids 0x017Axxxx, registered by BuildParts
+0x105BB8A0	dsp	vtbl_Scr01EB_SetupMenuExit01EB	C	screen class vtable (BuildParts at slot 0x110)
+0x105BBAE4	dsp	vtbl_Scr017B_Memory017B	C	screen class vtable (BuildParts at slot 0x110)
+0x105BBDA0	dsp	vtbl_Scr017A_Memory017A	C	screen class vtable (BuildParts at slot 0x110)
+0x105BBF48	dsp	tbl_gui_Scr01EB_SetupMenuExit01EB	C	GuiInformationTable, ids 0x01EBxxxx, registered by BuildParts
+0x105BC374	dsp	tbl_gui_Scr0175_DRangeSetting	C	GuiInformationTable, ids 0x0175xxxx, registered by BuildParts
+0x105BC588	dsp	tbl_gui_Scr0162_CopyrightTextEntry	C	GuiInformationTable, ids 0x0162xxxx, registered by BuildParts
+0x105BED3C	dsp	tbl_gui_Scr0161_CopyrightInfo	C	GuiInformationTable, ids 0x0161xxxx, registered by BuildParts
+0x105BF234	dsp	tbl_gui_Scr0153_StatusScreenSetting	C	GuiInformationTable, ids 0x0153xxxx, registered by BuildParts
+0x105BF550	dsp	vtbl_Scr0175_DRangeSetting	C	screen class vtable (BuildParts at slot 0x110)
+0x105BF7F0	dsp	vtbl_Scr0161_CopyrightInfo	C	screen class vtable (BuildParts at slot 0x110)
+0x105BFFB0	dsp	vtbl_Scr0162_CopyrightTextEntry	C	screen class vtable (BuildParts at slot 0x110)
+0x105C02F4	dsp	vtbl_Scr0153_StatusScreenSetting	C	screen class vtable (BuildParts at slot 0x110)
+0x105C0528	dsp	tbl_gui_Scr0333_Screen0333	C	GuiInformationTable, ids 0x0333xxxx, registered by BuildParts
+0x105C07E8	dsp	vtbl_Scr0333_Screen0333	C	screen class vtable (BuildParts at slot 0xA8)
+0x105C08FC	dsp	tbl_gui_Scr011B_SensorCleaning	C	GuiInformationTable, ids 0x011Bxxxx, registered by BuildParts
+0x105C0B9C	dsp	tbl_gui_Scr0110_DigitalFilterShoot	C	GuiInformationTable, ids 0x0110xxxx, registered by BuildParts
+0x105C2024	dsp	vtbl_Scr011B_SensorCleaning	C	screen class vtable (BuildParts at slot 0x110)
+0x105C2288	dsp	vtbl_Scr0110_DigitalFilterShoot	C	screen class vtable (BuildParts at slot 0x110)
+0x105C2780	dsp	tbl_gui_Scr0100_CustomImage	C	GuiInformationTable, ids 0x0100xxxx, registered by BuildParts
+0x105C3BAC	dsp	vtbl_Scr0100_CustomImage	C	screen class vtable (BuildParts at slot 0x110)
+0x105C4050	dsp	tbl_gui_Scr0334_Screen0334	C	GuiInformationTable, ids 0x0334xxxx, registered by BuildParts
+0x105C421C	dsp	vtbl_Scr0334_Screen0334	C	screen class vtable (BuildParts at slot 0xA8)
+0x105C4C34	dsp	vtbl_Scr0336_Screen0336	C	screen class vtable (BuildParts at slot 0xA8)
+0x105C4D64	dsp	vtbl_Scr0335_Screen0335	C	screen class vtable (BuildParts at slot 0xA8)
+0x105C4E84	dsp	vtbl_Scr0338_Screen0338	C	screen class vtable (BuildParts at slot 0xA8)
+0x105C5924	dsp	vtbl_Scr0337_Screen0337	C	screen class vtable (BuildParts at slot 0xA8)
+0x105C5A34	dsp	tbl_gui_Scr0338_Screen0338	C	GuiInformationTable, ids 0x0338xxxx, registered by BuildParts
+0x105C8A04	dsp	tbl_gui_Scr0337_Screen0337	C	GuiInformationTable, ids 0x0337xxxx, registered by BuildParts
+0x105C8B94	dsp	tbl_gui_Scr0336_Screen0336	C	GuiInformationTable, ids 0x0336xxxx, registered by BuildParts
+0x105C8CAC	dsp	tbl_gui_Scr0335_Screen0335	C	GuiInformationTable, ids 0x0335xxxx, registered by BuildParts
+0x105C9854	dsp	vtbl_Scr0339_Screen0339	C	screen class vtable (BuildParts at slot 0xA8)
+0x105C996C	dsp	tbl_gui_Scr0339_Screen0339	C	GuiInformationTable, ids 0x0339xxxx, registered by BuildParts
+0x105C9BC4	dsp	tbl_gui_Scr010C_Screen010C	C	GuiInformationTable, ids 0x010Cxxxx, registered by BuildParts
+0x105C9C60	dsp	vtbl_Scr010C_Screen010C	C	screen class vtable (BuildParts at slot 0x110)
+0x105C9FF8	dsp	tbl_gui_Scr0177_CFn_RemoteInBulb	C	GuiInformationTable, ids 0x0177xxxx, registered by BuildParts
+0x105CA1E4	dsp	tbl_gui_Scr0178_CFn_HighIsoNrStart	C	GuiInformationTable, ids 0x0178xxxx, registered by BuildParts
+0x105CA4EC	dsp	vtbl_Scr0177_CFn_RemoteInBulb	C	screen class vtable (BuildParts at slot 0x110)
+0x105CA6B4	dsp	vtbl_Scr0178_CFn_HighIsoNrStart	C	screen class vtable (BuildParts at slot 0x110)
+0x105CA8CC	dsp	tbl_gui_Scr033A_Screen033A	C	GuiInformationTable, ids 0x033Axxxx, registered by BuildParts
+0x105CAEA8	dsp	vtbl_Scr033A_Screen033A	C	screen class vtable (BuildParts at slot 0xA8)
+0x105CAFD4	dsp	vtbl_IconDecoder	L	
+0x105CB094	dsp	vtbl_Scr017C_LiveViewSettings	C	screen class vtable (BuildParts at slot 0x110)
+0x105CB3CC	dsp	tbl_gui_Scr017C_LiveViewSettings	C	GuiInformationTable, ids 0x017Cxxxx, registered by BuildParts
+0x105CB83C	dsp	vtbl_Scr0176_CFn_AwbTungsten	C	screen class vtable (BuildParts at slot 0x110)
+0x105CB9B0	dsp	tbl_gui_Scr0176_CFn_AwbTungsten	C	GuiInformationTable, ids 0x0176xxxx, registered by BuildParts
+0x105CBBF4	dsp	vtbl_Scr0117_MovieSettings	C	screen class vtable (BuildParts at slot 0x110)
+0x105CBF60	dsp	tbl_gui_Scr0117_MovieSettings	C	GuiInformationTable, ids 0x0117xxxx, registered by BuildParts
+0x105CC714	dsp	vtbl_Scr017D_LensCorrection	C	screen class vtable (BuildParts at slot 0x110)
+0x105CC884	dsp	tbl_gui_Scr017D_LensCorrection	C	GuiInformationTable, ids 0x017Dxxxx, registered by BuildParts
+0x105CCB08	dsp	tbl_gui_Scr033B_Screen033B	C	GuiInformationTable, ids 0x033Bxxxx, registered by BuildParts
+0x105CD368	dsp	vtbl_Scr033B_Screen033B	C	screen class vtable (BuildParts at slot 0xA8)
+0x105CD9FC	dsp	tbl_gui_Scr015C_MsgStop015C	C	GuiInformationTable, ids 0x015Cxxxx, registered by BuildParts
+0x105CDB14	dsp	vtbl_Scr015C_MsgStop015C	C	screen class vtable (BuildParts at slot 0x110)
+0x105CDDAC	dsp	tbl_gui_Scr017F_MsgOk017F	C	GuiInformationTable, ids 0x017Fxxxx, registered by BuildParts
+0x105CDE74	dsp	vtbl_Scr017F_MsgOk017F	C	screen class vtable (BuildParts at slot 0x110)
+0x105CE03C	dsp	tbl_gui_Scr0185_HighlightCorrection	C	GuiInformationTable, ids 0x0185xxxx, registered by BuildParts
+0x105CE1A4	dsp	tbl_gui_Scr0184_ShadowCorrection	C	GuiInformationTable, ids 0x0184xxxx, registered by BuildParts
+0x105CE3AC	dsp	tbl_gui_Scr0186_DistortionCorrection	C	GuiInformationTable, ids 0x0186xxxx, registered by BuildParts
+0x105CE514	dsp	tbl_gui_Scr0183_HdrCapture	C	GuiInformationTable, ids 0x0183xxxx, registered by BuildParts
+0x105CE6CC	dsp	tbl_gui_Scr0187_LatChromaticAbAdj	C	GuiInformationTable, ids 0x0187xxxx, registered by BuildParts
+0x105CE894	dsp	vtbl_Scr0185_HighlightCorrection	C	screen class vtable (BuildParts at slot 0x110)
+0x105CEA5C	dsp	vtbl_Scr0184_ShadowCorrection	C	screen class vtable (BuildParts at slot 0x110)
+0x105CEC34	dsp	vtbl_Scr0186_DistortionCorrection	C	screen class vtable (BuildParts at slot 0x110)
+0x105CEDFC	dsp	vtbl_Scr0183_HdrCapture	C	screen class vtable (BuildParts at slot 0x110)
+0x105CEFC4	dsp	vtbl_Scr0187_LatChromaticAbAdj	C	screen class vtable (BuildParts at slot 0x110)
+0x105CF12C	dsp	tbl_gui_Scr0188_OverheatMsg	C	GuiInformationTable, ids 0x0188xxxx, registered by BuildParts
+0x105CF1F0	dsp	vtbl_Scr0188_OverheatMsg	C	screen class vtable (BuildParts at slot 0x110)
+0x105CF370	dsp	tbl_gui_Scr0189_BrightnessLevel	C	GuiInformationTable, ids 0x0189xxxx, registered by BuildParts
+0x105CF5B4	dsp	vtbl_Scr0189_BrightnessLevel	C	screen class vtable (BuildParts at slot 0x110)
+0x105CF928	dsp	tbl_gui_Scr0104_IsoSetting	C	GuiInformationTable, ids 0x0104xxxx, registered by BuildParts
+0x105CFD88	dsp	tbl_gui_Scr0156_AeMetering	C	GuiInformationTable, ids 0x0156xxxx, registered by BuildParts
+0x105D001C	dsp	tbl_gui_Scr0155_AfMode	C	GuiInformationTable, ids 0x0155xxxx, registered by BuildParts
+0x105D0220	dsp	vtbl_Scr0156_AeMetering	C	screen class vtable (BuildParts at slot 0x110)
+0x105D041C	dsp	vtbl_Scr0155_AfMode	C	screen class vtable (BuildParts at slot 0x110)
+0x105D05A0	dsp	tbl_gui_Scr0150_PowerLamp	C	GuiInformationTable, ids 0x0150xxxx, registered by BuildParts
+0x105D0848	dsp	vtbl_Scr0150_PowerLamp	C	screen class vtable (BuildParts at slot 0x110)
+0x105D09BC	dsp	tbl_gui_Scr020C_SceneModeGrid	C	GuiInformationTable, ids 0x020Cxxxx, registered by BuildParts
+0x105D0DB4	dsp	vtbl_Scr020C_SceneModeGrid	C	screen class vtable (BuildParts at slot 0x110)
+0x105D0FD8	dsp	tbl_gui_Scr0154_SceneMode	C	GuiInformationTable, ids 0x0154xxxx, registered by BuildParts
+0x105D1448	dsp	vtbl_Scr0154_SceneMode	C	screen class vtable (BuildParts at slot 0x110)
+0x105D1710	dsp	vtbl_Scr018D_CrossProcessing	C	screen class vtable (BuildParts at slot 0x110)
+0x105D1930	dsp	tbl_gui_Scr018D_CrossProcessing	C	GuiInformationTable, ids 0x018Dxxxx, registered by BuildParts
+0x105D1BC0	dsp	tbl_gui_Scr018C_CFn_GreenButton	C	GuiInformationTable, ids 0x018Cxxxx, registered by BuildParts
+0x105D2B38	dsp	vtbl_Scr018C_CFn_GreenButton	C	screen class vtable (BuildParts at slot 0x110)
+0x105D3158	dsp	tbl_gui_Scr018E_SelectAfPoint	C	GuiInformationTable, ids 0x018Exxxx, registered by BuildParts
+0x105D3654	dsp	vtbl_Scr018E_SelectAfPoint	C	screen class vtable (BuildParts at slot 0x110)
+0x105D385C	dsp	vtbl_Scr0104_IsoSetting	C	screen class vtable (BuildParts at slot 0x110)
+0x105D3A30	dsp	tbl_gui_Scr018B_CFn_AfAeLButton	C	GuiInformationTable, ids 0x018Bxxxx, registered by BuildParts
+0x105D3D3C	dsp	vtbl_Scr018B_CFn_AfAeLButton	C	screen class vtable (BuildParts at slot 0x110)
+0x105D3FB4	dsp	vtbl_Scr015B_WirelessMode	C	screen class vtable (BuildParts at slot 0x110)
+0x105D41BC	dsp	tbl_gui_Scr015B_WirelessMode	C	GuiInformationTable, ids 0x015Bxxxx, registered by BuildParts
+0x105D4290	dsp	tbl_gui_Scr012C_AutoImageRotation	C	GuiInformationTable, ids 0x012Cxxxx, registered by BuildParts
+0x105D4460	dsp	tbl_gui_Scr01F3_CFnMenu4	C	GuiInformationTable, ids 0x01F3xxxx, registered by BuildParts
+0x105D47E4	dsp	tbl_gui_Scr013E_SavingRotationInfo	C	GuiInformationTable, ids 0x013Exxxx, registered by BuildParts
+0x105D4A10	dsp	vtbl_Scr012C_AutoImageRotation	C	screen class vtable (BuildParts at slot 0x110)
+0x105D4BD8	dsp	vtbl_Scr013E_SavingRotationInfo	C	screen class vtable (BuildParts at slot 0x110)
+0x105D4DA4	dsp	vtbl_Scr01F3_CFnMenu4	C	screen class vtable (BuildParts at slot 0x110)
+0x105D4F10	dsp	tbl_gui_Scr01FF_MsgOk01FF	C	GuiInformationTable, ids 0x01FFxxxx, registered by BuildParts
+0x105D5100	dsp	vtbl_Scr01FF_MsgOk01FF	C	screen class vtable (BuildParts at slot 0x110)
+0x105D5268	dsp	tbl_gui_Scr018F_Screen018F	C	GuiInformationTable, ids 0x018Fxxxx, registered by BuildParts
+0x105D533C	dsp	vtbl_Scr018F_Screen018F	C	screen class vtable (BuildParts at slot 0x110)
+0x105DA5E4	dsp	tbl_setting_bank	C	4 x u16 per setting id
+0x105DF320	dsp	vtbl_ScreenControl	C	
+0x105F03D0	dsp	vtbl_GuiWindow	C	installed by 0x10453090; slot 0xA8 BuildParts pure in subclasses
+0x105F0520	dsp	tbl_uicode_to_keyid	C	kx-keys.md
+0x10645B08	dsp	tbl_osd_palette_ycbcr	C	kx-display.md
+0xC0004BA0	dsp	g_menu_lock	G	checked by RequestClose/DispatchKey; set by 0x101E53EE
+0xC0004BA4	dsp	g_menu_tab_order_A	C	13 idx: 2..10,12..15 (ROM init 0x100088E4)
+0xC0004BD8	dsp	g_menu_tab_order_B	C	14 idx: 1,2..10,12..15 (scene tab first; ROM 0x10008918)
+0xC0004C10	dsp	g_menu_tab_order_C	C	14 idx: 2..15 incl. 11 = TEST MODE tab (ROM 0x10008950)
+0xC0004C48	dsp	g_menu_tab_order_D	C	15 idx: 1..15 (ROM 0x10008988)
+0xC0009D1C	dsp	g_GuiFactory	C	returned by 0x101B44E0
+0xC0055DFC	dsp	g_ScreenControl	C	

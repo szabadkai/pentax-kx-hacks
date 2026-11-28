@@ -1,0 +1,39 @@
+# Video-layer demo (API v2) and the palette camera test, from the status screen.  SIMULATION ONLY.
+# Av + MENU starts hello; INFO: plasma on the video layer (full colour, OSD see-through with an FPS overlay); OK: red
+# flash; INFO: back to the OSD screen; PLAY: palette test boxes; MENU: exit -> the status screen as before.
+shot before lcd
+expect-crc lcd F73192C9
+expect-mem 40040018 0F3C3C00 0F40EC00 0F421800
+expect-mem 40040028 00000000
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 40M
+shot app0 lcd
+key INFO
+wait 70M
+shot v1 lcd
+wait 20M
+shot v2 lcd
+press OK
+wait 6M
+shot vflash lcd
+release OK
+wait 70M
+key INFO
+wait 50M
+shot back lcd
+key PLAY
+wait 40M
+shot ptest lcd
+key MENU
+wait 60M
+shot after lcd
+expect-crc lcd F73192C9
+expect-mem 40040404 0F007F7F
+expect-mem 40040018 0F3C3C00 0F40EC00 0F421800
+expect-mem 40040028 00000000
+expect-mem 40040024 0500 0280
+end

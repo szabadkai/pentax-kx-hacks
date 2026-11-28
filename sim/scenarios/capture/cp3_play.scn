@@ -1,0 +1,39 @@
+# Configured camera: Cross Processing Preset 3 via the menu (film-sim recipe), shoot, check the file, then PLAY.
+# High-detail case for the JPEG buffer-full path: stock firmware + KxJpeg truncation used to give 7,118,624 B with a grey band.
+# The setting is not kept across power-off (K-x "Memory" default), so no reboot in between.
+at 400M key MENU
+wait 40M
+key RIGHT
+wait 40M
+key DOWN
+wait 30M
+key RIGHT
+wait 40M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key OK
+wait 40M
+shot cp_set
+key MENU
+wait 40M
+shot status
+# workaround (shoot agent): OK opens Select AF Point, from where the release works
+key OK
+wait 40M
+shoot 200M
+expect-files 1
+expect-file last size<7055872
+card-get last cp3_IMGP0001.JPG
+wait 60M
+key PLAY
+wait 40M
+shot cp3_play_40M
+wait 80M
+shot cp3_play_120M
+expect-decoded 4288x2848

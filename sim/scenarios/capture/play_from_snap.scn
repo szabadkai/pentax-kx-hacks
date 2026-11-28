@@ -1,0 +1,6 @@
+# From a post-shot snapshot (state/shot1_idle490.kxs + its card copy): Playback key, screenshots.
+key PLAY
+wait 30M
+shot p1_play_30M
+wait 60M
+shot p2_play_90M

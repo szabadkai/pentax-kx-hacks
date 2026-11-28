@@ -1,0 +1,14 @@
+# M2: cold boot with a Doom card, Av + MENU on the status screen -> DOOM.BIN loaded, DOOM1.WAD loaded, title screen.
+at 450M shot before lcd
+press AV
+wait 20M
+key MENU
+wait 30M
+release AV
+wait 200M
+shot load lcd
+wait 800M
+shot title lcd
+wait 400M
+shot title2 lcd
+end

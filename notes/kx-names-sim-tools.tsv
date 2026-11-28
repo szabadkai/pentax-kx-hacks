@@ -1,0 +1,11 @@
+addr	chip	name	conf	evidence
+0x103D1594	dsp	cpuinfo_dump_ae_info	C	prints "--- <AE INFO> ---" [TVD%x][TV8%d]...: TV8 = TVD-0x44, AV8 = AVD-0x44, SV8 = SVD+8, XV8 = XVD-0x40, BV8 = field 0x1D - 0x50 (emu-tools; map-dark: true TVD zero is 0x43)
+0x103897A4	dsp	cpucom_set_bits(obj, byte, value, mask)	C	read-modify-write of the CPUCOM send buffer; probe during the boot 05 (emu-tools)
+0x103890C4	dsp	cpucom_pack_fields(obj, type, values[])	C	packs a value array through {byte,mask,shift} table 0x105DDDE0 (05: 61 fields) (emu-tools)
+0x105DDDE0	dsp	cpucom_05_field_table	C	61 x {u32 byte, u8 mask, u8 shift}; bytes 0-9 whole, 10-37 nibble pairs, 38 whole (emu-tools)
+0x10379C8E	dsp	settings_get(obj, settingId, flag)	L	called by the 05 builder 0x103A2468 with ids 0x95,0x9A,0x99,0x35..0x3D,... (emu-tools; map-ae has the id->sub table)
+0x1039EF7A	dsp	keymgr_get_value(this, logicalId)	C	jump table 0x105DF8EC; id 0x20 (e-dial) returns the signed byte 9 of 41 (emu-tools)
+0x1045492C	dsp	ui_key_event_value(r5=ui code)	L	jump table 0x105F0784; reads e-dial id 0x20 at 0x10454A56 and negates negative counts (emu-tools)
+0xA28EA	body	cpucom_rx_06_settings_partial	C	9 bytes: b0->0x34622, b1->0x34662 (user Tv, 0 -> 0x7C), b2->0x34665 (user Av, 0 -> 0x74), b3->0x34676, b4->0x34672, b5->0x3466E, b6->0x3462D, b7->0x34634, b8->0x34638 (emu-tools)
+0xA8A58	body	cpucom_tx_43_ae	C	b0=0x34527 b1=0x34528 b2=0x34706 b3=0x3450F b4..b8=0x34510..14 b9=0x34719 b10..12=0x34715..17 b13=0x34515 b14=0x34516 b15=0x34673 b16=0x34517 (emu-tools)
+0x99D0C	body	edial_count_update	L	S+0x8D (0x340A1, 41 byte 9) = -(S+0xB9) - S+0x59 (emu-tools)

@@ -1,0 +1,10 @@
+# Long exposures with emulated timing (67M steps per second): M 8 s, then bulb held for about 3 s.
+lens kit18-55
+ae bv=-2 iso=200 tv=8 av=8
+dial M
+wait 40M
+shoot 1200M                       # shutter open 536M steps
+expect-exif last exposure=8 fnumber=8
+ae tv=bulb
+shoot 900M hold=400M              # bulb: FULL held 400M steps from this command; the second curtain closes on release
+expect-files 2

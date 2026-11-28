@@ -1,0 +1,19 @@
+# aflens test: the simulator's default cpu-msgs.txt (r17) plus a 48 lens record at boot (lens A = DA L 18-55, 7/222,
+# maker-note LensInfo of ref/raw/RAW_PENTAX_KX.PEF) and the body's answer to a DSP 48 request.
+58 00 00 00                           # PowerOn: prev-off cause 0, wake source 0 = main switch
+4E 01 03 15 10 49 81 22               # Version: body fw 1.03
+41 FF 10 FF 13 01 2E 40 E6 00 00      # CpuSwitch: all released, main switch on, dial P, ring at A
+42 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   # Mode
+43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   # Ae
+56 00 00 00 00                        # ICcdOffset
+57 00 00 00 00 00                     # AfPintShift
+40 04 00 00 00 01 00                  # State: code 4 = start-up, idle
+41 FF 10 FF 13 01 2E 40 E6 00 00
+42 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+43 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+40 05 00 00 00 01 00                  # State: code 5 = camera on
+48 87 30 00 de 52 28 d6 15 f9 74 65 92 21 a8 89 60 30 01 3f 69 3b ff ff ff de 21 74 65 91 00 78 08 00 00 00 00 00 df ff de 80 00 02 00 00 00 00 00 00 00 00 02 a0 20 ee cf 68 24 54 29 f7 02 80 fe fb 09 03   # lens A 7/222 at boot
+after 5C: 5C 00 10 00 00              # CameraSpec on request
+after A6: A6                          # empty A6 ack
+on 01: 00                             # real body answers DSP-initiated frames with an empty 00 frame
+after 48: 48 87 30 00 de 52 28 d6 15 f9 74 65 92 21 a8 89 60 30 01 3f 69 3b ff ff ff de 21 74 65 91 00 78 08 00 00 00 00 00 df ff de 80 00 02 00 00 00 00 00 00 00 00 02 a0 20 ee cf 68 24 54 29 f7 02 80 fe fb 09 03

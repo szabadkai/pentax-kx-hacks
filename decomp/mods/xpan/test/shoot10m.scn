@@ -1,0 +1,32 @@
+# 10M via the menu (2nd drop-down item), shot, playback: with XPan off the mod must give the stock bytes.
+key MENU
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key DOWN
+wait 30M
+key RIGHT
+wait 30M
+key DOWN
+wait 30M
+wait 30M
+wait 30M
+wait 30M
+key OK
+wait 30M
+key MENU
+wait 30M
+wait 30M
+shoot 260M
+expect-file last size>100000
+card-get last m10.jpg
+shot review lcd
+wait 150M
+key PLAY
+wait 40M
+shot play_40M lcd
+wait 80M
+shot play_120M lcd
+expect-decoded 3936x2624

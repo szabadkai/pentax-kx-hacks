@@ -1,0 +1,4 @@
+# Stock reference for app_shoot.scn: the same shot at the same step, nothing before it.  SIMULATION ONLY.
+at 550010880 shoot
+expect-file last size>100000
+card-get last shot.jpg

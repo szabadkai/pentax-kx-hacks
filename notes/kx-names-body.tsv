@@ -1,0 +1,70 @@
+addr	chip	name	conf	evidence
+0x93072	body	ae_calc	C	main AE computation; called from main loop 0x81DE2, 0x820A6/0x8211E (half-press loop), release precheck 0xB95A4; ends in 0xA3EFA -> 0xA448A
+0x8F2C8	body	ae_calc_ev	C	0x34702 = (0x34780+2)/4 + 0x34708 + 0x8F316() - 0x8F34C() + adj rec 0 s16 @+8 (0x8F2F4)
+0x8F2F4	body	ae_ev_add_adj0	C	adds s16 at adjustment record 0 +8 to 0x34702
+0x8F576	body	ae_sv_calc	C	writes 0x34706 (Svd); called from ae_calc 0x93108
+0x9318C	body	ae_meter_bv_select	L	picks 0x34780 (metered Bv) from 0x34734 or 0x8E1EE(0x34654); called from ae_calc (non-LV branch)
+0x9350C	body	ae_meter_bv_select_lv	G	alternative to 0x9318C when S+0x15 bit 6 (0x34029.6); live view [G]
+0x91D3E	body	ae_program_line	L	writes 0x34705 (Avd) then 0x34704 (Tvd), clamps Tvd (0x70 -> 0x80 seen); see map-ae for the per-program table
+0xA448A	body	ae_publish_43	C	0x34527 = 0x34704, 0x34528 = 0x34705, then per-program override through table 0xE4A34 (Tv/Av from DSP settings 0x34660/0x34663 in Tv/Av/M)
+0xA8A58	body	tx43_ae_builder	C	43 Ae: b0 0x34527, b1 0x34528, b2 0x34706, b3 0x3450F, b4 0x34510, b9 0x34719 ...
+0x34527	body	ae_tvd_out	C	43 byte 0 (final TVD)
+0x34528	body	ae_avd_out	C	43 byte 1 (final AVD)
+0x34706	body	ae_svd	C	43 byte 2 (final SVD), 0x28 at half press, 0x40 after the full press in P (Auto ISO)
+0x34704	body	ae_tvd_calc	C	program-line Tv before the per-mode override
+0x34705	body	ae_avd_calc	C	program-line Av before the per-mode override
+0x34702	body	ae_ev	C	u16 exposure value x8 (0x8B..0x94 with the stub sensor)
+0x34780	body	ae_bv_metered	L	u16 metered brightness feeding ae_calc_ev (0x54 with the stub sensor, independent of A/D)
+0x34719	body	ae_aperture_stop_time	L	43 byte 9; loads base timer 7 (0xD64AC) whose ISR 0xD6572 fires the aperture stop magnet 0xB56F8 during mirror-up
+0x3561A	body	ae_bvad16	C	16 x u16 metering segment A/D values, source of 54 Bvad; written by 0xD017C (fn 0xCFEA0)
+0xCFEA0	body	meter_segments_read	L	reads the metering sensor through A/D unit 0 ch 2/3 (0xD0FE0) into 0x3561A
+0x82052	body	halfpress_release_loop	C	main-loop step: 0xA1A08 (metering active?) -> ae_calc -> 0xCA09A (SW-R) -> 0xB8FF8 release
+0xA1A08	body	meter_state_update	C	half-press metering state; returns 0x341D3 bit 7; only starts when sub-IC reg2 bit 1 (0x34002.1) = 0
+0x341D3	body	exposure_seq_flag	C	bit 7 = metering/exposure sequence active (State byte 0 bit 4)
+0xB8FF8	body	release_request	C	gates (P08.2 main switch, P08.7 DSP ready, 0xB9430 DSP status, 0x342D5); abort codes 1..5 in r10; on success resets SP (0xB9214) and calls 0xB8D5A
+0xB9430	body	dsp_release_block	C	1 if DSP 02-frame byte 0 (0x34558) bit 1/2, or 0x345FF bit 3 && !0x346B3 bit 3
+0xB8D5A	body	release_exec	C	release: 0xB9454 precheck, 0xBE0AC, then exposure_sequence 0xB3068
+0xB9454	body	release_precheck	L	runs ae_calc etc.; nonzero = abort
+0xB3068	body	exposure_sequence	C	P04.3 high (DSP INT0), waits P03.3 high, mirror up 0xD524A, P04.3 low, waits P03.3 low, P04.3 high (readout), charge 0xB46C4, P04.3 low; returns status
+0xD524A	body	mirror_up_phase	C	motor SM 0xD554E loop (max 2000 ticks), aperture stop timer, sets 0x34209 bit 2 when done
+0xD554E	body	mirror_motor_sm	C	state 0x3422A: start PWM fwd, brake after 1 P0C.1 edge, restart, stop after edge 3
+0xD5752	body	p0c1_edge_counter	C	debounced P0C.1 edge count into 0x34224 (debounce 0x34225 = 0x1E)
+0xB46C4	body	charge_phase	C	motor SM 0xB484C loop; count P0C.3 edges (0xFF start if P0C.3 = 0)
+0xB484C	body	charge_motor_sm	C	same SM shape as 0xD554E with P0C.3 and adj rec 0x15 parameters
+0xB4AB2	body	p0c3_edge_counter	L	P0C.3 counterpart of 0xD5752
+0xB532C	body	motor_fwd	C	P03.0 = 1, P03.2 = 0
+0xB5344	body	motor_rev	C	P03.0 = 0, P03.2 = 1 (used as brake pulse)
+0xB535C	body	motor_brake	C	P03.0 = P03.2 = 1
+0xB52A4	body	motor_off	C	PWM timers 12/13 off, P03.0/P03.2/P03.5 = 0 GPIO, P03.7 = 1
+0xD57B4	body	motor_pwm_fwd	C	P03.0 PFR = base timer 12 PWM (duty from adj rec 0x15 +0x11, default 0x8C), P03.2 = 0
+0x3422A	body	motor_state	C	mirror/charge motor SM state 0..6
+0x34224	body	motor_edge_count	C	cam switch edge counter
+0x34228	body	motor_timer	C	brake / settle tick counter
+0xB56F8	body	aperture_magnet_on	L	P13.2 = 1, from timer-7 ISR 0xD6572
+0xB5706	body	aperture_magnet_off	L	P13.2 = 0, end of mirror-up
+0xD6572	body	isr_timer7_aperture	L	vector 51 handler: stop timer 7, aperture magnet if 0x34719 < 0xFF, 0x3420C bit 6
+0xB56C0	body	magnet_p0f4_on	G	P0F.4 = 1 (set at mirror-up start, cleared at the end); curtain/hold magnet [G]
+0xB56DC	body	magnet_p0f5_on	G	P0F.5 = 1, as above
+0xB1058	body	sr_log_samples	L	copies 0x34814/16/18 into tables at 30/50/70/90/110/... ticks during the exposure (SR position log)
+0x34814	body	sr_pos_x	G	SR sample (with 0x34816/0x34818: three axes)
+0xB0428	body	sr_dsp_handshake	G	P04.3 high, waits P08.7 low then high, P04.3 low, then 0xAD186/0xAC4FA (SR); called from 0xC83D8
+0x8DC5E	body	link_pins_init_handshake	C	P04.1/P04.3 vs P03.3 power-up handshake, timeout counter S+0x73 -> link inhibited (S+0x7C bit 1)
+0xA65D4	body	isr_int11_p033_sampler	C	INT11 (P03.3) ISR: samples P03.3 into 0x36000 (about 3K samples)
+0xC9020	body	adj_record_ptr	C	adjustment record k (< 0x18) -> 0xFB000 + offset(0xE6FB8[k].+4)
+0xD4930	body	adj_record_offset	C	u16 at 0xE6FB8 + 8k + 4
+0xE6FB8	body	adj_record_index	C	24 x 8-byte entries; offsets 00,10,20,30,40,50,80,A0,B0,C0,D0,E0,100,110..190,1D0,1E0
+0xFB000	body	adj_block	C	per-unit factory adjustment block (erased in the update image)
+0xFB190	body	adj_rec15_mech	C	rec 0x15: marker 5AA5A55A -> motor parameters (+4 brake, +5, +6, +7, +8, +9, +0x11 PWM, +0x12 ramp, +0x13); marker A55A5AA5 -> test flags +0xE/+0xF/+0x10 (0x3427C/D/E)
+0x9C140	body	lens_link_region	L	serial ch2 (lens) driver functions 0x9C140-0x9E062 and 0xA0A9A-0xA11C6 (ch2 descriptor users)
+0x9CE90	body	lens_read_rom	L	reads n lens bytes into 0x34100 (lens ROM LC0..); callers 0x9BA98/0x9BB8C
+0x34002	body	subic_reg2_cache	C	bit 1 = 0 required for metering/release; [L] flash pop-up switch (FLPOP), 0 = down
+0x34020	body	mode_bits	C	S+0xC (known)
+0x34025	body	release_done_flag	C	S+0x11 bit 7 set at the end of a release (0xB9376); gates the main-loop block 0x81E94
+P03.3	body	pin_dsp_busy	L	input/INT11 = DSP 0x5A7.4 (high while the DSP boots and from INT0 rise until the exposure is read out)
+P08.7	body	pin_dsp_ready	L	input = DSP 0x5A7.7 (low = DSP ready for a release); 1 blocks 0xB8FF8, aborts 0xB3068 (code 5)
+P04.3	body	pin_release_int0	L	output = DSP INT0 / 0x5A7.0: high = mirror up / readout start, low = exposure start / done
+P0C.1	body	pin_mirror_cam	C	mirror-up cam switch counted by 0xD5752 (code); cam geometry [G]
+P0C.3	body	pin_charge_cam	C	charge cam switch; 0 = rest (charged); start-up 0x82B88 and release 0xB3428 need 0
+P03.0	body	pin_motor_in1	C	H-bridge IN1 (PWM via base timer 12)
+P03.2	body	pin_motor_in2	C	H-bridge IN2 (PWM via base timer 13)
+P13.2	body	pin_aperture_magnet	L	set by the timer-7 ISR during mirror-up

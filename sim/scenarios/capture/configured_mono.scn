@@ -1,0 +1,44 @@
+# Configured camera (-Dflash=eeprom_configured.bin, give a copy + -DflashOut) with a card (-DsdImage copy of sd/card.img):
+# Image Tone -> Monochrome through the menu (recipe of configured_tour.scn / tonesave.scn), take a picture with the
+# release sequencer, check that the JPEG the firmware wrote is grey, then show it with the Playback key.
+at 400M shot m0_status
+key MENU
+wait 40M
+key DOWN
+wait 30M
+key RIGHT
+wait 40M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+key RIGHT
+wait 30M
+shot m1_image_tone_monochrome
+key OK
+wait 40M
+key OK
+wait 40M
+shot m2_custom_image_committed
+key MENU
+wait 40M
+key MENU
+wait 40M
+shot m3_menu_closed
+shoot
+expect-file last size>300000 chroma<1.5
+card-get last mono.jpg
+wait 30M
+shot m4_after_shot
+key PLAY
+wait 60M
+shot m5_playback
+expect-nonblank

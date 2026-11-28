@@ -1,0 +1,34 @@
+addr	chip	name	conf	source	evidence	size	covered
+0x101E534E	dsp	MenuScreen::DispatchKey	C	applaunch	slot 0x40 of every MenuScreen incl. the status screen; gets keys the window did not take (Av 0x0D, ERASE 0x14/0x10, MENU 0x0E; no 4-way, no releases); app hook site (8 bytes)	102	yes
+0x103A0374	dsp	KeyManager_Holder	C	applaunch	returns 0xC00566B0; +4 = key manager (0x805FD848 in the sim)	50	yes
+0xC00566B0	dsp	g_keymgr_holder	C	applaunch	static holder; +4 key manager pointer, +8 guard
+0x103A00BC	dsp	KeyManager::DispatchListeners	C	applaunch	4 listener slots at km+0x68; per listener vt+0x10 enabled(), vt+0x18 handle(KeyInfo); null slots skipped	300	yes
+0x1039EF4C	dsp	KeyInfo::changed	L	applaunch	(ki, id): changed[] at ki+0x34	46	yes
+0x103993CC	dsp	ScreenControl::FlipOsd	C	applaunch	(this, addr): the only writer of the LCD OSD address in the GUI path; called from 0x103991DE at the end of a redraw	64	yes
+0x1053E1C0	dsp	DcLcd::SetOsdAddress	C	applaunch	(dc, addr): 0x400400C8 = addr & 0x3FFFFFF0	18	yes
+0x1053C3F4	dsp	DcLcd::SetPaletteEntry	C	applaunch	(dc, index, entry*): read-modify-write of palette word 0x40040400+4i (registers are readable)	122	yes
+0x400400C0	dsp	io_lcd_osd_layer	C	applaunch	+0 ctrl 0x4000, +2 mode 0x80, +4/+6 960x240, +8 address, +0xC stride 1920, +0x10..0x2E index mask
+0x40040400	dsp	io_lcd_palette	C	applaunch	256 x u32: alpha3<<24 | Y | Cb | Cr
+0x10552890	dsp	FileSysManager::Instance	C	applaunch	returns 0xC006423C (vptr 0x1064E41C); the FileSys object is *(mgr+0x10) (correction: not the FileSys itself)	50	yes
+0x1054F332	dsp	FatDrive::Read	C	applaunch	returns (n>>31)+1 = 1 ok / 0 error, not the count; FileSys::Read passes it on	100	yes
+0x1054FE3C	dsp	FatDrive::OpenModeFlags	C	applaunch	mode 0 -> 0x102 RDWR|CREAT, 1 -> 0 RDONLY, 2 -> 2 RDWR, 3 -> 0xA	40	yes
+0x101AF252	dsp	Task::EntryTrampoline	C	applaunch	calls vtable entry +0x10 with this, then ext_tsk (task dormant, act_tsk restarts it)	38	yes
+0x0000004E	dsp	io_tmcsr0	L	applaunch	OS tick timer control = 0x1B; reload 0x48 = 0x9E33 (40499): 1 ms at a 40.5 MHz count clock (CLKP 81 MHz / 2)
+0x101AF310	dsp	dbg_uart_init	L	applaunch	UART0 BGR 0x2BE (702): 81 MHz / 703 = 115,220 baud -> CLKP ~81 MHz
+0x10700000	dsp	app_launch (code)	C	applaunch	launcher C code (mods/app/src/app_launch.c), const 0x10704000; _app_trigger 0x107010F2, _app_dk_hook 0x10701128, api_present 0x107006F8, api_sleep 0x1070038E (build 2026-11-14)
+0x10708000	dsp	app_hello (code)	C	applaunch	hello app (mods/app/src/app_hello.c), const 0x1070C000; _app_main 0x10708592
+0x1053EA42	dsp	DcLcd::SetOsdBlinkPeriod	G	appflicker	writes 0x400400F2 & 0x3FE; boot value 0x1E (30 frames); the camera blinks palette entries with bit 27 about once a second [G: register meaning from the camera's 1 Hz flash of entries 01-0E]	16	yes
+0x1053EA20	dsp	DcLcd::SetOsdBlinkMode	G	appflicker	writes 0x400400F0 & 0x3C0; 0 at boot	16	yes
+0x1053E9A6	dsp	DcLcd::SetOsdIndexMaskAll(dc, on)	C	appflicker	all 16 mask halfwords 0x400400D0..EE = on ? 0xFFFF : 0 (0 = OSD hidden); called by ScreenControl::UpdateOsdLayer	122	yes
+0x10453D82	dsp	GuiWindow::OnDisplayOnOff(win, on)	L	appflicker	on: ScreenControl 0x103935D8 + UpdateVideoLayer; off: UpdateOsdLayer(0) = OSD mask 0. Runs at step 1890 M on the idle snapshot (~30 s after power-on, idle LCD-off) with or without the app (SysCtl parked: app keys do not reset it)	50	yes
+0x10487876	dsp	App_Holder	C	appvideo	returns 0xC00617CC (lazy static); +4 = App (0x805FBA34 in the sim, vptr 0x1059E4E8)	50	yes
+0x1025000A	dsp	App::RestartScreenTimeout	C	appvideo	if App+0x98 (screen): Alarm::Stop(App+0x48), Alarm::Start(App+0x48, screen->GetTimeout()); from TaskMain 0x1024E3AE on flag bit 2 (user activity, set by App::OnKeyInfo) when App+0x2C0 == 1; status screen 30000 ms	68	yes
+0x1024E6B4	dsp	App::TaskMain_ScreenTimeout	C	appvideo	on expiry of the App+0x48 alarm: message 2 -> GuiWindow::OnDisplayOnOff 0x10453D82 (OSD masks 0 = LCD off); 1555M steps after a key in the sim		yes
+0x1048BB88	dsp	ApoTimer_Holder	C	appvideo	returns 0xC00618E0 (lazy static); +4 = auto power-off timer object (0x805FBFD4 in the sim, vptr 0x105F30F8; also SysCtl+0x90 -> +0x34)	50	yes
+0x1048B97A	dsp	ApoTimer::Restart	C	appvideo	(t): ms = t+0x14 (60000 in the sim's settings); > 0: Alarm::Start(t+0xC, ms) else Stop; t+0x18 = 0 (expired flag); from SysCtl 0x104A50A6 on every 41 frame (also unchanged ones)	50	yes
+0x1048B9AC	dsp	ApoTimer::Stop	C	appvideo	Alarm::Stop(t+0xC)	14	no
+0x1048B9C2	dsp	ApoTimer::Expired	L	appvideo	t+0x14 > 0 ? t+0x18 : 0; read by SysCtl 0x104A50A6	18	yes
+0x1053E308	dsp	DCLcd::SetVideoMute	C	appvideo	0x40040028 = (old & 0xFFFFFF) | (on ? 0x80000000 : 0); set at idle, cleared for live view (ScreenControl 0x1039xxxx callers)	44	yes
+0x1053D74C	dsp	DCLcd::StopOsdLayer	C	appvideo	0x400400C0 = arg ? 0x8000 : 0	20	yes
+0x1053D6C2	dsp	DCLcd::StartOsdLayer	C	appvideo	0x400400C0 = 0x4000	14	yes
+0x1053E044	dsp	DCLcd::SetVideoY	C	appvideo	writes 0x40040018 (Y plane); flip order in live view: +0x12 = 0x83, Y, Cb (0x1053E0B0), Cr (0x1053E11C)	18	yes
