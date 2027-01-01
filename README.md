@@ -19,7 +19,7 @@ Also here:
 - [`tools/`](tools): decrypt, re-encrypt and checksum the firmware update (`kx_fw.py`), apply byte patches (`kx_patch.py`), dump image tables and the built-in fonts, build FAT32 card images, and match functions between two FR images (K-x ↔ K-r).
 - [`sim/`](sim): a K-x simulator. It runs the unmodified firmware on the [Nikon Hacker](https://github.com/simeonpilgrim/nikon-firmware-tools) FR emulator with models of the K-x peripherals (display, SD card, body-CPU link, sensor, JPEG), and replays scripted button presses from `sim/scenarios/*.scn`. Every mod was tested here before it went near a camera.
 - [`decomp/`](decomp): a matching-rebuild toolchain. It splits your firmware into functions, turns it into Softune assembly and relinks it byte-identical, so mods can be built as C linked into the original image. See [decomp/README.md](decomp/README.md) and [decomp/MATCHING.md](decomp/MATCHING.md).
-- [`notes/`](notes): the reverse-engineering notes: memory maps, the body-CPU protocol, capture and development pipelines, display layers, the update and recovery paths, and function-name tables (`kx-names-*.tsv`).
+- [`notes/`](notes): the reverse-engineering notes: memory maps, the body-CPU protocol, capture and development pipelines, display layers, the update and recovery paths, and function-name tables (`kx-names-*.tsv`); the measured byte-level compatibility of the mods is in [`notes/kx-mod-compatibility.md`](notes/kx-mod-compatibility.md).
 
 ## Flashing is at your own risk
 
