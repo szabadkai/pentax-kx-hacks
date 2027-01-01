@@ -78,4 +78,4 @@ The function's size comes from the compiled object, so nothing needs an end addr
 - **Second image** (file offset `0xA00000`, 512 KB, the updater or loader, 20-bit addressing) is copied raw by `./kx fw`, not assembled.
 - **Splitter gaps.** Indirect calls through vtables aren't followed. Functions reachable only that way are found through pointer and gap evidence, so a few boundaries can still be wrong. The byte compare catches any C that relies on a wrong one.
 - **References inside asm are numeric.** That's fine for a matching build, where nothing moves. Non-matching changes, such as a longer function, need symbolised asm or the patch has to go into free flash (`0x1064FFD2–0x107FFFF8`).
-- **Scale.** About 1.6 M reached instructions in 28,727 functions; 3 come from C so far. `./kx progress` has the current count.
+- **Scale.** About 1.6 M reached instructions in 28,727 functions; a little over a hundred come from C so far (the per-file list is in [MATCHING.md](MATCHING.md) and `./kx progress` prints the current count).

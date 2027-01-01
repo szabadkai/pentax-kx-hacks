@@ -7,9 +7,9 @@ Tools, a simulator and firmware mods for the **Pentax K-x** (firmware 1.03), a 2
 | [`filmsim2`](decomp/mods/filmsim2) | Cross Processing presets 1–3 become Slide, Chrome and Negative film looks, keeping your white balance | flashed on a K-x, works |
 | [`filmsim`](decomp/mods/filmsim) | v1 of the above, with the stock forced white balance | flashed on a K-x |
 | [`xpan`](decomp/mods/xpan) | a 65:24 JPEG size with live-view framelines and a cropped review | flashed on a K-x, works |
-| [`app`](decomp/mods/app) | an app launcher: Av + MENU loads `C:\APP\DOOM.BIN` from the SD card and runs it | flashed on a K-x |
+| [`app`](decomp/mods/app) | an app launcher: Av + MENU loads `C:\APP\DOOM.BIN` from the SD card and runs it | flashed on a K-x inside `filmsim2-app-doom` / `filmsim2-app-doom-xpan` |
 | [`doom`](decomp/mods/doom) | [doomgeneric](https://github.com/ozkl/doomgeneric) as a launcher app | runs on the camera (slowly) |
-| [`nes`](decomp/mods/nes) | NES games by static recompilation (6502 → C → FR), with sound | runs on the camera |
+| [`nes`](decomp/mods/nes) | NES games by static recompilation (6502 → C → FR), with sound | simulator; camera run still to do |
 | [`tone`](decomp/mods/tone) | audio test app | simulator |
 | [`autoiso`](decomp/mods/autoiso) | Auto ISO in M, DSP side | simulator only |
 | [`aflens`](decomp/mods/aflens) | per-lens AF fine adjustment | simulator only |

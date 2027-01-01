@@ -1,6 +1,6 @@
 # Pentax K-x 1.03 firmware: where to change it, and what's possible
 
-This is a map of the firmware: where the film-look and XPan changes would go, and how to test without the camera. It builds on [kx-fw-tables.md](kx-fw-tables.md) (the image tables) and [../match/README.md](../match/README.md) (the compiler). Everything here comes from static analysis; none of it has been tested on a camera.
+This is a map of the firmware: where the film-look and XPan changes would go, and how to test without the camera. It builds on [kx-fw-tables.md](kx-fw-tables.md) (the image tables) and [decomp/README.md](../decomp/README.md) and [decomp/MATCHING.md](../decomp/MATCHING.md) (the compiler). Everything here comes from static analysis; none of it has been tested on a camera.
 
 ## 1. Memory map
 

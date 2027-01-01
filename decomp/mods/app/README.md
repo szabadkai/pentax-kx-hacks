@@ -6,8 +6,8 @@ The app API (`src/kxapp.h`) is shaped for a later doomgeneric port: 8-bit palett
 a millisecond tick, SD-card file reads, clean exit.
 
 **Status: SIMULATION ONLY. Never flash it.** Built with Softune (2026-11-14) and tested in the simulator; never run on
-a camera. Details, addresses and evidence: `xpan/notes/kx-app-launcher.md` ([C]/[L]/[G] tags); names:
-`xpan/notes/kx-names-app.tsv`.
+a camera. Details, addresses and evidence: `notes/kx-app-launcher.md` ([C]/[L]/[G] tags); names:
+`notes/kx-names-app.tsv`.
 
 ## What the user sees
 
@@ -101,6 +101,8 @@ sites and the checksum word. `gen.py` writes the 5×7 font `src/app_font.h`. The
 C launcher does, with a minimal app (a square, file read to the UART, no text).
 
 ## Tests (`test/`, Mac, simulator r19 + `test/sim-palette.diff`)
+
+Note: `-DlcdPalLock`/`-DlcdVideoMute` are already in the current `sim/src`; the diff is kept for reference only.
 
 `BUILD=app|filmsim-app|filmsim2-app test/all.sh` (`FROM=camera` for filmsim2-app's updater tests: from version 2; `FROM=camera1`: from version 1). `lib.sh` copies
 `~/pentax-kx-hacks/sim/src` to `decomp/build/app/simsrc-hw`, applies `test/sim-palette.diff` (opt-in `-DlcdPalLock`: palette

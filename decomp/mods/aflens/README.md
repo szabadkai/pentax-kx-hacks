@@ -100,7 +100,7 @@ The combined film-sim + aflens build adds film-sim's `0x10540000` and `0x1065000
 - **The bug.** With `-Dfwu`, the r17 flash model decodes the program-data write a second time as a command cycle:
   - data `xx98` at an address ending in `AA` turns on CFI mode, and DQ7 polling never ends;
   - `xxAA` at an address ending in `AAA` loses the next word, so verify fails and the update aborts.
-- **The fix.** `test/sim-KxFlash.vs-r17.diff` (diff against `~/pentax-kx-hacks/sim/base/r17/KxFlash.java`) skips the store that the pc hook already completed. `~/pentax-kx-hacks/sim` was not edited; `regress.sh` builds a patched copy in `decomp/build/aflens/simfix/`.
+- **The fix.** `test/sim-KxFlash.vs-r17.diff` (diff against `~/pentax-kx-hacks/sim/base/r17/KxFlash.java`) skips the store that the pc hook already completed. It is already merged in the r18+ `sim/src/KxFlash.java` (`hookedStore`); the diff is kept for reference only.
 - **Results with the fix [C sim]:**
   - the stock fwupdate suite still passes;
   - the formerly stalling single-sector files for `0x10240000` and `0x105D0000` complete;

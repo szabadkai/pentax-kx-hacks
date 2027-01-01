@@ -11,7 +11,7 @@ shows the black masks on the real LCD; magnify (INFO) and leaving LV / switching
 (user, 2026-11-14).
 
 Tags: [C] confirmed (ran it in the simulator, or read the code), [L] likely, [G] guess. Details and evidence:
-`xpan/notes/kx-xpan-mod.md`; names: `xpan/notes/kx-names-xpanmod.tsv`.
+`notes/kx-xpan-mod.md`; names: `notes/kx-names-xpanmod.tsv`.
 
 ## What the user sees [C sim]
 
@@ -90,7 +90,7 @@ the menu. With XPan off, captures are byte-identical to stock [C sim].
   - `0x103D0000` (capture code, unavoidable: GetImageSize lives there) and `0x10590000` (the vtables) are both needed
     before the update check. A cut while either is rewritten leaves no MENU + card recovery.
   - The other three recover with MENU + stock card.
-  - A way to drop `0x10590000` is sketched (not built) in `xpan/notes/kx-xpan-mod.md` §6.
+  - A way to drop `0x10590000` is sketched (not built) in `notes/kx-xpan-mod.md` §6.
 - **Free flash:** film-sim uses `0x10650000`, aflens `0x10660000`, xpan `0x10680000`.
   - The in-progress `mods/autoiso` uses `0x10670000`, which is why xpan is not there.
   - No two of the three mods share a patch site, so all three combine.
@@ -134,7 +134,7 @@ XPAN_LVMASK=1 ./build.sh     # live-view masks half-transparent (0: framelines o
 | `regress.sh` | `capture-suite.sh` and `xpan-suite.sh` on stock and on the mod image with the simulator diff |
 | `all.sh` | everything; `BUILD=filmsim-xpan test/shoot.sh` runs a test on a combined image |
 
-**Simulator diff (`test/sim-r18.diff`, against `~/pentax-kx-hacks/sim/src` = r18).** Both options are opt-in; defaults are
+**Simulator diff (`test/sim-r18.diff`, against `~/pentax-kx-hacks/sim/src` = r18; both options are already in the r19 `sim/` — the file is kept for reference only).** Both options are opt-in; defaults are
 unchanged.
 
 - **`-DprobeMem=PC:REG:OFF:LEN[;…]`** (KxBoot): dumps memory at a register plus an offset when PC executes.

@@ -2,7 +2,7 @@
 
 This mod turns Cross Processing **Preset 1/2/3** into three film looks: **Slide**, **Chrome** and **Negative**. Nothing else in the camera changes. The Cross Processing menu shows icons 1/2/3, so the names don't appear on the camera.
 
-**Status: built and verified offline and in the simulator. Not yet tested on a camera. Flash only by following `xpan/notes/kx-flash-recovery-plan.md`** (see "Before flashing").
+**Status: built and verified offline and in the simulator. Not yet tested on a camera. Flash only by following `notes/kx-flash-recovery-plan.md`** (see "Before flashing").
 
 ## What it changes
 
@@ -82,7 +82,7 @@ test/ctor_test.sh     # runs the constructor in the FR emulator on the original 
 
 ## Before flashing
 
-Follow `xpan/notes/kx-flash-recovery-plan.md`: back up first (Stage 1, debug-menu dumps), then flash this file, then stock 1.03 is the way back. The simulator ran Pentax's updater on this file: it is accepted (there's no version check), only the three sectors above are rewritten, settings and calibration are kept, and the camera boots and shoots with it.
+Follow `notes/kx-flash-recovery-plan.md`: back up first (Stage 1, debug-menu dumps), then flash this file, then stock 1.03 is the way back. The simulator ran Pentax's updater on this file: it is accepted (there's no version check), only the three sectors above are rewritten, settings and calibration are kept, and the camera boots and shoots with it.
 
 **Not verified:**
 - that the real camera's updater behaves the same way;

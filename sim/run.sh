@@ -5,7 +5,10 @@
 # Needs: JDK 17 (Homebrew openjdk@17), emulator classes compiled to $NH_CLASSES.
 set -e
 cd "$(dirname "$0")"
-J=${JAVA_HOME:-/opt/homebrew/opt/openjdk@17}/bin
+if [ -n "$JAVA_HOME" ]; then J=$JAVA_HOME/bin
+elif command -v javac >/dev/null 2>&1; then J=$(dirname "$(command -v javac)")
+elif [ -x /opt/homebrew/opt/openjdk@17/bin/javac ]; then J=/opt/homebrew/opt/openjdk@17/bin
+else echo "no JDK found: set JAVA_HOME (JDK 17+)" >&2; exit 1; fi
 NH=${NH:-$HOME/pentax-kx-hacks/ext/nikon-firmware-tools/Java/Emulator}
 NH_CLASSES=${NH_CLASSES:-build/nhemu}
 if [ ! -d "$NH_CLASSES/com" ]; then

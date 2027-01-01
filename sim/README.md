@@ -430,3 +430,5 @@ r17 plus: `card-eject`/`card-insert` scenario commands and `-DsdStrictHcs` (KxSd
 
 ## r19 (2026-11-12)
 r18 plus: high-ISO NR engine 0x400A and distortion engine 0x4016 (`KxNrDist`, agent nrdist; ISO ≥ 1600 captures complete; `-DnrEngine/-DnrModel/-DdistModel`, harness `-DdevNr`), emulated body sends `41` for DSP-side keys (`-DbodyGpio41`) and `-DbodyTxPatchFrom/To` (agent interval), `-DbodyForce` (agent autoiso), `-DprobeMem` and `-DshootReadyLevel` (XPan mod). Full run-all passes with every suite run on the Mac (`MAC=1`, `-DstopIdle=300`); capture-test unchanged at 5,381,290 B. `run-box.sh` now deletes old logs first, so an unreachable box can't report stale passes.
+
+The opt-in options that `decomp/mods/*/test/sim-*.diff` add (`-DshootReadyLevel`, `-DlcdPalLock`, `-DlcdVideoMute`) are in this `sim/src`; those diffs are historical.

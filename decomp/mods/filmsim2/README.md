@@ -2,9 +2,9 @@
 
 This mod turns Cross Processing **Preset 1/2/3** into three film looks: **Slide**, **Chrome** and **Negative**. Nothing else in the camera changes. The Cross Processing menu shows icons 1/2/3, so the names don't appear on the camera.
 
-**v2 = v1 + white balance.** Stock Cross Processing shoots every frame with a forced white balance: the per-shot settings copy gets WB = Auto, and then the AWB code switches to CTE (WB mode 16). On the camera that made all v1 presets read R ×0.85 / B ×1.25–1.3 against Off. v2 keeps both overrides only for **Random**; Preset 1–3 now use the camera's WB (Auto, or a WB that was set before Cross Processing was switched on; the WB key stays locked while Cross Processing is on, and the status screen still shows AWB). The looks and their C are unchanged from v1. Analysis: `xpan/notes/kx-filmsim-v2.md`. v1 stays reproducible in `mods/filmsim/`.
+**v2 = v1 + white balance.** Stock Cross Processing shoots every frame with a forced white balance: the per-shot settings copy gets WB = Auto, and then the AWB code switches to CTE (WB mode 16). On the camera that made all v1 presets read R ×0.85 / B ×1.25–1.3 against Off. v2 keeps both overrides only for **Random**; Preset 1–3 now use the camera's WB (Auto, or a WB that was set before Cross Processing was switched on; the WB key stays locked while Cross Processing is on, and the status screen still shows AWB). The looks and their C are unchanged from v1. Analysis: `notes/kx-filmsim-v2.md`. v1 stays reproducible in `mods/filmsim/`.
 
-**Status: built and verified offline and in the simulator (v1 runs on the camera since 2026-11-14; v2 not flashed). Flash only by following `xpan/notes/kx-flash-recovery-plan.md`** (see "Before flashing").
+**Status: built and verified offline and in the simulator (v1 runs on the camera since 2026-11-14; v2 not flashed). Flash only by following `notes/kx-flash-recovery-plan.md`** (see "Before flashing").
 
 ## What it changes
 
@@ -18,7 +18,7 @@ This mod turns Cross Processing **Preset 1/2/3** into three film looks: **Slide*
 | `0x10650040` | 14 | v2: `wb_keep` (hand assembly): the same block, but "force WB = Auto" only when CP == 1 |
 | `0x107FFFF0` | 4 | Checksum fix-up word (free flash) |
 
-All of this sits in free flash or replaces bytes the mod made dead or rewrote. The other 10 MB is the original image, rebuilt by the matching toolchain. Five 64 KB flash sectors differ from stock (`0x103E0000`, `0x104E0000`, `0x10540000`, `0x10650000`, `0x107F0000`). **From a camera running v1, the updater rewrites four: `0x103E0000`, `0x104E0000`, `0x10650000`, `0x107F0000`.** The first two are run by early boot: a power cut while either is being erased/programmed leaves a camera that neither boots nor reaches the updater (simulator, `xpan/notes/kx-filmsim-v2.md` §4).
+All of this sits in free flash or replaces bytes the mod made dead or rewrote. The other 10 MB is the original image, rebuilt by the matching toolchain. Five 64 KB flash sectors differ from stock (`0x103E0000`, `0x104E0000`, `0x10540000`, `0x10650000`, `0x107F0000`). **From a camera running v1, the updater rewrites four: `0x103E0000`, `0x104E0000`, `0x10650000`, `0x107F0000`.** The first two are run by early boot: a power cut while either is being erased/programmed leaves a camera that neither boots nor reaches the updater (simulator, `notes/kx-filmsim-v2.md` §4).
 
 Until 2026-11-06 the mod also renamed the English "Preset 1/2/3" strings at `0x1019BB52/5B/64`. That was dropped: the names weren't visible in the Cross Processing menu, and leaving them keeps the UI-resource sector `0x10190000` untouched. `RENAME_MENU = True` in `looks.py` brings it back.
 
@@ -83,7 +83,7 @@ test/ctor_test.sh     # runs the constructor in the FR emulator on the original 
 
 ## Before flashing
 
-Follow `xpan/notes/kx-flash-recovery-plan.md`: back up first (Stage 1, debug-menu dumps), then flash this file, then stock 1.03 is the way back. The simulator ran Pentax's updater on this file: it is accepted (there's no version check), only the three sectors above are rewritten, settings and calibration are kept, and the camera boots and shoots with it. v1 → v2 (simulated from a v1 flash, `xpan/agents/filmsim2/fwu/`): four sectors, `0x103E0000`, `0x104E0000`, `0x10650000`, `0x107F0000`; a power cut during the first two is fatal in the simulator.
+Follow `notes/kx-flash-recovery-plan.md`: back up first (Stage 1, debug-menu dumps), then flash this file, then stock 1.03 is the way back. The simulator ran Pentax's updater on this file: it is accepted (there's no version check), only the three sectors above are rewritten, settings and calibration are kept, and the camera boots and shoots with it. v1 → v2 (simulated from a v1 flash, `xpan/agents/filmsim2/fwu/`): four sectors, `0x103E0000`, `0x104E0000`, `0x10650000`, `0x107F0000`; a power cut during the first two is fatal in the simulator.
 
 **Not verified:**
 - that the real camera's updater behaves the same way;

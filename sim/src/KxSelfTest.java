@@ -140,7 +140,10 @@ public class KxSelfTest {
         KxGui.handleKey(shiftSpace);                                                  // auto-repeat: ignored
         KxGui.handleKey(new KeyEvent(src, KeyEvent.KEY_RELEASED, 0, 0, KeyEvent.VK_SPACE, ' '));   // Shift already up
         s = drain();
-        eq("shift+space press/release", s.size() == 2 && s.get(0).startsWith("41 FC") && s.get(1).startsWith("41 FF 10"), true);
+        // FULL first sends the half-press (SW-S alone) and holds it for -DshootHalf, so a press(FULL) is 3 frames:
+        // 41 FE (half), 41 FC (half + full), 41 FF (all released). Older code sent 2 frames (41 FC, 41 FF).
+        eq("shift+space press/release", s.equals(Arrays.asList("41 FE 10 FF 13 01 2E 40 E6 00 00 | 5A0=1F 5A3=A0",
+                "41 FC 10 FF 13 01 2E 40 E6 00 00 | 5A0=1F 5A3=A0", "41 FF 10 FF 13 01 2E 40 E6 00 00 | 5A0=1F 5A3=A0")), true);
         KxGui.handleKey(new KeyEvent(src, KeyEvent.KEY_PRESSED, 0, 0, KeyEvent.VK_DOWN, KeyEvent.CHAR_UNDEFINED));
         KxGui.releaseKeys();                                                          // focus lost
         s = drain();
